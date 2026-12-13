@@ -228,6 +228,27 @@ function updateCloudIndicator() {
 
 function setupEventListeners() {
   window.__adminListenersReady = true;
+
+  // Global Modal Close & Backdrop Delegation (registered first so it never gets blocked)
+  if (!window.__modalCloseDelegated) {
+    window.__modalCloseDelegated = true;
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target && e.target.closest ? e.target.closest('.btn-close-modal') : null;
+      if (closeBtn) {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('show'));
+        return;
+      }
+      if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('show');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.show').forEach((m) => m.classList.remove('show'));
+      }
+    });
+  }
+
   // Login Form
   const authForm = document.getElementById('auth-form');
   if (authForm) {
@@ -452,36 +473,26 @@ function setupEventListeners() {
   // MODULE CONTROLS (1, 2, 3, 7, 8)
   setupRoleSelector();
   setupStageOpsControls();
-  setupScoringControls();
-  setupAnalyticsControls();
-  setupCameraScanner();
-  setupRestrictionsControls();
-  setupTeamControls();
-  setupEventRestrictionsControls();
-  setupStageRestrictionsControls();
-  setupDirectRestrictionSearch();
-  setupBroadcastVideoModalControls();
-  setupMediaControls();
-  setupTeamLeaderControls();
-  setupCategoryControls();
-  setupFestDatesControls();
-  setupRankPointsSettings();
-  setupProgrammeLimitsSettings();
-  setupJudgmentsControls();
-  setupEnhancedAdminFeatures();
-
-  // Global Modal Close Buttons
-  document.querySelectorAll('.btn-close-modal').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('show'));
-    });
-  });
-
-  // Close modals clicking outside
-  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) backdrop.classList.remove('show');
-    });
+  [
+    setupScoringControls,
+    setupAnalyticsControls,
+    setupCameraScanner,
+    setupRestrictionsControls,
+    setupTeamControls,
+    setupEventRestrictionsControls,
+    setupStageRestrictionsControls,
+    setupDirectRestrictionSearch,
+    setupBroadcastVideoModalControls,
+    setupMediaControls,
+    setupTeamLeaderControls,
+    setupCategoryControls,
+    setupFestDatesControls,
+    setupRankPointsSettings,
+    setupProgrammeLimitsSettings,
+    setupJudgmentsControls,
+    setupEnhancedAdminFeatures,
+  ].forEach((fn) => {
+    try { if (typeof fn === 'function') fn(); } catch (err) { console.error('[Admin Init]', fn?.name, err); }
   });
 }
 
