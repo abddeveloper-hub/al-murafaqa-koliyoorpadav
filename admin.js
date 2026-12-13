@@ -116,11 +116,17 @@ let stageTimerRunning = false;
 // 1. INITIALIZATION & AUTHENTICATION
 // ==============================================================================
 
-document.addEventListener('DOMContentLoaded', async () => {
+async function initAdminApp() {
   initLucide();
   setupEventListeners();
   await checkAuthSession();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAdminApp);
+} else {
+  initAdminApp();
+}
 
 let lucideDebounceTimer = null;
 function initLucide() {
