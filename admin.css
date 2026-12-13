@@ -85,11 +85,13 @@ button, input, select, textarea, optgroup {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at 50% 25%, #4A0E0D 0%, #120504 90%);
+  background: radial-gradient(circle at 50% 25%, #3B1F7E 0%, #140F36 90%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   backdrop-filter: blur(20px);
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
@@ -103,11 +105,12 @@ button, input, select, textarea, optgroup {
 .auth-card {
   width: 100%;
   max-width: 440px;
+  margin: auto;
   background: rgba(255, 255, 255, 0.98);
   border-radius: var(--radius-lg);
-  padding: 44px 36px;
+  padding: 28px 22px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(245, 235, 208, 0.35);
+  border: 1px solid rgba(196, 181, 253, 0.35);
   text-align: center;
   position: relative;
   overflow: hidden;
