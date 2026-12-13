@@ -194,167 +194,35 @@
   </script>
   <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
 </head>
-<body class="bg-gradient-to-b from-[#170B36] via-[#3A1E7A] to-[#5B47B0] text-white pt-safe pb-safe flex flex-col min-h-screen selection:bg-violet-500 selection:text-white relative">
+<body class="bg-white text-[#140F36] pt-safe pb-safe flex flex-col min-h-screen selection:bg-violet-200 selection:text-[#140F36]">
 
-  <!-- Ambient Pure Violet Glows -->
-  <div class="fixed -top-32 -left-32 w-96 h-96 rounded-full bg-violet-500/25 blur-3xl pointer-events-none"></div>
-  <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-purple-400/20 blur-3xl pointer-events-none"></div>
+  <!-- Minimal Pure White Welcome Screen -->
+  <main class="flex-1 flex items-center justify-center w-full max-w-md mx-auto px-6 py-12">
+    <div class="w-full flex flex-col items-center text-center gap-6">
 
-  <!-- Minimal Floating Top Strip -->
-  <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8 flex items-center justify-between gap-4 z-10">
-    <div class="bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-white/60 flex items-center">
-      <img alt="Al Murafaqa Wordmark" class="h-8 sm:h-10 w-auto object-contain" src="hero-title.png">
+      <!-- Official Logo (Clean on White, Nothing Behind) -->
+      <div class="flex flex-col items-center gap-4">
+        <img alt="Al Murafaqa Emblem" class="w-40 h-40 sm:w-48 sm:h-48 object-contain" src="hero-emblem.png">
+        <img alt="Al Murafaqa" class="h-14 sm:h-16 w-auto object-contain" src="hero-title.png">
+      </div>
+
+      <!-- Fest Name, Place & Institution -->
+      <div class="flex flex-col items-center gap-1.5">
+        <h1 class="font-headline text-2xl sm:text-3xl font-extrabold text-[#140F36] tracking-tight">
+          Al Murafaqa
+        </h1>
+        <p class="font-headline text-sm sm:text-base font-bold text-[#5B47B0] uppercase tracking-widest">
+          Koliyoorpadav
+        </p>
+      </div>
+
+      <!-- Enter Festival Button -->
+      <button onclick="enterSite('home.html')" class="w-full max-w-xs py-4 px-7 rounded-2xl bg-[#5B47B0] hover:bg-[#4C2F9E] text-white font-headline text-sm sm:text-base font-extrabold shadow-lg shadow-violet-500/25 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
+        <span>Enter Festival</span>
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </button>
+
     </div>
-    <span id="splash-live-status" class="inline-flex items-center gap-2 font-headline text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-violet-100 bg-white/10 border border-white/20 px-3.5 py-2 rounded-full backdrop-blur-md">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span>Koliyoorpadav</span>
-    </span>
-  </div>
-
-  <!-- Main Scrollable Experience -->
-  <main class="flex-1 flex flex-col relative w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-12 gap-12 sm:gap-16 z-10">
-
-    <!-- Section 1: Animated Split Hero -->
-    <section class="w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <!-- Left: Floating Emblem Halo -->
-      <div class="md:col-span-5 flex items-center justify-center">
-        <div class="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-white/10 to-violet-500/10 border border-violet-300/30 shadow-[0_0_70px_rgba(139,92,246,0.4)] flex items-center justify-center p-6 backdrop-blur-md">
-          <div class="absolute inset-3 rounded-full border border-dashed border-violet-300/30 animate-spin pointer-events-none" style="animation-duration: 28s;"></div>
-          <img alt="Al Murafaqa Emblem" class="animate-float-slow w-full h-full object-contain filter drop-shadow-[0_16px_30px_rgba(0,0,0,0.55)]" src="hero-emblem.png">
-        </div>
-      </div>
-
-      <!-- Right: Headline + Bento Action Tiles -->
-      <div class="md:col-span-7 flex flex-col gap-5 text-center md:text-left">
-        <div>
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-400/15 border border-violet-300/30 text-violet-200 font-body text-[11px] font-extrabold uppercase tracking-[0.2em] mb-3">
-            Koliyoorpadav Edition • Cultural Fest
-          </span>
-          <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-100 to-purple-200 tracking-tight leading-[1.12]">
-            The Power of Ilm: Light, Growth &amp; Transformation
-          </h1>
-          <p class="font-body text-sm sm:text-base text-violet-100/85 mt-3 max-w-xl mx-auto md:mx-0 leading-relaxed">
-            Celebrating Islamic scholarship, education, and individual excellence at Al Murafaqa Koliyoorpadav.
-          </p>
-        </div>
-
-        <!-- Bento Action Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <button onclick="enterSite('home.html')" class="group p-5 rounded-3xl bg-white hover:bg-violet-50 text-left shadow-xl shadow-black/25 flex flex-col justify-between gap-4 active:scale-95 transition-all cursor-pointer" type="button">
-            <div class="flex items-center justify-between">
-              <span class="w-10 h-10 rounded-2xl bg-violet-100 text-[#4C2F9E] flex items-center justify-center">
-                <span class="material-symbols-outlined text-[22px]">festival</span>
-              </span>
-              <span class="material-symbols-outlined text-[#4C2F9E] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-            <div>
-              <span class="block font-headline text-base font-extrabold text-[#1E1042]">Explore Festival</span>
-              <span class="block font-body text-xs text-slate-600 mt-0.5">Schedule, results &amp; live stage</span>
-            </div>
-          </button>
-
-          <button onclick="enterSite('login.html')" class="group p-5 rounded-3xl bg-white/10 hover:bg-white/20 border border-white/20 text-left backdrop-blur-md flex flex-col justify-between gap-4 active:scale-95 transition-all cursor-pointer" type="button">
-            <div class="flex items-center justify-between">
-              <span class="w-10 h-10 rounded-2xl bg-white/15 text-violet-100 flex items-center justify-center">
-                <span class="material-symbols-outlined text-[22px]">school</span>
-              </span>
-              <span class="material-symbols-outlined text-violet-200 group-hover:translate-x-1 transition-transform">arrow_forward</span>
-            </div>
-            <div>
-              <span class="block font-headline text-base font-extrabold text-white">Competitor Portal</span>
-              <span class="block font-body text-xs text-violet-200/80 mt-0.5">Team leaders &amp; delegates</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Quick Jump Destinations -->
-    <section class="flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <span class="font-headline text-xs font-extrabold uppercase tracking-[0.2em] text-violet-200">Quick Access</span>
-        <span class="text-[11px] text-violet-200/70 font-medium">Jump straight in</span>
-      </div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <button onclick="enterSite('schedule.html')" type="button" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-left backdrop-blur-md transition-all active:scale-95 cursor-pointer flex flex-col gap-2.5">
-          <span class="material-symbols-outlined text-violet-200 text-[24px]">calendar_month</span>
-          <div>
-            <span class="block font-headline text-sm font-bold text-white">Schedule</span>
-            <span class="block font-body text-[11px] text-violet-200/75">Stages &amp; timings</span>
-          </div>
-        </button>
-        <button onclick="enterSite('results.html')" type="button" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-left backdrop-blur-md transition-all active:scale-95 cursor-pointer flex flex-col gap-2.5">
-          <span class="material-symbols-outlined text-violet-200 text-[24px]">emoji_events</span>
-          <div>
-            <span class="block font-headline text-sm font-bold text-white">Results &amp; Podium</span>
-            <span class="block font-body text-[11px] text-violet-200/75">Live standings</span>
-          </div>
-        </button>
-        <button onclick="enterSite('participants.html')" type="button" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-left backdrop-blur-md transition-all active:scale-95 cursor-pointer flex flex-col gap-2.5">
-          <span class="material-symbols-outlined text-violet-200 text-[24px]">groups</span>
-          <div>
-            <span class="block font-headline text-sm font-bold text-white">Participants</span>
-            <span class="block font-body text-[11px] text-violet-200/75">Directory &amp; badges</span>
-          </div>
-        </button>
-        <button onclick="enterSite('judgment.html')" type="button" class="p-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-left backdrop-blur-md transition-all active:scale-95 cursor-pointer flex flex-col gap-2.5">
-          <span class="material-symbols-outlined text-violet-200 text-[24px]">fact_check</span>
-          <div>
-            <span class="block font-headline text-sm font-bold text-white">Judging Rules</span>
-            <span class="block font-body text-[11px] text-violet-200/75">Criteria &amp; scoring</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- Section 3: 7-Motif Emblem Symbolism -->
-    <section class="rounded-3xl bg-[#190D38]/60 border border-violet-300/20 p-5 sm:p-7 backdrop-blur-xl flex flex-col gap-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="font-body text-[10px] font-extrabold uppercase tracking-[0.22em] text-violet-300">Emblem Story</span>
-          <h2 class="font-headline text-lg sm:text-xl font-extrabold text-white">Meaning Behind the Hexagonal Logo</h2>
-        </div>
-        <span class="text-[11px] text-violet-200/75 font-medium">Ilm · Light · Growth</span>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg">🕌</span>
-          <span class="font-headline text-xs font-bold text-white">Imam al-Shafi'i Dome</span>
-          <span class="font-body text-[10px] text-violet-200/75">Islamic scholarship</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg">📚</span>
-          <span class="font-headline text-xs font-bold text-white">Two Books</span>
-          <span class="font-body text-[10px] text-violet-200/75">Education &amp; learning</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg font-bold text-violet-200">ع</span>
-          <span class="font-headline text-xs font-bold text-white">Letter Ayn</span>
-          <span class="font-body text-[10px] text-violet-200/75">Beginning of Ilm</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg">☀️</span>
-          <span class="font-headline text-xs font-bold text-white">Radiant Sun</span>
-          <span class="font-body text-[10px] text-violet-200/75">Universal light</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg">⭐</span>
-          <span class="font-headline text-xs font-bold text-white">Golden Star</span>
-          <span class="font-body text-[10px] text-violet-200/75">Individual brilliance</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1">
-          <span class="text-lg">📶</span>
-          <span class="font-headline text-xs font-bold text-white">Ascending Steps</span>
-          <span class="font-body text-[10px] text-violet-200/75">Continuous growth</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1 col-span-2 sm:col-span-1">
-          <span class="text-lg">⬡</span>
-          <span class="font-headline text-xs font-bold text-white">Hexagon Frame</span>
-          <span class="font-body text-[10px] text-violet-200/75">Unity of knowledge</span>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Redesigned Opening Festival Loader (Midnight Indigo, Royal Violet & Sun Gold) -->
