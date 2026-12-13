@@ -202,39 +202,47 @@
     </a>
   </header>
 
-  <!-- Main View -->
-  <main class="flex-1 flex flex-col relative w-full max-w-xl mx-auto px-4 sm:px-6 py-8 justify-center z-10">
-    <div class="w-full rounded-[2rem] bg-[#190D38]/75 border border-violet-300/25 p-6 sm:p-9 shadow-[0_24px_60px_rgba(12,6,36,0.6)] backdrop-blur-2xl flex flex-col items-center text-center gap-6">
+  <!-- Main View (Box-Free Split Editorial Welcome) -->
+  <main class="flex-1 flex items-center justify-center relative w-full max-w-5xl mx-auto px-5 sm:px-8 py-10 z-10">
+    <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
 
-      <!-- Unified Horizontal Logo Lockup -->
-      <div class="flex flex-row items-center justify-center gap-4 sm:gap-6 w-full">
-        <img alt="Al Murafaqa Emblem" class="w-24 h-24 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)] shrink-0" src="hero-emblem.png">
-        <div class="bg-white/95 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl shadow-lg border border-white/60 flex items-center justify-center">
-          <img alt="Al Murafaqa Wordmark" class="h-12 sm:h-16 w-auto object-contain" src="hero-title.png">
+      <!-- Right on Desktop / Top on Mobile: Floating Emblem + Wordmark (No Box Card) -->
+      <div class="order-1 md:order-2 md:col-span-5 flex flex-col items-center justify-center gap-5">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full bg-violet-400/25 blur-3xl scale-110 pointer-events-none"></div>
+          <img alt="Al Murafaqa Emblem" class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 object-contain filter drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)]" src="hero-emblem.png">
+        </div>
+        <div class="bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl shadow-xl border border-white/60 flex items-center justify-center">
+          <img alt="Al Murafaqa Wordmark" class="h-12 sm:h-14 w-auto object-contain" src="hero-title.png">
         </div>
       </div>
 
-      <!-- Theme Tagline -->
-      <div class="flex flex-col items-center gap-2 pt-2 border-t border-white/10 w-full">
-        <span class="inline-block font-headline text-[11px] font-bold tracking-[0.2em] uppercase text-violet-200 bg-violet-400/15 border border-violet-300/25 px-3.5 py-1 rounded-full">
+      <!-- Left on Desktop / Bottom on Mobile: Editorial Headline & Actions -->
+      <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center text-center md:items-start md:text-left gap-5">
+        <span class="inline-flex items-center gap-2 font-headline text-[11px] font-bold tracking-[0.22em] uppercase text-violet-200 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Koliyoorpadav Edition
         </span>
-        <p class="font-headline text-base sm:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-100 via-white to-purple-200">
+
+        <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-100 to-purple-200 tracking-tight leading-[1.1] drop-shadow-md">
           The Power of Ilm: Light, Growth &amp; Transformation
+        </h1>
+
+        <p class="font-body text-sm sm:text-base text-violet-100/85 max-w-lg leading-relaxed">
+          Celebrating Islamic scholarship, education, and individual brilliance at Al Murafaqa Koliyoorpadav.
         </p>
-      </div>
 
-      <!-- Primary & Secondary Actions -->
-      <div class="flex flex-col gap-3 w-full">
-        <button onclick="enterSite('home.html')" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:brightness-110 text-white font-headline text-sm font-extrabold shadow-lg shadow-violet-600/35 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
-          <span>Explore Festival</span>
-          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
-        </button>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+          <button onclick="enterSite('home.html')" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-violet-50 text-[#23124D] font-headline text-sm font-extrabold shadow-xl shadow-black/25 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
+            <span>Explore Festival</span>
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+          </button>
 
-        <button onclick="enterSite('login.html')" class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-violet-100 font-headline text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
-          <span class="material-symbols-outlined text-[20px] text-violet-300">school</span>
-          <span>Student Competitor Portal</span>
-        </button>
+          <button onclick="enterSite('login.html')" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-headline text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-md active:scale-95 transition-all cursor-pointer" type="button">
+            <span class="material-symbols-outlined text-[20px] text-violet-200">school</span>
+            <span>Competitor Portal</span>
+          </button>
+        </div>
       </div>
 
     </div>
