@@ -116,6 +116,16 @@ let stageTimerRunning = false;
 // 1. INITIALIZATION & AUTHENTICATION
 // ==============================================================================
 
+let lucideDebounceTimer = null;
+function initLucide() {
+  if (lucideDebounceTimer) clearTimeout(lucideDebounceTimer);
+  lucideDebounceTimer = setTimeout(() => {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }, 60);
+}
+
 async function initAdminApp() {
   initLucide();
   setupEventListeners();
@@ -126,16 +136,6 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initAdminApp);
 } else {
   initAdminApp();
-}
-
-let lucideDebounceTimer = null;
-function initLucide() {
-  if (lucideDebounceTimer) clearTimeout(lucideDebounceTimer);
-  lucideDebounceTimer = setTimeout(() => {
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
-  }, 60);
 }
 
 function isAdminSession(session) {
