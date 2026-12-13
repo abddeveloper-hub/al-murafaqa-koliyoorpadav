@@ -1,5 +1,5 @@
 -- ==============================================================================
--- AL MURAFAQA • 5TH EDITION — FEST COMMAND CENTER DATABASE SCHEMA
+-- AL MURAFAQA • KOLIYOOR PADAVU EDITION — FEST COMMAND CENTER DATABASE SCHEMA
 -- Supabase PostgreSQL with Strict Row-Level Security (RLS)
 -- ==============================================================================
 
@@ -11,11 +11,11 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.fest_settings (
     id INT PRIMARY KEY DEFAULT 1,
-    fest_name TEXT NOT NULL DEFAULT 'Al Murafaqa • 5th Edition',
+    fest_name TEXT NOT NULL DEFAULT 'Al Murafaqa • Koliyoor Padavu Edition',
     registrations_open BOOLEAN NOT NULL DEFAULT true,
     maintenance_mode BOOLEAN NOT NULL DEFAULT false,
     live_ticker_enabled BOOLEAN NOT NULL DEFAULT true,
-    live_ticker_text TEXT NOT NULL DEFAULT 'Welcome to Al Murafaqa 5th Edition • Live Cultural Gathering • Registrations Closing Soon for Stage Events',
+    live_ticker_text TEXT NOT NULL DEFAULT 'Welcome to Al Murafaqa • Muhyissunna Dars Koliyoor Padavu • Live Cultural Gathering',
     upi_id TEXT NOT NULL DEFAULT 'almurafaqa@upi',
     support_phone TEXT NOT NULL DEFAULT '+91 98765 43210',
     -- Main Page Video Section Controls:
@@ -284,7 +284,7 @@ GRANT ALL ON ALL ROUTINES IN SCHEMA public TO authenticated, service_role;
 INSERT INTO public.fest_settings (id, fest_name, registrations_open, maintenance_mode, live_ticker_enabled, live_ticker_text, upi_id, support_phone)
 VALUES (
     1,
-    'Al Murafaqa • 5th Edition',
+    'Al Murafaqa • Koliyoor Padavu Edition',
     true,
     false,
     false,
