@@ -374,6 +374,7 @@ CREATE TABLE IF NOT EXISTS public.team_students (
     team_leader_id UUID NOT NULL REFERENCES public.team_leaders(id) ON DELETE CASCADE,
     student_name TEXT NOT NULL,
     student_code TEXT NOT NULL, -- Chest No / Roll No e.g. STU-101
+    chest_number TEXT DEFAULT '',
     category TEXT NOT NULL DEFAULT 'Senior', -- Sub-Junior, Junior, Senior, General
     gender TEXT DEFAULT 'Male',
     phone TEXT DEFAULT '',
@@ -386,6 +387,7 @@ CREATE TABLE IF NOT EXISTS public.team_students (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+ALTER TABLE public.team_students ADD COLUMN IF NOT EXISTS chest_number TEXT DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_team_students_leader ON public.team_students(team_leader_id);
 CREATE INDEX IF NOT EXISTS idx_team_students_code ON public.team_students (lower(student_code));
 CREATE INDEX IF NOT EXISTS idx_team_students_chest ON public.team_students (lower(chest_number));
