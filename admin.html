@@ -372,6 +372,8 @@
           <input type="password" id="login-password" class="w-full h-11 px-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-100" placeholder="••••••••" value="" required/>
         </div>
 
+        <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center"></p>
+
         <button type="submit" id="btn-submit-login" class="w-full py-3 bg-[#5B47B0] hover:bg-[#4C2F9E] text-white font-label-lg font-bold rounded-xl shadow-md shadow-violet-600/20 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer">
           <span class="material-symbols-outlined text-[18px]">lock</span>
           <span>Authenticate Session</span>
@@ -384,6 +386,35 @@
       </form>
     </div>
   </div>
+  <script>
+    (function () {
+      var bypassBtn = document.getElementById('btn-master-bypass');
+      var overlay = document.getElementById('auth-overlay');
+      if (bypassBtn) {
+        bypassBtn.addEventListener('click', function () {
+          if (window.__adminListenersReady) return;
+          try {
+            var session = {
+              user: {
+                id: 'demo-admin-id',
+                email: 'admin@almurafaqa.com',
+                aud: 'authenticated',
+                role: 'authenticated',
+                user_metadata: { name: 'Al Murafaqa Master Admin', role: 'admin', all_access: true },
+                app_metadata: { role: 'admin', all_access: true }
+              },
+              token: 'fest_master_admin_token_' + Date.now(),
+              isMasterAdmin: true,
+              allAccessGranted: true,
+              grantedAt: new Date().toISOString()
+            };
+            localStorage.setItem('almurafaqa_koliyoor_admin_session', JSON.stringify(session));
+          } catch (e) {}
+          if (overlay) overlay.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
 
   <!-- Backdrop for Mobile Sidebar -->
   <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-40 hidden md:hidden transition-opacity"></div>

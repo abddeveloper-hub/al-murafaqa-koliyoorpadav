@@ -371,46 +371,7 @@
   <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
 </head>
 <body class="bg-white text-[#140F36] font-body antialiased min-h-screen relative selection:bg-violet-200 selection:text-[#140F36]">
-
-  <!-- Animated Brand Logo Elements Background Layer -->
-  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
-    <!-- 1. Hexagonal Frame (Top Left) -->
-    <svg class="animate-elem-spin absolute top-20 -left-6 sm:left-[2%] w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-[0.16]" viewBox="0 0 100 100" fill="none">
-      <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" stroke="#5B47B0" stroke-width="5"/>
-    </svg>
-    <!-- 2. Radiant Sun Circle (Top Right) -->
-    <svg class="animate-elem-drift absolute top-16 -right-8 sm:right-[3%] w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-[0.16]" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="42" fill="#E89823"/>
-    </svg>
-    <!-- 3. 4-Pointed Golden Star (Upper Mid Left) -->
-    <svg class="animate-elem-spin absolute top-[26%] left-[6%] w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 opacity-[0.20]" style="animation-duration: 18s;" viewBox="0 0 100 100">
-      <path d="M50 4 C52 38 62 48 96 50 C62 52 52 62 50 96 C48 62 38 52 4 50 C38 48 48 38 50 4 Z" fill="#F3C13A"/>
-    </svg>
-    <!-- 4. Ascending Steps (Upper Mid Right) -->
-    <svg class="animate-elem-float absolute top-[32%] right-[2%] w-36 h-36 sm:w-52 sm:h-52 lg:w-60 lg:h-60 opacity-[0.15]" viewBox="0 0 100 100">
-      <path d="M8 84 H92 V20 H64 V42 H36 V64 H8 Z" fill="#239B56"/>
-    </svg>
-    <!-- 5. Arabic Letter Ayn ع (Center Left) -->
-    <svg class="animate-elem-float absolute top-[50%] -left-4 sm:left-[3%] w-32 h-36 sm:w-44 sm:h-52 lg:w-52 lg:h-60 opacity-[0.16]" style="animation-delay: -2s;" viewBox="0 0 100 120">
-      <path d="M72 18 C52 30 34 24 28 38 C22 52 46 56 68 50 C44 62 32 82 40 108 H22 C14 78 26 56 42 46 C18 46 12 28 24 18 C36 8 54 18 72 18 Z" fill="#E12D53"/>
-    </svg>
-    <!-- 6. Two Books (Center Right) -->
-    <svg class="animate-elem-drift absolute top-[56%] right-[4%] w-36 h-40 sm:w-48 sm:h-52 lg:w-56 lg:h-60 opacity-[0.15]" style="animation-delay: -3s;" viewBox="0 0 100 100">
-      <rect x="20" y="14" width="22" height="74" rx="5" fill="#6C4CE0"/>
-      <rect x="52" y="24" width="22" height="64" rx="5" fill="#3F51B5"/>
-      <path d="M26 16 V42 M31 16 V42 M36 16 V42 M58 26 V48 M63 26 V48 M68 26 V48" stroke="#FFFFFF" stroke-width="2"/>
-    </svg>
-    <!-- 7. Dome of Imam al-Shafi'i (Bottom Left) -->
-    <svg class="animate-elem-drift absolute bottom-8 left-[2%] w-44 h-36 sm:w-60 sm:h-48 lg:w-72 lg:h-56 opacity-[0.17]" style="animation-delay: -1.5s;" viewBox="0 0 120 100" fill="none">
-      <path d="M12 92 C14 48 36 28 60 20 C84 28 106 48 108 92 Z" fill="#B6BE48"/>
-      <path d="M60 20 V92 M36 28 Q44 58 34 92 M84 28 Q76 58 86 92 M22 56 Q60 48 98 56 M16 74 Q60 66 104 74" stroke="#475569" stroke-width="1.5"/>
-      <circle cx="60" cy="14" r="3.5" fill="#5B47B0"/>
-    </svg>
-    <!-- 8. Pointed Arch / Mihrab (Bottom Right) -->
-    <svg class="animate-elem-float absolute bottom-8 right-[5%] w-32 h-40 sm:w-44 sm:h-52 lg:w-52 lg:h-60 opacity-[0.15]" style="animation-delay: -4s;" viewBox="0 0 100 120">
-      <path d="M18 110 V46 C18 32 34 20 50 10 C66 20 82 32 82 46 V110 Z" fill="#3668B8"/>
-    </svg>
-  </div>
+  <script src="logo-bg.js?v=1" defer></script>
 
   <!-- Top Navigation Header & Menu Bar (Clean White, Logo + Menu Icon Only) -->
   <header class="fixed top-0 left-0 right-0 w-full max-w-full z-50 pt-safe bg-white/95 backdrop-blur-xl border-b border-slate-200">

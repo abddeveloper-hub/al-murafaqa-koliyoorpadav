@@ -227,6 +227,7 @@ function updateCloudIndicator() {
 // ==============================================================================
 
 function setupEventListeners() {
+  window.__adminListenersReady = true;
   // Login Form
   const authForm = document.getElementById('auth-form');
   if (authForm) {
@@ -255,6 +256,11 @@ function setupEventListeners() {
         updateCloudIndicator();
         await loadAllData();
       } catch (err) {
+        const errBox = document.getElementById('auth-error-msg');
+        if (errBox) {
+          errBox.textContent = err.message || 'Login failed. Check credentials.';
+          errBox.classList.remove('hidden');
+        }
         showToast(err.message || 'Login failed. Check credentials.', 'error');
       } finally {
         btn.disabled = false;
