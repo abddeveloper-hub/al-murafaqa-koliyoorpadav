@@ -186,70 +186,53 @@
   </script>
   <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
 </head>
-<body class="bg-surface text-on-surface pt-safe pb-safe flex flex-col min-h-screen selection:bg-primary-container selection:text-white">
+<body class="bg-gradient-to-br from-[#1E1042] via-[#3B1F7E] to-[#5B47B0] text-white pt-safe pb-safe flex flex-col min-h-screen selection:bg-violet-500 selection:text-white relative overflow-x-hidden">
 
-  <!-- Top Navigation Header: Logo in one corner, Menu bar in the other corner -->
-  <header class="w-full px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-4 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20 sticky top-0">
-    <!-- Corner 1 (Left Corner): Logo & Branding -->
-    <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group cursor-pointer">
-      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-md ring-1 ring-white/60 shrink-0 group-hover:scale-105 transition-transform">
+  <!-- Ambient Pure Violet Glows -->
+  <div class="fixed -top-32 -left-32 w-96 h-96 rounded-full bg-violet-500/25 blur-3xl pointer-events-none"></div>
+  <div class="fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-purple-400/20 blur-3xl pointer-events-none"></div>
+
+  <!-- Minimal Top Header -->
+  <header class="w-full px-4 sm:px-8 py-3.5 flex items-center justify-between z-40 sticky top-0 bg-[#1E1042]/70 backdrop-blur-xl border-b border-violet-300/15">
+    <a href="index.html" class="flex items-center gap-3 group cursor-pointer">
+      <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
         <img alt="Al Murafaqa Logo" class="w-full h-full object-contain" src="hero-emblem.png">
       </div>
-      <div class="flex flex-col min-w-0 justify-center">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-headline text-lg sm:text-xl text-on-surface font-extrabold tracking-tight truncate leading-none">Al Murafaqa</span>
-          <span class="font-headline text-[11px] sm:text-[13px] text-primary font-bold tracking-wide bg-primary/10 px-2.5 py-0.5 rounded-lg border border-primary/25 leading-none uppercase truncate max-w-full">KOLIYOORPADAV</span>
-        </div>
-        <span id="splash-live-status" class="font-body text-[10px] sm:text-[11px] text-primary font-bold tracking-widest uppercase mt-1 truncate">KOLIYOORPADAV EDITION • Cultural Fest</span>
-      </div>
+      <span id="splash-live-status" class="font-body text-[11px] text-violet-200 font-bold tracking-widest uppercase">KOLIYOORPADAV EDITION</span>
     </a>
-
-    
   </header>
-<!-- Main View -->
-  <main class="flex-1 flex flex-col relative w-full max-w-lg mx-auto px-margin bg-surface justify-center">
-    <div class="flex flex-col w-full gap-space-lg pb-space-lg">
 
-      <!-- Prominent Centerpiece Logo Card with Royal Violet & Sun Gold Glow -->
-      <div class="relative flex items-center justify-center w-full py-space-xs">
-        <div class="absolute inset-0 mx-auto w-4/5 h-full rounded-full bg-gradient-to-br from-[#5B47B0]/35 via-[#E89823]/20 to-transparent blur-2xl pointer-events-none"></div>
-        <div class="relative w-full rounded-3xl bg-gradient-to-br from-[#140F36] via-[#1E1848] to-[#2A1F62] border border-[#5B47B0]/40 p-6 sm:p-8 shadow-2xl flex flex-col items-center justify-center gap-4 overflow-hidden">
-          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
-          <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-violet-500/20 blur-2xl pointer-events-none"></div>
-          <img alt="Al Murafaqa Emblem" class="relative z-10 w-44 sm:w-52 h-auto object-contain filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.5)]" src="hero-emblem.png">
-          <div class="relative z-10 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-lg border border-white/60">
-            <img alt="Al Murafaqa Wordmark" class="h-12 sm:h-14 w-auto object-contain" src="hero-title.png">
-          </div>
+  <!-- Main View -->
+  <main class="flex-1 flex flex-col relative w-full max-w-xl mx-auto px-4 sm:px-6 py-8 justify-center z-10">
+    <div class="w-full rounded-[2rem] bg-[#190D38]/75 border border-violet-300/25 p-6 sm:p-9 shadow-[0_24px_60px_rgba(12,6,36,0.6)] backdrop-blur-2xl flex flex-col items-center text-center gap-6">
+
+      <!-- Unified Horizontal Logo Lockup -->
+      <div class="flex flex-row items-center justify-center gap-4 sm:gap-6 w-full">
+        <img alt="Al Murafaqa Emblem" class="w-24 h-24 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)] shrink-0" src="hero-emblem.png">
+        <div class="bg-white/95 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl shadow-lg border border-white/60 flex items-center justify-center">
+          <img alt="Al Murafaqa Wordmark" class="h-12 sm:h-16 w-auto object-contain" src="hero-title.png">
         </div>
       </div>
 
-      <!-- Festival Title, Theme & Welcoming Subtitle -->
-      <div class="flex flex-col items-center text-center gap-space-sm px-space-xs">
-        <span class="font-label-sm text-label-sm tracking-widest uppercase text-on-surface-variant font-semibold">
-          Welcome to
+      <!-- Theme Tagline -->
+      <div class="flex flex-col items-center gap-2 pt-2 border-t border-white/10 w-full">
+        <span class="inline-block font-headline text-[11px] font-bold tracking-[0.2em] uppercase text-violet-200 bg-violet-400/15 border border-violet-300/25 px-3.5 py-1 rounded-full">
+          Koliyoorpadav Edition
         </span>
-        <h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">
-          Al Murafaqa
-        </h1>
-        <span class="inline-block font-headline text-[12px] sm:text-[14px] font-bold tracking-widest uppercase text-primary bg-primary/10 border border-primary/25 px-3.5 py-1 rounded-full">
-          KOLIYOORPADAV
-        </span>
-        <p class="font-headline-sm text-headline-sm text-primary">
-          The Power of Ilm: Light, Growth & Transformation
+        <p class="font-headline text-base sm:text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-100 via-white to-purple-200">
+          The Power of Ilm: Light, Growth &amp; Transformation
         </p>
       </div>
 
       <!-- Primary & Secondary Actions -->
-      <div class="flex flex-col gap-space-sm w-full pt-space-xs">
-        <!-- Button to open main page (index.html) -->
-        <button onclick="enterSite('home.html')" class="w-full py-space-md px-space-lg rounded-xl bg-gradient-to-r from-secondary-container to-primary-container text-primary-fixed font-label-lg text-label-lg shadow-lg flex items-center justify-center gap-space-sm active:scale-95 transition-transform cursor-pointer" type="button">
+      <div class="flex flex-col gap-3 w-full">
+        <button onclick="enterSite('home.html')" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:brightness-110 text-white font-headline text-sm font-extrabold shadow-lg shadow-violet-600/35 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
           <span>Explore Festival</span>
           <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
         </button>
 
-        <!-- Button to open login/portal (login.html) -->
-        <button onclick="enterSite('login.html')" class="w-full py-space-md px-space-lg rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-sm active:scale-95 transition-transform cursor-pointer" type="button">
-          <span class="material-symbols-outlined text-[20px] text-primary">school</span>
+        <button onclick="enterSite('login.html')" class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-violet-100 font-headline text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer" type="button">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">school</span>
           <span>Student Competitor Portal</span>
         </button>
       </div>
