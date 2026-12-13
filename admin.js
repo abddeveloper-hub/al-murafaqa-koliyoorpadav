@@ -8216,6 +8216,16 @@ async function renderTeamLeadersTab() {
 
               <button 
                 type="button" 
+                class="btn-edit-leader p-1.5 rounded-lg text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 transition-colors cursor-pointer"
+                title="Edit Team Leader"
+                data-id="${escapeHtml(leader.id)}"
+                onclick="window.openEditLeaderModal('${escapeHtml(leader.id)}')"
+              >
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+
+              <button 
+                type="button" 
                 class="btn-view-leader-roster p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                 title="View Enrolled Students & Stages"
                 data-id="${escapeHtml(leader.id)}"
@@ -8425,10 +8435,11 @@ function setupTeamLeaderControls() {
       const notes = document.getElementById('leader-form-notes').value.trim();
 
       const btn = document.getElementById('btn-save-team-leader');
+      const editingId = formAssign.dataset.editingId || '';
       btn.disabled = true;
 
       try {
-        const created = await db.createTeamLeader({
+        const payload = {
           institution_name: institution,
           leader_name: name,
           team_name: team,
@@ -8438,20 +8449,33 @@ function setupTeamLeaderControls() {
           status,
           token,
           notes,
-        });
+        };
 
-        document.getElementById('modal-assign-team-leader')?.classList.remove('show');
-        const shareUrl = getShareablePortalUrl(created.token, 'leader.html');
-
-        // Copy link directly and notify admin
-        navigator.clipboard.writeText(shareUrl);
-        if (created._cloudSyncWarning) {
-          showToast(`⚠️ Saved locally: ${created._cloudSyncWarning}`, 'warning');
+        if (editingId) {
+          const updated = await db.updateTeamLeader(editingId, payload);
+          delete formAssign.dataset.editingId;
+          document.getElementById('modal-assign-team-leader')?.classList.remove('show');
+          if (updated?._cloudSyncWarning) {
+            showToast(`⚠️ Updated locally: ${updated._cloudSyncWarning}`, 'warning');
+          } else {
+            showToast(`Team Leader "${name}" (${institution}) updated!`, 'success');
+          }
+          logAudit('TEAM_LEADER_UPDATED', `Updated team leader "${name}" (${institution})`);
         } else {
-          showToast(`Team Leader assigned! Access link for "${institution}" copied to clipboard.`, 'success');
+          const created = await db.createTeamLeader(payload);
+          document.getElementById('modal-assign-team-leader')?.classList.remove('show');
+          const shareUrl = getShareablePortalUrl(created.token, 'leader.html');
+
+          // Copy link directly and notify admin
+          navigator.clipboard.writeText(shareUrl);
+          if (created._cloudSyncWarning) {
+            showToast(`⚠️ Saved locally: ${created._cloudSyncWarning}`, 'warning');
+          } else {
+            showToast(`Team Leader assigned! Access link for "${institution}" copied to clipboard.`, 'success');
+          }
+          logAudit('TEAM_LEADER_PROVISIONED', `Assigned team leader "${name}" (${institution}) with token ${created.token}`);
         }
 
-        logAudit('TEAM_LEADER_PROVISIONED', `Assigned team leader "${name}" (${institution}) with token ${created.token}`);
         await loadAllData();
       } catch (err) {
         showToast('Failed to assign team leader: ' + err.message, 'error');
@@ -8841,7 +8865,15 @@ function setupAdminAssignmentControls() {
 // Open Assign Team Leader Modal
 window.openAssignLeaderModal = function () {
   const formAssign = document.getElementById('form-assign-team-leader');
-  if (formAssign) formAssign.reset();
+  if (formAssign) {
+    formAssign.reset();
+    delete formAssign.dataset.editingId;
+  }
+  const modalTitle = document.querySelector('#modal-assign-team-leader h3');
+  if (modalTitle) modalTitle.textContent = 'Assign Institutional Team Leader';
+  const saveBtnSpan = document.querySelector('#btn-save-team-leader span:last-child');
+  if (saveBtnSpan) saveBtnSpan.textContent = 'Assign Leader & Create Link';
+
   const tokenInput = document.getElementById('leader-form-token');
   const linkPreview = document.getElementById('leader-form-link-preview');
   const newToken = generateLeaderToken();
@@ -8850,6 +8882,46 @@ window.openAssignLeaderModal = function () {
     if (linkPreview) {
       linkPreview.textContent = getShareablePortalUrl(newToken, 'leader.html');
     }
+  }
+  document.getElementById('modal-assign-team-leader')?.classList.add('show');
+};
+
+// Open Edit Team Leader Modal
+window.openEditLeaderModal = async function (leaderId) {
+  const leaders = await db.getTeamLeaders();
+  const leader = (leaders || []).find((l) => String(l.id) === String(leaderId));
+  if (!leader) {
+    showToast('Team leader record not found.', 'error');
+    return;
+  }
+
+  const formAssign = document.getElementById('form-assign-team-leader');
+  if (formAssign) {
+    formAssign.reset();
+    formAssign.dataset.editingId = leader.id;
+  }
+  const modalTitle = document.querySelector('#modal-assign-team-leader h3');
+  if (modalTitle) modalTitle.textContent = 'Edit Institutional Team Leader';
+  const saveBtnSpan = document.querySelector('#btn-save-team-leader span:last-child');
+  if (saveBtnSpan) saveBtnSpan.textContent = 'Save Leader Changes';
+
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val ?? '';
+  };
+  setVal('leader-form-institution', leader.institution_name || '');
+  setVal('leader-form-name', leader.leader_name || '');
+  setVal('leader-form-team', leader.team_name || leader.institution_name || '');
+  setVal('leader-form-email', leader.leader_email || '');
+  setVal('leader-form-phone', leader.leader_phone || '');
+  setVal('leader-form-quota', leader.max_students || 50);
+  setVal('leader-form-status', leader.status || 'active');
+  setVal('leader-form-token', (leader.token || '').toUpperCase());
+  setVal('leader-form-notes', leader.notes || '');
+
+  const linkPreview = document.getElementById('leader-form-link-preview');
+  if (linkPreview) {
+    linkPreview.textContent = getShareablePortalUrl((leader.token || '').toUpperCase(), 'leader.html');
   }
   document.getElementById('modal-assign-team-leader')?.classList.add('show');
 };
