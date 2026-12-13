@@ -518,9 +518,43 @@
         
         <!-- Mobile Toggle & Search -->
         <div class="flex items-center gap-2.5 flex-1 min-w-0 max-w-sm">
-          <button id="mobile-menu-toggle" class="md:hidden w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-800 shrink-0">
+          <button id="mobile-menu-toggle" type="button" aria-label="Open Menu" class="md:hidden w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-800 shrink-0 cursor-pointer">
             <span class="material-symbols-outlined text-[20px]">menu</span>
           </button>
+          <script>
+            (function () {
+              var btn = document.getElementById('mobile-menu-toggle');
+              var closeBtn = document.getElementById('btn-close-sidebar');
+              var sidebar = document.getElementById('sidebar');
+              var backdrop = document.getElementById('sidebar-backdrop');
+              function openSb() {
+                if (!sidebar) return;
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                sidebar.style.transform = 'translateX(0)';
+                if (backdrop) backdrop.classList.remove('hidden');
+              }
+              function closeSb() {
+                if (!sidebar) return;
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                sidebar.style.transform = '';
+                if (backdrop) backdrop.classList.add('hidden');
+              }
+              if (btn) btn.addEventListener('click', function (e) {
+                if (window.__adminListenersReady) return;
+                e.stopPropagation();
+                if (sidebar && sidebar.classList.contains('-translate-x-full')) openSb();
+                else closeSb();
+              });
+              if (closeBtn) closeBtn.addEventListener('click', function () {
+                if (!window.__adminListenersReady) closeSb();
+              });
+              if (backdrop) backdrop.addEventListener('click', function () {
+                if (!window.__adminListenersReady) closeSb();
+              });
+            })();
+          </script>
           <div class="relative flex-1 min-w-0 flex items-center cursor-pointer" id="btn-trigger-cmd-palette">
             <span class="material-symbols-outlined absolute left-3 text-slate-400 pointer-events-none text-[18px]">search</span>
             <input id="global-search-input" class="w-full h-9 pl-9 pr-12 bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 text-[13px] rounded-lg focus:outline-none focus:bg-white focus:border-[#5B47B0] transition-colors cursor-pointer truncate" placeholder="Quick search..." type="text" readonly/>

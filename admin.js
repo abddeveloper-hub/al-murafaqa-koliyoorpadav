@@ -314,6 +314,7 @@ function setupEventListeners() {
 
   function openSidebar() {
     if (!sidebar) return;
+    sidebar.style.transform = '';
     sidebar.classList.remove('-translate-x-full');
     sidebar.classList.add('translate-x-0');
     if (backdrop) backdrop.classList.remove('hidden');
@@ -322,6 +323,7 @@ function setupEventListeners() {
 
   function closeSidebar() {
     if (!sidebar) return;
+    sidebar.style.transform = '';
     sidebar.classList.add('-translate-x-full');
     sidebar.classList.remove('translate-x-0');
     if (backdrop) backdrop.classList.add('hidden');
