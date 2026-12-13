@@ -12248,7 +12248,7 @@ function setupEnhancedAdminFeatures() {
     btnSample.addEventListener('click', () => {
       textBulk.value = [
         'code,title,category,day_number,time_slot,venue,participation_type,team_size_min,team_size_max,max_capacity,points_first,points_second,points_third',
-        'SNR-101,Classical Arabic Elocution,Senior,1,09:30 AM - 11:00 AM,Dome of Imam al-Shafi'i Arena,individual,1,1,40,10,5,3',
+        'SNR-101,Classical Arabic Elocution,Senior,1,09:30 AM - 11:00 AM,Main Auditorium,individual,1,1,40,10,5,3',
         'JNR-201,Arabic Calligraphy Workshop,Junior,1,11:30 AM - 01:00 PM,Ilm Auditorium,individual,1,1,35,10,5,3',
       ].join('\n');
       updateBulkPreview();
@@ -12274,7 +12274,7 @@ function setupEnhancedAdminFeatures() {
           const cat = (cols[2] || 'Senior').trim();
           const dayNum = Math.max(1, Number(cols[3] || 1) || 1);
           const timeSlot = (cols[4] || '10:00 AM - 12:00 PM').trim();
-          const venue = (cols[5] || 'Dome of Imam al-Shafi'i Arena').trim();
+          const venue = (cols[5] || 'Main Auditorium').trim();
           const pType = (cols[6] || 'individual').trim().toLowerCase() === 'team' ? 'team' : 'individual';
           const minSize = Math.max(1, Number(cols[7] || 1) || 1);
           const maxSize = Math.max(minSize, Number(cols[8] || minSize) || minSize);
