@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Judge Adjudication Portal • Al Murafaqa KOLIYOORPADAV EDITION</title>
+
+  <!-- Typography & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: "#5B47B0",
+              50: "#FDF5F6",
+              100: "#F7E2E6",
+              200: "#E8BDC6",
+              500: "#7C69D4",
+              600: "#5B47B0",
+              700: "#1E1848",
+              800: "#1E1848",
+              900: "#2A0613"
+            },
+            fest: {
+              cream: "#F8FAFC",
+              warm: "#FFFFFF",
+              surface: "#F8FAFC",
+              gold: "#D97706",
+              dark: "#0F172A"
+            }
+          },
+          fontFamily: {
+            display: ['Fractul', 'Noto Sans Arabic', 'sans-serif'],
+            body: ['Fractul', 'Noto Sans Arabic', 'sans-serif'],
+            arabic: ['"Noto Sans Arabic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        font-family: 'Fractul', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #FFFFFF;
+        color: #0F172A;
+      }
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      header, .no-print, #judge-toast-container, #view-judge-auth {
+        display: none !important;
+      }
+      body.printing-judge-grid #view-judge-dashboard {
+        display: none !important;
+      }
+      body.printing-judge-grid #judge-print-grid-container {
+        display: block !important;
+        padding: 0 !important;
+      }
+      #judge-print-grid-container table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      #judge-print-grid-container th,
+      #judge-print-grid-container td {
+        border: 1px solid #334155;
+        padding: 6px 8px;
+        text-align: left;
+      }
+      #judge-print-grid-container th {
+        background: #F1F5F9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
+</head>
+<body class="min-h-screen flex flex-col font-body selection:bg-brand-600 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="judge-toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ====================================================================== -->
+  <!-- 1. TOKEN AUTHENTICATION GATE -->
+  <!-- ====================================================================== -->
+  <section id="view-judge-auth" class="min-h-screen flex items-center justify-center p-4 bg-slate-50">
+    <div class="max-w-md w-full bg-white/95 backdrop-blur-md p-7 sm:p-9 rounded-3xl shadow-2xl border border-amber-900/10 text-center relative overflow-hidden">
+      <div class="absolute -top-16 -left-16 w-32 h-32 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -top-16 -right-16 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-[#312E81] to-[#6366F1] text-white flex items-center justify-center shadow-lg shadow-indigo-900/25 border border-indigo-200/30">
+        <span class="material-symbols-outlined text-[32px]">gavel</span>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-bold tracking-wide uppercase mb-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+        Board of Adjudication
+      </span>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Judge Portal Access</h1>
+      <p class="text-slate-600 text-xs sm:text-sm mt-1.5 mb-5">
+        Enter the confidential access token issued by festival administration to manage rules, criteria, and judgments for your assigned Fest.
+      </p>
+
+      <div id="judge-auth-error" class="hidden mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-left text-xs text-red-800 font-semibold flex items-start gap-2">
+        <span class="material-symbols-outlined text-[18px] text-red-600 shrink-0 mt-0.5">gpp_bad</span>
+        <span id="judge-auth-error-text">This token is invalid or has been revoked by the admin.</span>
+      </div>
+
+      <form id="form-judge-token-login" class="space-y-4 text-left">
+        <div>
+          <label for="input-judge-token" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+            Enter Access Token
+          </label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">vpn_key</span>
+            <input
+              type="text"
+              id="input-judge-token"
+              required
+              maxlength="32"
+              placeholder="e.g. JDG-XXXX-YYYY"
+              class="w-full h-12 pl-11 pr-4 bg-slate-50 border border-slate-300 rounded-xl font-mono text-base font-bold text-slate-900 tracking-wider placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 uppercase"
+            />
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">Direct links (<code class="text-[10px]">?token=...</code>) authenticate automatically.</p>
+        </div>
+
+        <button
+          type="submit"
+          id="btn-verify-judge-token"
+          class="w-full h-12 bg-gradient-to-r from-[#312E81] via-[#4338CA] to-[#312E81] hover:brightness-110 text-white font-bold rounded-xl shadow-lg shadow-indigo-900/20 transition-all flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-[20px]">lock_open</span>
+          <span>Verify Token &amp; Open Fest Desk</span>
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <a href="login.html" class="hover:text-slate-800 font-semibold flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">arrow_back</span>
+          <span>Portal Gateway</span>
+        </a>
+        <a href="judgment.html" class="text-indigo-700 hover:underline font-semibold">Public Judgments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 2. AUTHENTICATED JUDGE WORKSPACE (LOCKED TO ASSIGNED FEST) -->
+  <!-- ====================================================================== -->
+  <div id="view-judge-dashboard" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 px-4 sm:px-6 py-3.5">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-[22px]">gavel</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="judge-scope-chip" class="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-800 text-[10px] font-extrabold uppercase tracking-wider">
+                Assigned Fest Desk
+              </span>
+              <span id="badge-judge-token-chip" class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-mono text-[11px] font-bold">
+                JDG-XXXX
+              </span>
+            </div>
+            <h1 id="header-fest-title" class="font-bold text-base sm:text-lg text-slate-900 truncate mt-0.5">
+              Assigned Fest Competition
+            </h1>
+            <p id="header-judge-meta" class="text-xs text-slate-500 truncate">
+              Judge: --- • Category: ---
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <span id="judge-pub-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Draft – Ready to Sync</span>
+          </span>
+          <a id="btn-view-public-judgment" href="judgment.html" target="_blank" class="hidden px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>View Public Page</span>
+          </a>
+          <button type="button" id="btn-print-judge-filled-grid" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">grid_on</span>
+            <span>Print Filled Grid</span>
+          </button>
+          <button type="button" id="btn-print-judge-blank-grid" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">table_chart</span>
+            <span>Print Blank Grid</span>
+          </button>
+          <button type="button" id="btn-print-judge-sheet" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">print</span>
+            <span>Print Jury Sheet</span>
+          </button>
+          <button type="button" id="btn-judge-logout" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+      <!-- Empty State when Admin has not assigned any Programmes yet -->
+      <section id="judge-no-programmes-state" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mx-auto">
+          <span class="material-symbols-outlined text-[30px]">event_upcoming</span>
+        </div>
+        <div class="space-y-1 max-w-md mx-auto">
+          <h2 id="judge-empty-title" class="text-xl font-bold text-slate-900">No Programmes Assigned Yet</h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Your judge login code is active! Admin has not assigned any programmes to your account yet. Once Admin assigns your programmes, tap Refresh below to begin scoring.
+          </p>
+        </div>
+        <div class="pt-1">
+          <button type="button" id="btn-refresh-judge-assignments" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs inline-flex items-center gap-2 shadow-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[17px]">refresh</span>
+            <span>Refresh Assigned Programmes</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Multi-Programme Switcher Bar -->
+      <section id="judge-programme-switcher" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-indigo-700">view_agenda</span>
+            <h2 class="text-sm font-bold text-slate-900">Your Assigned Programmes</h2>
+            <span id="judge-assigned-count-pill" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold">0 assigned</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="judge-assigned-fest-select" class="h-9 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 sm:min-w-[260px] focus:outline-none focus:border-indigo-600">
+              <!-- Populated dynamically -->
+            </select>
+            <button type="button" id="btn-refresh-judge-assignments-bar" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer" title="Refresh Assigned Programmes">
+              <span class="material-symbols-outlined text-[15px]">refresh</span>
+              <span>Sync</span>
+            </button>
+          </div>
+        </div>
+        <div id="judge-assigned-pills-list" class="flex items-center gap-2 flex-wrap">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <div id="judge-active-workspace-container" class="space-y-6">
+      <!-- Assigned Fest Details Card -->
+      <section class="bg-gradient-to-r from-[#312E81] via-[#3730A3] to-[#4F46E5] text-white rounded-3xl p-6 shadow-xl border border-indigo-400/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center gap-2 text-xs text-indigo-200 font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[16px]">lock</span>
+            <span>Exclusive Adjudication Scope</span>
+          </div>
+          <h2 id="fest-banner-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight truncate">Fest Title</h2>
+          <p id="fest-banner-details" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+            Official competition rules &amp; judging desk
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-xs space-y-1 shrink-0 min-w-[235px]">
+          <div class="text-indigo-200 uppercase font-bold text-[10px]">Adjudicator Scope &amp; Weight</div>
+          <div id="fest-banner-judge" class="font-bold text-sm text-white">Judge Name</div>
+          <div id="fest-banner-meta-chips" class="flex flex-wrap gap-1.5 pt-1">
+            <span id="judge-config-decimals-badge" class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold">Decimals: Allowed</span>
+            <span id="judge-config-weight-badge" class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold">Weight: 1.0x</span>
+          </div>
+          <div id="judge-last-synced-label" class="text-[11px] text-indigo-200 pt-0.5">Not yet synced with Admin</div>
+        </div>
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- INDIVIDUAL EVALUATION SCORECARD WORKSPACE (DRAFT -> SUBMIT WORKFLOW) -->
+      <!-- ====================================================================== -->
+      <section id="judge-evaluation-workspace" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold uppercase tracking-wider">
+                Official Criterion Evaluation
+              </span>
+              <span id="judge-sc-programme-lock-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+                Accepting Evaluations
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Participant &amp; Team Scorecard Desk</h3>
+            <p class="text-xs text-slate-500">Select an assigned competitor or team, enter criterion marks, save drafts safely, and confirm final submission.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="judge-sc-save-state" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold border border-slate-200">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span>Ready</span>
+            </div>
+            <button type="button" id="btn-judge-sc-retry-sync" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+              Retry Save
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <!-- Left Roster List (4 cols) -->
+          <div class="lg:col-span-4 p-4 sm:p-5 bg-slate-50/70 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Assigned Participants / Teams</span>
+              <button type="button" id="btn-judge-sc-add-manual" class="text-[11px] font-bold text-indigo-700 hover:underline cursor-pointer">
+                + Add Contender
+              </button>
+            </div>
+
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[16px]">search</span>
+              <input type="text" id="judge-sc-search" placeholder="Search name, chest code, team..." class="w-full h-9 pl-9 pr-3 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-600"/>
+            </div>
+
+            <div id="judge-sc-manual-box" class="hidden p-3 bg-white border border-indigo-200 rounded-xl space-y-2">
+              <div class="text-[11px] font-bold text-indigo-900">Add Unlisted Participant / Team</div>
+              <input type="text" id="judge-sc-manual-name" class="w-full h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs" placeholder="Participant or Team Name *">
+              <div class="grid grid-cols-2 gap-1.5">
+                <input type="text" id="judge-sc-manual-inst" class="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs" placeholder="Institution">
+                <input type="text" id="judge-sc-manual-chest" class="h-8 px-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono" placeholder="Chest #">
+              </div>
+              <button type="button" id="btn-judge-sc-confirm-manual" class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Add &amp; Select</button>
+            </div>
+
+            <div id="judge-sc-competitors-list" class="space-y-1.5 max-h-[430px] overflow-y-auto custom-scroll pr-0.5">
+              <div class="p-4 text-center text-xs text-slate-400 bg-white border border-slate-200 rounded-xl">
+                Loading competitors...
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Scorecard Marks Entry (8 cols) -->
+          <div class="lg:col-span-8 p-5 sm:p-6 space-y-5">
+            <div id="judge-sc-empty-state" class="py-12 text-center space-y-3">
+              <span class="material-symbols-outlined text-[36px] text-slate-300">fact_check</span>
+              <div class="text-sm font-bold text-slate-700">Select a Participant or Team on the Left</div>
+              <p class="text-xs text-slate-500">Each judge keeps an independent scorecard and never overwrites another judge's marks.</p>
+              <button type="button" onclick="document.getElementById('btn-judge-sc-add-manual')?.click()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+                <span class="material-symbols-outlined text-[15px]">person_add</span>
+                <span>Add Contender to Score Now</span>
+              </button>
+            </div>
+
+            <div id="judge-sc-active-form" class="hidden space-y-4">
+              <!-- Competitor Header -->
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="judge-sc-chest-pill" class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-bold text-slate-700">—</span>
+                    <span id="judge-sc-type-pill" class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-bold uppercase">Individual</span>
+                    <span id="judge-sc-workflow-pill" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold uppercase">NOT STARTED</span>
+                    <span id="judge-sc-version-pill" class="text-[10px] font-mono text-slate-400">v1</span>
+                  </div>
+                  <h4 id="judge-sc-active-name" class="text-xl font-bold text-slate-900 mt-1 truncate">Participant Name</h4>
+                  <p id="judge-sc-active-inst" class="text-xs text-slate-500 truncate">Institution</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <select id="judge-sc-entry-status" class="h-9 py-1 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-600">
+                    <option value="scored">Present / Scored</option>
+                    <option value="absent">Absent (AB)</option>
+                    <option value="dq">Disqualified (DQ)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Reopen Notice Banner -->
+              <div id="judge-sc-reopen-banner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-0.5">
+                <div class="font-bold flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-amber-700">lock_open</span>
+                  <span>Reopened for Correction by Administration</span>
+                </div>
+                <p id="judge-sc-reopen-reason" class="text-amber-900"></p>
+              </div>
+
+              <!-- Locked Banner -->
+              <div id="judge-sc-locked-banner" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0">lock</span>
+                <span id="judge-sc-locked-text">This evaluation is submitted and locked. Duplicate edits are prevented unless reopened by an Administrator.</span>
+              </div>
+
+              <!-- Quick Total Helper (Auto-Splits Into Criteria) -->
+              <div id="judge-sc-quick-total-bar" class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <div class="text-xs font-bold text-indigo-950">Quick Score (Auto-fills criteria below)</div>
+                  <div class="text-[11px] text-indigo-800/80">Type one total mark (e.g. 88) or tap a preset — or fill each criterion row below.</div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap shrink-0">
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="judge-sc-quick-total" min="0" max="100" step="0.5" placeholder="0–100" class="w-20 h-9 px-2 bg-white border border-indigo-300 focus:border-[#5B47B0] rounded-lg font-mono text-sm font-extrabold text-center text-slate-900 focus:outline-none"/>
+                    <span id="judge-sc-quick-total-max" class="text-xs font-mono font-bold text-indigo-700">/ 100</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" class="btn-judge-sc-preset px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 font-mono text-[11px] font-bold text-indigo-900 cursor-pointer" data-score="95">95</button>
+                    <button type="button" class="btn-judge-sc-preset px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 font-mono text-[11px] font-bold text-indigo-900 cursor-pointer" data-score="85">85</button>
+                    <button type="button" class="btn-judge-sc-preset px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 font-mono text-[11px] font-bold text-indigo-900 cursor-pointer" data-score="75">75</button>
+                    <button type="button" class="btn-judge-sc-preset px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 font-mono text-[11px] font-bold text-indigo-900 cursor-pointer" data-score="65">65</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Criterion Marks Table -->
+              <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px] tracking-wider">
+                    <tr>
+                      <th class="py-3 px-4">Criterion</th>
+                      <th class="py-3 px-4 text-right w-28">Maximum Marks</th>
+                      <th class="py-3 px-4 text-right w-40">Judge's Marks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="judge-sc-criteria-tbody" class="divide-y divide-slate-100 bg-white">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                  <tfoot class="bg-slate-50 border-t-2 border-slate-200 font-bold text-slate-900">
+                    <tr>
+                      <td class="py-3 px-4 text-xs uppercase tracking-wider">Total Marks</td>
+                      <td id="judge-sc-max-total" class="py-3 px-4 text-right font-mono text-sm">100</td>
+                      <td class="py-3 px-4 text-right">
+                        <span id="judge-sc-awarded-total" class="inline-flex items-center px-3 py-1 rounded-lg bg-indigo-600 text-white font-mono text-sm font-extrabold">0</span>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <!-- Inline Validation Errors -->
+              <div id="judge-sc-validation-errors" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold"></div>
+
+              <!-- Auto Metrics Strip + Penalty + Remarks -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-500 block">Remaining Capacity</span>
+                  <span id="judge-sc-remaining-marks" class="font-mono font-extrabold text-sm text-slate-900">100 pts left</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-500 block">Penalty Deduction</span>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <input type="number" id="judge-sc-penalty" min="0" max="50" step="0.5" value="0" class="w-16 h-7 px-2 bg-white border border-slate-200 rounded-lg font-mono text-xs font-bold text-red-700">
+                    <input type="text" id="judge-sc-penalty-reason" class="flex-1 h-7 px-2 bg-white border border-slate-200 rounded-lg text-[11px]" placeholder="Reason (opt)">
+                  </div>
+                </div>
+                <div class="sm:text-right">
+                  <span class="text-[10px] uppercase font-bold text-slate-500 block">Net Final Score</span>
+                  <span id="judge-sc-net-final" class="font-mono font-extrabold text-base text-[#5B47B0]">0 / 100</span>
+                  <span id="judge-sc-grade-pill" class="ml-1.5 inline-flex px-2 py-0.5 rounded border font-mono text-[10px] font-bold bg-slate-100 text-slate-700 border-slate-300">—</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="judge-sc-remarks" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Optional Judge Remarks</label>
+                <textarea id="judge-sc-remarks" rows="2" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:bg-white" placeholder="Optional technical feedback, strengths, or tie-break observations..."></textarea>
+              </div>
+
+              <!-- Draft vs Final Submit Bar -->
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-[11px] text-slate-500">Drafts stay editable. Submitting locks the scorecard against silent overwrites.</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" id="btn-judge-save-draft" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+                    <span class="material-symbols-outlined text-[16px]">save</span>
+                    <span>Save Draft</span>
+                  </button>
+                  <button type="button" id="btn-judge-submit-eval" class="px-4 py-2.5 rounded-xl bg-[#5B47B0] hover:bg-[#1E1848] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50">
+                    <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                    <span>Submit Evaluation</span>
+                  </button>
+                  <button type="button" id="btn-judge-submit-next" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50">
+                    <span>Submit &amp; Next</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rules Overview & Guidelines -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="material-symbols-outlined text-indigo-600">description</span>
+              <span>General Judging Guidelines &amp; Overview</span>
+            </h3>
+            <p class="text-xs text-slate-500">Provide overall judging philosophy, time limits, disqualification conditions, or official preamble.</p>
+          </div>
+        </div>
+        <textarea
+          id="judge-rules-summary"
+          rows="3"
+          placeholder="Enter general adjudication rules, time limits, eligibility or tie-breaker instructions..."
+          class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:bg-white"
+        ></textarea>
+      </section>
+
+      <!-- Structured Judgment Rules & Criteria Builder -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="material-symbols-outlined text-amber-600">rule</span>
+              <span>Judgment Rules &amp; Evaluation Criteria</span>
+            </h3>
+            <p class="text-xs text-slate-500">Define rules and optional max points — any rule with points automatically becomes a scoring column in the grid below.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="select-judge-rubric-preset" class="h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-600" title="Choose Discipline Rubric Template">
+              <option value="standard">General Cultural (30/30/20/20)</option>
+              <option value="qiraath">Qira'ath &amp; Recitation (35/25/25/15)</option>
+              <option value="oratory">Elocution &amp; Oratory (30/25/30/15)</option>
+              <option value="arts">Calligraphy &amp; Arts (35/30/20/15)</option>
+              <option value="debate">Debate &amp; Ensemble (35/25/20/20)</option>
+            </select>
+            <button type="button" id="btn-load-rubric-preset" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
+              <span>Apply 100-Pt Rubric</span>
+            </button>
+            <button type="button" id="btn-add-judge-rule" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Add Rule / Criterion</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="judge-rules-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Criterion Scoring Grid & Jury Remarks Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-600">grid_on</span>
+                <span>Fast Scoring Grid &amp; Jury Remarks</span>
+              </h3>
+              <span id="judge-grid-summary" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold">
+                Direct Score Grid
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Score competitors row-by-row like a spreadsheet. Totals and live rankings update automatically; press Enter or ↑/↓ to jump cells.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-judge-blind-mode" aria-pressed="false" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer" title="Hide institution names while scoring">
+              <span class="material-symbols-outlined text-[15px]">visibility_off</span>
+              <span>Blind Mode: OFF</span>
+            </button>
+            <button type="button" id="btn-load-fest-competitors" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">group_add</span>
+              <span>Import Fest Competitors</span>
+            </button>
+            <button type="button" id="btn-sort-judge-grid" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">leaderboard</span>
+              <span>Sort by Rank</span>
+            </button>
+            <button type="button" id="btn-add-judge-remark" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>Add Competitor Row</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[17px]">search</span>
+            <input type="text" id="judge-grid-search" placeholder="Filter competitors in grid..." class="w-full h-9 pl-9 pr-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-600"/>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap text-xs font-semibold text-slate-500">
+            <span id="judge-grid-stats" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px]">Mean: — • High: —</span>
+            <span id="judge-grid-progress">0 competitors scored</span>
+          </div>
+        </div>
+
+        <div id="judge-remarks-list" class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <!-- Spreadsheet Scoring Grid rendered here -->
+        </div>
+      </section>
+
+      <!-- Print Signature Sheet (Print Only) -->
+      <section class="hidden print:block bg-white border-t-2 border-slate-900 pt-4 mt-6 text-xs text-slate-700">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <p class="font-bold text-slate-900">Jury Certification &amp; Declaration</p>
+            <p class="text-[11px] text-slate-500 mt-1">I certify that all marks and remarks recorded above reflect impartial evaluation per Al Murafaqa rules.</p>
+          </div>
+          <div class="text-center min-w-[180px]">
+            <div class="h-10 border-b border-slate-500 mb-1"></div>
+            <span class="text-[10px] font-bold uppercase tracking-wider">Adjudicator Signature &amp; Date</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save & Sync Sticky Footer Bar -->
+      <section class="no-print bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 sm:sticky sm:bottom-4 z-30">
+        <div class="space-y-0.5 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-bold text-slate-900">Ready to send updates to Administration?</span>
+            <span id="judge-draft-status" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[10px]">All synced</span>
+          </div>
+          <div class="text-slate-500">Drafts auto-save locally as you score. Saving immediately syncs with the Admin Dashboard.</div>
+        </div>
+        <button type="button" id="btn-save-sync-judgment" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#312E81] to-[#4F46E5] hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-900/20 transition-all cursor-pointer shrink-0 active:scale-[0.99]">
+          <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+          <span>Save &amp; Sync to Admin</span>
+        </button>
+      </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Final Submission Confirmation Modal -->
+  <div id="modal-confirm-judge-submit" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#5B47B0]/10 text-[#5B47B0] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">verified</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900">Confirm Final Evaluation Submission</h3>
+            <p class="text-xs text-slate-500">Submitted marks cannot be changed unless reopened by Admin.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-confirm-submit" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-1 cursor-pointer">&times;</button>
+      </div>
+      <div id="confirm-submit-summary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-800"></div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btn-cancel-confirm-submit" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Review Again</button>
+        <button type="button" id="btn-confirm-final-submit" class="px-5 py-2.5 rounded-xl bg-[#5B47B0] hover:bg-[#1E1848] text-white font-bold text-xs shadow-sm cursor-pointer">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Jury Scoring Grid Container (Hidden on Screen) -->
+  <div id="judge-print-grid-container" class="hidden"></div>
+
+  <script type="module" src="./judge.js"></script>
+</body>
+</html>

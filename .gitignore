@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+
+# Database Snapshots & Test Artifacts
+backups/
+test-results/
+playwright-report/
+
+# Editor & OS files
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>Accredited Contenders &amp; Participants Directory • Al Murafaqa KOLIYOORPADAV EDITION</title>
+
+  <!-- Typography & Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            white: "#FFFFFF",
+            black: "#140F36",
+            "fest-red": "#5B47B0",
+            "fest-red-dark": "#1E1848",
+            "fest-red-light": "#7C69D4",
+            "fest-orange": "#E89823",
+            "fest-orange-warm": "#F3C13A",
+            "fest-gold": "#F5F3FF",
+            "fest-dark": "#140F36",
+            "fest-cream": "#F5F3FF",
+            primary: "#5B47B0",
+            "primary-container": "#6E5AC4",
+            "secondary-container": "#3B2D7A"
+          },
+          fontFamily: {
+            headline: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            body: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            syne: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            sans: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            display: ["Fractul", "Noto Sans Arabic", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        overflow-x: clip;
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+        background-color: #F5F3FF;
+        color: #140F36;
+      }
+      button, input, select, textarea {
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(91, 71, 176, 0.25);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(91, 71, 176, 0.45);
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media print {
+      body { background: #FFFFFF !important; }
+      header, nav, footer, #mobile-drawer, #drawer-backdrop, #modal-participant-id, #btn-print-participants-dir { display: none !important; }
+      #participants-grid { gap: 10px !important; }
+      .participant-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+  <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-fest-orange selection:text-white">
+
+  <!-- ================= TOP NAVIGATION HEADER ================= -->
+  <header class="fixed top-0 w-full z-40 bg-fest-red-dark/95 backdrop-blur-xl border-b border-fest-gold/25 shadow-md">
+    <div class="h-20 px-4 sm:px-6 max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
+      
+      <!-- Logo & Branding -->
+      <a href="home.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group cursor-pointer">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md ring-2 ring-white/80 shrink-0 group-hover:scale-105 transition-transform">
+          <img alt="Al Murafaqa Emblem" class="w-full h-full object-contain" src="hero-emblem.png">
+        </div>
+        <div class="flex flex-col min-w-0 justify-center">
+          <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap sm:flex-nowrap min-w-0">
+            <span class="font-headline text-[19px] sm:text-[26px] text-white tracking-tight truncate leading-none font-extrabold">Al Murafaqa</span>
+            <span class="font-headline text-[12px] sm:text-[22px] text-fest-gold font-bold bg-white/10 px-2 sm:px-3 py-0.5 sm:py-1.5 rounded-lg sm:rounded-xl border border-fest-gold/30 leading-none truncate max-w-full">Koliyoorpadav</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="font-body text-[10px] sm:text-[11px] text-fest-gold font-extrabold tracking-widest uppercase truncate">KOLIYOORPADAV EDITION • CONTENDERS</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Shortcuts -->
+      <div class="flex items-center gap-2.5">
+        <a href="home.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-[16px] text-fest-gold">home</span>
+          <span>Home</span>
+        </a>
+        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shadow-md transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">school</span>
+          <span>Portal</span>
+        </a>
+
+        <!-- Modern Luxury Menu Toggle Button -->
+        <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-fest-gold/30 hover:border-fest-gold/60 text-white transition-all shadow-md group cursor-pointer active:scale-95 backdrop-blur-md">
+          <span class="font-body text-xs sm:text-sm font-bold tracking-wider uppercase text-fest-cream group-hover:text-fest-gold transition-colors">Menu</span>
+          <div class="w-7 h-7 rounded-lg bg-fest-red/40 border border-fest-gold/40 flex items-center justify-center text-fest-gold group-hover:bg-fest-red/60 transition-all">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OUT MOBILE NAVIGATION DRAWER ================= -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+  <div id="mobile-menu-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] sm:w-[380px] max-w-[88vw] z-50 bg-[#2A0813]/98 backdrop-blur-2xl border-l border-fest-gold/30 shadow-[-16px_0_48px_rgba(0,0,0,0.7)] flex flex-col justify-between transition-transform duration-300 translate-x-full overflow-hidden">
+    
+    <!-- Top Ornamental Amber Light Glow inside Drawer -->
+    <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-fest-gold/15 blur-3xl pointer-events-none"></div>
+
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto scrollbar-none p-5 sm:p-6 flex flex-col gap-6 relative z-10">
+      
+      <!-- Drawer Header with Emblem Brand -->
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-200/20 via-fest-red/40 to-black/60 p-1.5 flex items-center justify-center shadow-lg border border-fest-gold/40 shrink-0">
+            <img src="hero-emblem.png" alt="Emblem" class="w-full h-full object-contain filter drop-shadow-sm">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-lg sm:text-xl font-extrabold text-white leading-tight tracking-tight">Al Murafaqa</span>
+            <span class="font-headline text-[13px] sm:text-[14px] text-fest-gold font-bold truncate mt-0.5">Koliyoorpadav</span>
+            <span class="font-body text-[10px] text-fest-cream/70 font-bold tracking-widest uppercase mt-0.5">KOLIYOORPADAV EDITION</span>
+          </div>
+        </div>
+        <button id="close-mobile-menu" aria-label="Close menu" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all active:scale-90 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Navigation Links Container -->
+      <nav class="flex flex-col gap-5 font-body">
+
+        <!-- Category: FESTIVAL EXPLORE -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 px-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-fest-gold/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-fest-gold/60"></span>
+            <span>Explore</span>
+          </div>
+          
+          <a href="index.html" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Welcome &amp; Overview</span>
+            </div>
+            <span class="material-symbols-outlined text-white/30 text-[18px] group-hover:text-fest-gold group-hover:translate-x-0.5 transition-all">chevron_right</span>
+          </a>
+
+          <a href="home.html#explore-section" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">explore</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Explore Theme</span>
+            </div>
+            <span class="material-symbols-outlined text-white/30 text-[18px] group-hover:text-fest-gold group-hover:translate-x-0.5 transition-all">chevron_right</span>
+          </a>
+
+          <a href="home.html#video-en-vivo" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">live_tv</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Main Stage Live</span>
+            </div>
+            <span class="text-[10px] text-fest-orange font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-fest-orange/10 border border-fest-orange/20">Stream</span>
+          </a>
+
+          <a href="home.html#thematic-tracks" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">palette</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Thematic Tracks</span>
+            </div>
+            <span class="material-symbols-outlined text-white/30 text-[18px] group-hover:text-fest-gold group-hover:translate-x-0.5 transition-all">chevron_right</span>
+          </a>
+        </div>
+
+        <!-- Category: FESTIVAL PROGRAMMES & COMPETITIONS -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 px-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-fest-gold/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-fest-gold/60"></span>
+            <span>Gathering &amp; Results</span>
+          </div>
+
+          <!-- Festival Schedule: Uniform Styling (No extra plate highlight) -->
+          <a href="schedule.html" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Festival Schedule</span>
+            </div>
+            <span class="text-[10px] text-fest-cream/80 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Day 3</span>
+          </a>
+
+          <!-- Official Results & Podium: Uniform Styling -->
+          <a href="results.html" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">emoji_events</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Official Results &amp; Podium</span>
+            </div>
+            <span class="text-[10px] text-amber-300 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Live
+            </span>
+          </a>
+
+          <!-- Participants Directory: Uniform Styling -->
+          <a href="participants.html" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">badge</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Participants Directory</span>
+            </div>
+            <span class="material-symbols-outlined text-white/30 text-[18px] group-hover:text-fest-gold group-hover:translate-x-0.5 transition-all">chevron_right</span>
+          </a>
+        </div>
+
+        <!-- Category: ACCESS & PASSES -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2 px-2 pb-1 text-[10px] font-extrabold uppercase tracking-widest text-fest-gold/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-fest-gold/60"></span>
+            <span>Portals</span>
+          </div>
+
+          <a href="login.html" class="drawer-link group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-white/90 hover:bg-white/10 border border-transparent hover:border-fest-gold/25 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-fest-gold group-hover:bg-fest-gold/20 group-hover:border-fest-gold/40 transition-all shrink-0">
+                <span class="material-symbols-outlined text-[18px]">school</span>
+              </div>
+              <span class="font-medium text-xs sm:text-sm text-white/90 group-hover:text-white transition-colors truncate">Competitor Portal</span>
+            </div>
+            <span class="material-symbols-outlined text-white/30 text-[18px] group-hover:text-fest-gold group-hover:translate-x-0.5 transition-all">chevron_right</span>
+          </a>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-5 sm:p-6 border-t border-white/10 flex flex-col gap-2.5 relative z-10 bg-black/30">
+      <a href="home.html" class="w-full py-2.5 px-4 rounded-xl bg-fest-red hover:bg-fest-red-light text-white font-bold text-center text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">explore</span>
+        <span>Back to Main Stage</span>
+      </a>
+      <span id="participants-drawer-status" class="text-center font-body text-[10px] sm:text-[11px] text-fest-cream/60">
+        Al Murafaqa • KOLIYOORPADAV EDITION • Directory
+      </span>
+    </div>
+  </div>
+
+  <!-- ================= MAIN VIEW CONTAINER ================= -->
+  <main class="flex-1 w-full pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col gap-8">
+    
+    <!-- Hero / Title Header Section -->
+    <div class="relative w-full rounded-3xl bg-gradient-to-br from-[#45101F] via-[#68132B] to-[#140F36] border border-fest-gold/30 p-6 sm:p-10 shadow-xl overflow-hidden text-white flex flex-col gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-fest-orange/20 text-fest-gold border border-fest-orange/40">
+          <span class="material-symbols-outlined text-[15px]">badge</span>
+          <span>Accredited Delegates &amp; Contenders</span>
+        </span>
+        <span id="participants-counter" class="text-xs font-bold text-fest-cream bg-white/10 px-2.5 py-1 rounded-lg">Synchronizing...</span>
+      </div>
+
+      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Participants &amp; Contenders Directory
+      </h1>
+      <p class="font-body text-xs sm:text-sm text-fest-cream/85 max-w-2xl leading-relaxed">
+        Browse accredited student performers, delegation contenders, and competitors across all five thematic tracks. Click any participant to open their official digital ID and inspect their festival QR accreditation.
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center gap-3">
+        <a href="home.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-all">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Festival Home Page</span>
+        </a>
+        <a href="schedule.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-fest-orange hover:bg-fest-orange-warm text-white font-bold text-xs transition-all shadow-md">
+          <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+          <span>View Competition Schedule</span>
+        </a>
+        <button type="button" id="btn-print-participants-dir" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#45101F] hover:bg-fest-cream font-bold text-xs transition-all shadow-md cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]">print</span>
+          <span>Print Roster</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar, Institution Dropdown & Category Filters Toolbar -->
+    <div class="w-full bg-white rounded-2xl p-4 sm:p-5 border border-fest-gold/30 shadow-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <!-- Search Input + Institution Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+        <div class="relative flex-1 min-w-0">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-[20px]">search</span>
+          <input type="text" id="participants-search-input" placeholder="Search by name, student code (e.g. STU-1001), chest number, college..." class="w-full h-11 pl-10 pr-4 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-fest-orange focus:bg-white transition-all">
+        </div>
+        <select id="participants-inst-filter" aria-label="Filter by Delegation" class="h-11 px-3 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-semibold text-neutral-800 focus:outline-none focus:border-fest-orange sm:max-w-[210px]">
+          <option value="all">All Delegations</option>
+        </select>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div id="participants-cat-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 custom-scroll text-xs">
+        <button type="button" class="participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-[#45101F] text-white shadow-sm cursor-pointer shrink-0" data-category="all">All Contenders</button>
+        <button type="button" class="participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer shrink-0" data-category="Senior">Senior</button>
+        <button type="button" class="participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer shrink-0" data-category="Junior">Junior</button>
+        <button type="button" class="participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer shrink-0" data-category="Sub-Junior">Sub-Junior</button>
+      </div>
+    </div>
+
+    <!-- Participants Cards Grid -->
+    <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="participants-empty-state" class="hidden p-12 text-center bg-white rounded-3xl border border-dashed border-neutral-300">
+      <div class="w-16 h-16 rounded-2xl bg-fest-orange/10 text-fest-red flex items-center justify-center mx-auto mb-3">
+        <span class="material-symbols-outlined text-[32px]">person_search</span>
+      </div>
+      <h3 class="font-headline text-lg font-bold text-neutral-800">No participants match your criteria</h3>
+      <p class="font-body text-xs text-neutral-500 mt-1 max-w-sm mx-auto">Try searching with a different name, student code, or select "All Contenders" from the category filter.</p>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full bg-[#45101F] text-fest-cream py-8 px-4 sm:px-6 border-t border-fest-gold/30 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body">
+      <div class="flex items-center gap-3">
+        <img src="hero-emblem.png" alt="Emblem" class="w-8 h-8 object-contain">
+        <span>© 2025 Al Murafaqa Cultural &amp; Literary Gathering. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4 text-fest-gold">
+        <a href="home.html" class="hover:underline">Home</a>
+        <span>•</span>
+        <a href="schedule.html" class="hover:underline">Schedule</a>
+        <span>•</span>
+        <a href="login.html" class="hover:underline">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: DIGITAL PARTICIPANT ID & FESTIVAL QR ================= -->
+  <div id="modal-participant-id" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-animate relative w-full max-w-sm sm:max-w-md rounded-3xl bg-gradient-to-b from-[#3D0A1A] via-[#2A0612] to-[#160209] border border-fest-gold/40 p-5 sm:p-7 flex flex-col gap-3.5 shadow-2xl text-white overflow-hidden my-auto">
+      
+      <!-- Lanyard Slot Top Illusion -->
+      <div class="w-16 h-1.5 rounded-full bg-fest-gold/30 mx-auto -mt-1 mb-0.5"></div>
+
+      <!-- Close Button -->
+      <button type="button" id="close-participant-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer z-20">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+
+      <!-- Badge Header with Festival Logo -->
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
+            <img src="hero-emblem.png" alt="Al Murafaqa Emblem" class="w-full h-full object-contain">
+          </div>
+          <div class="min-w-0">
+            <span class="font-headline text-base font-extrabold text-white block leading-tight truncate">Al Murafaqa</span>
+            <span class="font-body text-[10px] text-fest-gold font-bold tracking-widest uppercase block truncate">Official Competitor Pass</span>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold tracking-wider uppercase shrink-0">
+          <span class="material-symbols-outlined text-[13px]">verified</span>
+          <span>Verified</span>
+        </span>
+      </div>
+
+      <!-- Participant Profile Card Body -->
+      <div class="flex flex-col items-center text-center gap-2.5 pt-1">
+        <!-- Avatar with Initials -->
+        <div class="relative">
+          <div id="modal-p-avatar" class="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-gradient-to-br from-fest-orange to-fest-gold p-0.5 shadow-xl flex items-center justify-center">
+            <div class="w-full h-full rounded-[14px] bg-[#2A0612] flex items-center justify-center font-headline text-2xl font-black text-fest-gold">
+              <span id="modal-p-initials">--</span>
+            </div>
+          </div>
+          <span id="modal-p-category-pill" class="absolute -bottom-2 inset-x-0 mx-auto w-max px-2.5 py-0.5 rounded-full bg-fest-orange text-white text-[10px] font-bold uppercase tracking-wider shadow-md">Senior</span>
+        </div>
+
+        <!-- Name & Codes -->
+        <div class="mt-1">
+          <h3 id="modal-p-name" class="font-headline text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">Participant Name</h3>
+          <div class="flex items-center justify-center gap-2 mt-1">
+            <span id="modal-p-code" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-white/10 text-amber-200 border border-white/10">STU-101</span>
+            <span id="modal-p-ticket" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/10">ALM-101</span>
+          </div>
+        </div>
+
+        <!-- Institution & Campus -->
+        <div class="w-full p-2 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-xs text-fest-cream/90">
+          <span class="material-symbols-outlined text-[16px] text-fest-gold">domain</span>
+          <span id="modal-p-institution" class="font-semibold truncate">Institution Delegation</span>
+        </div>
+      </div>
+
+      <!-- Assigned Competitions Showcase -->
+      <div class="w-full p-3 rounded-2xl bg-black/30 border border-white/10 flex flex-col gap-1.5 text-left">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-fest-gold/80 flex items-center justify-between">
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">military_tech</span>
+            <span>Allocated Competition Stages</span>
+          </span>
+          <span id="modal-p-events-count" class="font-mono text-[10px] text-white/70">0 Stages</span>
+        </div>
+        <div id="modal-p-events-list" class="space-y-1 max-h-24 overflow-y-auto custom-scroll text-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- QR Code Section: OPENS PARTICIPANT PROFILE -->
+      <div class="p-3.5 rounded-2xl bg-white text-neutral-900 flex flex-col items-center justify-center shadow-lg border border-fest-gold/30">
+        <a id="modal-p-qr-link" href="#" target="_blank" rel="noopener" class="w-40 h-40 sm:w-44 sm:h-44 bg-white p-1 rounded-xl flex items-center justify-center relative overflow-hidden border border-neutral-200 hover:border-fest-red transition-all cursor-pointer group" title="Click or tap to open this participant's profile directly">
+          <img id="modal-p-qr-image" src="" alt="Accredited Participant Profile QR Code" class="w-full h-full object-contain transition-transform group-hover:scale-105">
+        </a>
+        <div class="text-center mt-2 w-full">
+          <span class="text-[10px] font-mono font-bold text-neutral-500 uppercase tracking-wider block">Official Participant Accreditation QR</span>
+          <p class="text-[11px] font-bold text-[#45101F] flex items-center justify-center gap-1 mt-0.5">
+            <span class="material-symbols-outlined text-[15px] text-fest-red">qr_code_scanner</span>
+            <span>Scan with phone camera to open this profile</span>
+          </p>
+          <div class="mt-1.5 flex items-center justify-center gap-2">
+            <a id="btn-open-profile-direct" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold text-fest-red hover:text-fest-red/80 underline decoration-fest-red/40 hover:decoration-fest-red">
+              <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+              <span>Open Profile Link</span>
+            </a>
+            <span class="text-neutral-300">•</span>
+            <button type="button" id="btn-copy-profile-link" class="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-600 hover:text-neutral-900 cursor-pointer">
+              <span class="material-symbols-outlined text-[13px]">content_copy</span>
+              <span id="copy-btn-text">Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center gap-2 pt-0.5">
+        <a href="home.html" class="flex-1 py-2.5 px-3 rounded-xl bg-fest-orange hover:bg-fest-orange-warm text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer text-center">
+          <span class="material-symbols-outlined text-[16px]">home</span>
+          <span>Go to Home Page</span>
+        </a>
+        <button type="button" id="btn-close-p-modal-footer" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all cursor-pointer">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-fest-dark text-white border border-fest-gold/40 px-4 py-2.5 rounded-full shadow-2xl font-body text-[12px] font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <span class="material-symbols-outlined text-fest-gold text-[18px]">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    // Toast Helper
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
+    let toastTimeout;
+
+    function showToast(message) {
+      if (!toastBanner || !toastText) return;
+      toastText.textContent = message;
+      toastBanner.classList.remove('opacity-0', 'translate-y-3');
+      toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.add('opacity-0', 'translate-y-3');
+        toastBanner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // Mobile Navigation Drawer
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    const mobileDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileOverlay = document.getElementById('mobile-menu-overlay');
+
+    function openDrawer() {
+      if (mobileDrawer && mobileOverlay) {
+        mobileOverlay.classList.remove('hidden');
+        setTimeout(() => {
+          mobileOverlay.classList.remove('opacity-0');
+          mobileDrawer.classList.remove('translate-x-full');
+        }, 10);
+      }
+    }
+
+    function closeDrawer() {
+      if (mobileDrawer && mobileOverlay) {
+        mobileOverlay.classList.add('opacity-0');
+        mobileDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          mobileOverlay.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openDrawer);
+    if (closeMobileMenu) closeMobileMenu.addEventListener('click', closeDrawer);
+    if (mobileOverlay) mobileOverlay.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  </script>
+
+  <script type="module">
+    import {
+      db,
+      PRODUCTION_BASE_URL,
+      evaluateFestLiveStatus,
+      buildFallbackQrDataUri
+    } from './supabase-config.js';
+
+    // Base URL resolution for individual profile accreditation page
+    const isLocalHost = typeof window !== 'undefined' && (
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.protocol === 'file:'
+    );
+    const PROFILE_BASE_URL = (!isLocalHost && window.location.origin)
+      ? `${window.location.origin}${window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'))}/profile.html`
+      : (PRODUCTION_BASE_URL ? `${PRODUCTION_BASE_URL}/profile.html` : `${window.location.origin || ''}/profile.html`);
+
+    const DEFAULT_PARTICIPANTS = [];
+
+    let cachedParticipants = [];
+    let currentParticipantCategory = 'all';
+    let currentParticipantInstitution = 'all';
+
+    function getInitials(name) {
+      if (!name) return 'PR';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getCategoryColor(cat) {
+      const c = (cat || '').toLowerCase();
+      if (c.includes('sub')) return { bg: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+      if (c.includes('jun')) return { bg: 'bg-blue-100 text-blue-800 border-blue-300' };
+      return { bg: 'bg-amber-100 text-amber-900 border-amber-300' };
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderParticipantsGrid() {
+      const grid = document.getElementById('participants-grid');
+      const emptyState = document.getElementById('participants-empty-state');
+      const counterEl = document.getElementById('participants-counter');
+      const searchVal = (document.getElementById('participants-search-input')?.value || '').toLowerCase().trim();
+
+      if (!grid) return;
+
+      const filtered = cachedParticipants.filter((p) => {
+        const matchesCat = currentParticipantCategory === 'all' || p.category === currentParticipantCategory;
+        const matchesInst = currentParticipantInstitution === 'all' || (p.institution || '') === currentParticipantInstitution;
+        const matchesSearch = !searchVal ||
+          p.name.toLowerCase().includes(searchVal) ||
+          p.code.toLowerCase().includes(searchVal) ||
+          (p.chest_number && p.chest_number.toLowerCase().includes(searchVal)) ||
+          p.institution.toLowerCase().includes(searchVal) ||
+          (p.assigned_events || []).some(ev => (ev.event_title || '').toLowerCase().includes(searchVal));
+        return matchesCat && matchesInst && matchesSearch;
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${filtered.length} Contender${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      // Sort participants by Team / School (institution), then by code/name
+      const sorted = [...filtered].sort((a, b) => {
+        const instA = (a.institution || 'General Competitor').trim();
+        const instB = (b.institution || 'General Competitor').trim();
+        const instCmp = instA.localeCompare(instB, undefined, { sensitivity: 'base' });
+        if (instCmp !== 0) return instCmp;
+        const codeA = (a.code || '').trim();
+        const codeB = (b.code || '').trim();
+        const codeCmp = codeA.localeCompare(codeB, undefined, { numeric: true, sensitivity: 'base' });
+        if (codeCmp !== 0) return codeCmp;
+        return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+      });
+
+      // Group sorted participants by Team / School
+      const groups = [];
+      const groupMap = new Map();
+      sorted.forEach((p) => {
+        const teamLabel = (p.institution || 'General Competitor').trim() || 'General Competitor';
+        const key = teamLabel.toLowerCase();
+        if (!groupMap.has(key)) {
+          const grp = { teamName: teamLabel, items: [] };
+          groupMap.set(key, grp);
+          groups.push(grp);
+        }
+        groupMap.get(key).items.push(p);
+      });
+
+      grid.innerHTML = groups.map((group) => {
+        const headerHtml = `
+          <div class="col-span-full flex items-center justify-between gap-3 px-4 py-2.5 mt-2 first:mt-0 rounded-2xl bg-white/90 border border-fest-orange/20 shadow-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#45101F] to-[#68132B] text-fest-gold flex items-center justify-center shrink-0 shadow-xs">
+                <span class="material-symbols-outlined text-[17px]">groups</span>
+              </div>
+              <h3 class="font-headline font-bold text-sm sm:text-base text-neutral-900 truncate">${escapeHtml(group.teamName)}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-fest-red/10 text-fest-red font-mono text-[11px] font-extrabold shrink-0">
+              ${group.items.length} Contender${group.items.length === 1 ? '' : 's'}
+            </span>
+          </div>
+        `;
+
+        const cardsHtml = group.items.map((p) => {
+          const initials = getInitials(p.name);
+          const catColor = getCategoryColor(p.category);
+          const eventCount = (p.assigned_events || []).length;
+          const primaryEvent = p.assigned_events && p.assigned_events[0] ? p.assigned_events[0].event_title : 'General Delegation Competitor';
+
+          return `
+            <div 
+              class="participant-card bg-white hover:bg-neutral-50/80 border border-neutral-200/90 hover:border-fest-orange/60 rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between cursor-pointer group relative overflow-hidden min-w-0"
+              onclick="window.openParticipantModal('${p.id}')"
+            >
+              <!-- Card Header -->
+              <div class="min-w-0">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#45101F] to-[#68132B] text-fest-gold font-headline font-bold text-base flex items-center justify-center shadow-md shrink-0 ring-2 ring-fest-gold/30">
+                      ${initials}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <h4 class="font-headline font-bold text-base text-neutral-900 group-hover:text-fest-red transition-colors truncate leading-tight">${escapeHtml(p.name)}</h4>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                        <span class="font-mono text-[10px] font-bold text-neutral-600 bg-neutral-100 px-1.5 py-0.5 rounded border border-neutral-200">${escapeHtml(p.code)}</span>
+                        ${p.chest_number && p.chest_number !== p.code ? `<span class="font-mono text-[10px] text-amber-700 font-semibold">(${escapeHtml(p.chest_number)})</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${catColor.bg} shrink-0 max-w-[110px] truncate">
+                    ${escapeHtml(p.category)}
+                  </span>
+                </div>
+
+                <!-- Institution Info -->
+                <p class="text-xs text-neutral-600 flex items-center gap-1.5 min-w-0 mt-1">
+                  <span class="material-symbols-outlined text-[15px] text-fest-orange shrink-0">domain</span>
+                  <span class="truncate font-medium">${escapeHtml(p.institution)}</span>
+                </p>
+
+                <!-- Competition Synopsis & Honors -->
+                <div class="mt-3.5 pt-2.5 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px] text-neutral-500">
+                  <span class="min-w-0 flex-1 truncate font-medium text-neutral-700">
+                    ${escapeHtml(primaryEvent)}
+                  </span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${(p.awards && p.awards.length > 0) ? `<span class="font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg">🏆 ${p.awards.length}</span>` : ''}
+                    ${p.checked_in ? `<span class="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-lg">Admitted</span>` : ''}
+                    <span class="font-bold text-fest-red bg-fest-orange/10 px-2 py-0.5 rounded-lg">
+                      ${eventCount} Stage${eventCount === 1 ? '' : 's'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Prompt Button -->
+              <button 
+                type="button" 
+                class="w-full mt-4 py-2.5 px-3 rounded-xl bg-neutral-100 group-hover:bg-[#45101F] text-neutral-800 group-hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                onclick="event.stopPropagation(); window.openParticipantModal('${p.id}');"
+              >
+                <span class="material-symbols-outlined text-[15px] text-fest-orange group-hover:text-fest-gold">badge</span>
+                <span>View ID &amp; QR Pass</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return headerHtml + cardsHtml;
+      }).join('');
+    }
+
+    window.openParticipantModal = function(participantId) {
+      const p = cachedParticipants.find((item) => item.id === participantId || item.code.toUpperCase() === String(participantId).toUpperCase());
+      if (!p) return;
+
+      document.getElementById('modal-p-name').textContent = p.name;
+      document.getElementById('modal-p-initials').textContent = getInitials(p.name);
+      document.getElementById('modal-p-code').textContent = p.code;
+      document.getElementById('modal-p-ticket').textContent = p.ticket_code || `ALM-${p.code}`;
+      document.getElementById('modal-p-institution').textContent = p.institution;
+      document.getElementById('modal-p-category-pill').textContent = p.category;
+
+      // Populate stages
+      const eventsList = document.getElementById('modal-p-events-list');
+      const eventsCount = document.getElementById('modal-p-events-count');
+      if (eventsList) {
+        eventsList.innerHTML = '';
+        const evs = p.assigned_events || [];
+        if (eventsCount) eventsCount.textContent = `${evs.length} Stage${evs.length === 1 ? '' : 's'}`;
+
+        if (evs.length === 0) {
+          eventsList.innerHTML = '<div class="text-[11px] text-neutral-400 italic">Accredited General Delegate Pass (No Stages Assigned)</div>';
+        } else {
+          evs.forEach((ev) => {
+            const item = document.createElement('div');
+            item.className = 'flex items-center justify-between gap-2 p-1.5 rounded-lg bg-white/5 border border-white/5';
+            item.innerHTML = `
+              <span class="font-bold text-white truncate">${escapeHtml(ev.event_title)}</span>
+              <span class="text-[10px] text-amber-200/90 font-mono shrink-0">Day ${ev.day_number || 1} • ${escapeHtml(ev.time_slot || 'TBA')}</span>
+            `;
+            eventsList.appendChild(item);
+          });
+        }
+      }
+
+      // Generate QR Code that directly opens this participant's individual profile page
+      const studentRef = p.code || p.id || p.chest_number || p.ticket_code;
+      const profileUrl = `${PROFILE_BASE_URL}?id=${encodeURIComponent(studentRef)}`;
+
+      const qrImg = document.getElementById('modal-p-qr-image');
+      const qrLink = document.getElementById('modal-p-qr-link');
+      const openDirectBtn = document.getElementById('btn-open-profile-direct');
+      const copyBtn = document.getElementById('btn-copy-profile-link');
+
+      if (qrImg) {
+        const primaryUrl = `https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=${encodeURIComponent(profileUrl)}`;
+        const fallbackSvg = buildFallbackQrDataUri(studentRef);
+        qrImg.onerror = function() {
+          this.onerror = null;
+          this.src = fallbackSvg;
+        };
+        qrImg.src = primaryUrl;
+      }
+
+      if (qrLink) qrLink.href = profileUrl;
+      if (openDirectBtn) openDirectBtn.href = profileUrl;
+
+      if (copyBtn) {
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(profileUrl);
+            showToast('Participant profile link copied to clipboard!');
+            const txt = document.getElementById('copy-btn-text');
+            if (txt) {
+              txt.textContent = 'Copied!';
+              setTimeout(() => { txt.textContent = 'Copy Link'; }, 2000);
+            }
+          } catch (e) {
+            showToast('Profile link: ' + profileUrl);
+          }
+        };
+      }
+
+      // Show modal
+      const modal = document.getElementById('modal-participant-id');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    function closeParticipantModal() {
+      const modal = document.getElementById('modal-participant-id');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function bindParticipantCategoryFilters() {
+      document.querySelectorAll('.participant-cat-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.participant-cat-filter').forEach((b) => {
+            b.className = 'participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer shrink-0';
+          });
+          btn.className = 'participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-[#45101F] text-white shadow-sm cursor-pointer shrink-0';
+          currentParticipantCategory = btn.getAttribute('data-category') || 'all';
+          renderParticipantsGrid();
+        });
+      });
+    }
+
+    function renderParticipantCategoryChips(categoriesList = []) {
+      const container = document.getElementById('participants-cat-filters');
+      if (!container) return;
+      const ordered = [];
+      const seen = new Set();
+      const pushUnique = (val) => {
+        const clean = String(val || '').trim();
+        if (!clean) return;
+        const key = clean.toLowerCase();
+        if (key === 'all' || seen.has(key)) return;
+        seen.add(key);
+        ordered.push(clean);
+      };
+      ['Senior', 'Junior', 'Sub-Junior'].forEach(pushUnique);
+      (categoriesList || []).forEach(pushUnique);
+      cachedParticipants.forEach((p) => pushUnique(p.category));
+
+      const chipClass = (active) => active
+        ? 'participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-[#45101F] text-white shadow-sm cursor-pointer shrink-0'
+        : 'participant-cat-filter px-3.5 py-2 rounded-xl font-bold transition-all bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer shrink-0';
+
+      let html = `<button type="button" class="${chipClass(currentParticipantCategory === 'all')}" data-category="all">All Contenders</button>`;
+      ordered.forEach((cat) => {
+        const isActive = currentParticipantCategory.toLowerCase() === cat.toLowerCase();
+        html += `<button type="button" class="${chipClass(isActive)}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      });
+      container.innerHTML = html;
+      bindParticipantCategoryFilters();
+    }
+
+    async function loadAndRenderParticipants() {
+      try {
+        const [teamStudents, teamLeaders, registrations, events, categories, settingsData, winnersData] = await Promise.all([
+          db.getTeamStudents ? db.getTeamStudents() : [],
+          db.getTeamLeaders ? db.getTeamLeaders() : [],
+          db.getRegistrations ? db.getRegistrations() : [],
+          db.getEvents ? db.getEvents() : [],
+          db.getCategories ? db.getCategories() : [],
+          db.getSettings ? db.getSettings() : null,
+          db.getWinners ? db.getWinners() : []
+        ]);
+        if (settingsData) {
+          const st = evaluateFestLiveStatus(settingsData.fest_dates || []);
+          const drawerEl = document.getElementById('participants-drawer-status');
+          if (drawerEl && st.configured) {
+            drawerEl.textContent = `Al Murafaqa • KOLIYOORPADAV EDITION • ${st.shortBadge}`;
+          }
+        }
+
+        const eventsById = {};
+        if (Array.isArray(events)) {
+          events.forEach((ev) => {
+            if (ev && ev.id) eventsById[ev.id] = ev;
+          });
+        }
+
+        let list = [];
+        const upsertParticipant = (entry) => {
+          const entryName = (entry.name || '').trim().toLowerCase();
+          const entryInst = (entry.institution || '').trim().toLowerCase();
+          const entryTicket = (entry.ticket_code || '').trim().toLowerCase();
+          const existing = list.find((item) =>
+            (entryTicket && String(item.ticket_code || '').trim().toLowerCase() === entryTicket && String(item.name || '').trim().toLowerCase() === entryName) ||
+            (entryName && String(item.name || '').trim().toLowerCase() === entryName && String(item.institution || '').trim().toLowerCase() === entryInst)
+          );
+          if (existing) {
+            (entry.assigned_events || []).forEach((ev) => {
+              if (!existing.assigned_events.some((x) => (x.event_title || '').toLowerCase() === (ev.event_title || '').toLowerCase())) {
+                existing.assigned_events.push(ev);
+              }
+            });
+          } else {
+            list.push(entry);
+          }
+        };
+
+        if (Array.isArray(teamStudents) && teamStudents.length > 0) {
+          teamStudents.forEach((s) => {
+            const leader = (teamLeaders || []).find((l) => l.id === s.team_leader_id);
+            const instName = leader?.institution_name || leader?.team_name || 'Festival Delegation';
+            const tCode = (s.assigned_events && s.assigned_events[0]?.ticket_code) || `ALM-${s.student_code}`;
+            const enrichedEvents = (s.assigned_events || []).map((ev) => {
+              const meta = eventsById[ev.event_id];
+              return {
+                ...ev,
+                event_title: ev.event_title || meta?.title || 'Competition Stage',
+                day_number: ev.day_number || meta?.day_number || 1,
+                time_slot: ev.time_slot || meta?.time_slot || 'TBA',
+                venue: ev.venue || meta?.venue || 'Main Stage'
+              };
+            });
+            upsertParticipant({
+              id: s.id,
+              name: s.student_name,
+              code: s.student_code,
+              chest_number: s.chest_number || s.student_code,
+              ticket_code: tCode,
+              institution: instName,
+              category: s.category || 'Senior',
+              assigned_events: enrichedEvents
+            });
+          });
+        }
+
+        if (Array.isArray(registrations) && registrations.length > 0) {
+          registrations.forEach((r) => {
+            const shortTicket = (r.ticket_code || '0000').slice(-4);
+            const evtMeta = r.events || eventsById[r.event_id] || null;
+            const stageObj = evtMeta ? [{
+              event_id: evtMeta.id || r.event_id,
+              event_title: evtMeta.title || 'Festival Event',
+              day_number: evtMeta.day_number || 1,
+              time_slot: evtMeta.time_slot || 'TBA',
+              venue: evtMeta.venue || 'Main Stage'
+            }] : [];
+
+            if (r.team_members && Array.isArray(r.team_members) && r.team_members.length > 0) {
+              r.team_members.forEach((m, idx) => {
+                if (m && m.name) {
+                  upsertParticipant({
+                    id: `${r.id}-${idx}`,
+                    name: m.name,
+                    code: m.code || `REG-${shortTicket}-${idx + 1}`,
+                    chest_number: m.code || `REG-${idx + 1}`,
+                    ticket_code: r.ticket_code || `REG-${shortTicket}`,
+                    institution: r.college_name || r.team_name || 'Delegation Team',
+                    category: evtMeta?.category || 'Senior',
+                    assigned_events: stageObj.slice()
+                  });
+                }
+              });
+            } else if (r.leader_name) {
+              upsertParticipant({
+                id: r.id,
+                name: r.leader_name,
+                code: `REG-${shortTicket}`,
+                chest_number: `REG-${shortTicket}`,
+                ticket_code: r.ticket_code || `REG-${shortTicket}`,
+                institution: r.college_name || r.team_name || 'Delegation Team',
+                category: evtMeta?.category || 'Senior',
+                assigned_events: stageObj.slice()
+              });
+            }
+          });
+        }
+
+        const publishedWins = (winnersData || []).filter((w) => w && w.published !== false && w.winner_name);
+        list.forEach((p) => {
+          const pName = (p.name || '').trim().toLowerCase();
+          const pInst = (p.institution || '').trim().toLowerCase();
+          p.awards = publishedWins.filter((w) => {
+            const wn = (w.winner_name || '').trim().toLowerCase();
+            const wi = (w.college_name || '').trim().toLowerCase();
+            return wn && (wn === pName || (wn.includes(pName) && (!wi || wi === pInst)));
+          });
+        });
+
+        const instSelect = document.getElementById('participants-inst-filter');
+        if (instSelect) {
+          const uniqueInsts = Array.from(new Set(list.map((p) => (p.institution || '').trim()).filter(Boolean))).sort();
+          instSelect.innerHTML = `<option value="all">All Delegations (${uniqueInsts.length})</option>` +
+            uniqueInsts.map((inst) => `<option value="${escapeHtml(inst)}">${escapeHtml(inst)}</option>`).join('');
+          if (!instSelect.dataset.bound) {
+            instSelect.dataset.bound = 'true';
+            instSelect.addEventListener('change', (e) => {
+              currentParticipantInstitution = e.target.value || 'all';
+              renderParticipantsGrid();
+            });
+          }
+        }
+
+        cachedParticipants = list;
+        renderParticipantCategoryChips(categories);
+        renderParticipantsGrid();
+
+        // Check if page opened with ?id= or ?code= parameter (e.g. from scanning a QR code!)
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetQuery = (urlParams.get('id') || urlParams.get('code') || urlParams.get('chest') || urlParams.get('ticket') || '').trim().toLowerCase();
+        if (targetQuery) {
+          const matched = cachedParticipants.find((p) =>
+            String(p.id || '').toLowerCase() === targetQuery ||
+            String(p.code || '').toLowerCase() === targetQuery ||
+            String(p.chest_number || '').toLowerCase() === targetQuery ||
+            String(p.ticket_code || '').toLowerCase() === targetQuery
+          );
+          if (matched) {
+            setTimeout(() => window.openParticipantModal(matched.id), 150);
+          }
+        }
+      } catch (err) {
+        console.warn('Error fetching participants:', err);
+        cachedParticipants = [];
+        renderParticipantsGrid();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetQuery = (urlParams.get('id') || urlParams.get('code') || urlParams.get('chest') || urlParams.get('ticket') || '').trim().toLowerCase();
+        if (targetQuery) {
+          const matched = cachedParticipants.find((p) =>
+            String(p.id || '').toLowerCase() === targetQuery ||
+            String(p.code || '').toLowerCase() === targetQuery ||
+            String(p.chest_number || '').toLowerCase() === targetQuery ||
+            String(p.ticket_code || '').toLowerCase() === targetQuery
+          );
+          if (matched) {
+            setTimeout(() => window.openParticipantModal(matched.id), 150);
+          }
+        }
+      }
+    }
+
+    // Event listeners (with Input Debouncing for Smooth Typing)
+    const searchInput = document.getElementById('participants-search-input');
+    let pSearchTimer = null;
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        if (pSearchTimer) clearTimeout(pSearchTimer);
+        pSearchTimer = setTimeout(renderParticipantsGrid, 100);
+      });
+    }
+
+    bindParticipantCategoryFilters();
+
+    const closeBtn = document.getElementById('close-participant-modal');
+    const closeFooterBtn = document.getElementById('btn-close-p-modal-footer');
+    const pModal = document.getElementById('modal-participant-id');
+    if (closeBtn) closeBtn.addEventListener('click', closeParticipantModal);
+    if (closeFooterBtn) closeFooterBtn.addEventListener('click', closeParticipantModal);
+    if (pModal) {
+      pModal.addEventListener('click', (e) => {
+        if (e.target === pModal) closeParticipantModal();
+      });
+    }
+
+    // Initialize
+    loadAndRenderParticipants();
+  </script>
+
+</body>
+</html>

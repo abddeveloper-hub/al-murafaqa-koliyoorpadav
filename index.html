@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <meta content="mobile_blank" name="shell-type">
+  <title>Welcome to Al Murafaqa • KOLIYOORPADAV EDITION</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="./fonts/FractulAlt-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="prefetch" href="home.html">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      button, input, select, textarea {
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Infinite continuous left-slide marquee (repeating without stopping) */
+    @keyframes slideLeftInfinite {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .marquee-slider-track {
+      display: flex;
+      width: max-content;
+      animation: slideLeftInfinite 24s linear infinite;
+      will-change: transform;
+    }
+
+    /* Gradient edge masks for smooth fade in/out */
+    .slider-edge-fade {
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            white: "#FFFFFF",
+            black: "#140F36",
+            "fest-red": "#5B47B0",
+            "fest-red-dark": "#1E1848",
+            "fest-red-light": "#7C69D4",
+            "fest-orange": "#E89823",
+            "fest-orange-warm": "#F3C13A",
+            "fest-gold": "#F5F3FF",
+            "fest-dark": "#140F36",
+            "fest-cream": "#F5F3FF",
+            "inverse-on-surface": "#F5F3FF",
+            "secondary-container": "#3B2D7A",
+            "primary-fixed-dim": "#A78BFA",
+            "error-container": "#93000a",
+            "on-primary": "#F5F3FF",
+            "surface-dim": "#E2DCFA",
+            "on-primary-container": "#F5F3FF",
+            "on-tertiary-fixed": "#1A1446",
+            "surface-variant": "#DDD6FE",
+            "on-tertiary-fixed-variant": "#4C3B99",
+            "on-secondary-fixed": "#1A1446",
+            "surface-container-low": "#F5F3FF",
+            "surface-tint": "#5B47B0",
+            "surface-container-high": "#DDD6FE",
+            "on-background": "#1E1848",
+            "on-secondary": "#F5F3FF",
+            "primary-container": "#6E5AC4",
+            "tertiary-fixed-dim": "#A78BFA",
+            "on-primary-fixed": "#1A1446",
+            "on-error": "#690005",
+            "secondary-fixed": "#EDE9FE",
+            "on-error-container": "#ffdad6",
+            "on-surface": "#1E1848",
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#4C3B99",
+            "tertiary-container": "#FEF3C7",
+            "surface-container-lowest": "#FFFFFF",
+            "primary-fixed": "#EDE9FE",
+            "surface-bright": "#FAF8FF",
+            "primary": "#5B47B0",
+            "on-secondary-fixed-variant": "#4C3B99",
+            "on-tertiary": "#F5F3FF",
+            "background": "#F5F3FF",
+            "secondary-fixed-dim": "#A78BFA",
+            "on-tertiary-container": "#1A1446",
+            "surface-container-highest": "#C4B5FD",
+            "tertiary": "#E89823",
+            "on-surface-variant": "#473B75",
+            "outline-variant": "#C4B5FD",
+            "tertiary-fixed": "#EDE9FE",
+            "surface-container": "#EDE9FE",
+            "on-secondary-container": "#F5F3FF",
+            "inverse-surface": "#1A1446",
+            "secondary": "#4C3B99",
+            "inverse-primary": "#7C69D4",
+            "surface": "#F5F3FF",
+            "outline": "#6B5E99"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            margin: "1.25rem",
+            gutter: "1rem",
+            "space-xl": "2.25rem",
+            "space-lg": "1.5rem",
+            "gutter-sm": "0.75rem",
+            "space-md": "1rem",
+            "margin-lg": "2rem"
+          },
+          fontFamily: {
+            "headline-md": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "body-sm": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "body-md": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "headline-sm": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "label-md": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "label-lg": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "body-lg": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "display-lg-mobile": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "display-lg": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "label-sm": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "headline-lg": ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            "sans": ["Fractul", "Noto Sans Arabic", "sans-serif"]
+          },
+          fontSize: {
+            "headline-md": ["22px", { lineHeight: "30px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "display-lg-mobile": ["32px", { lineHeight: "38px", fontWeight: "700" }],
+            "display-lg": ["40px", { lineHeight: "48px", fontWeight: "700" }],
+            "label-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }],
+            "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
+</head>
+<body class="bg-surface text-on-surface pt-safe pb-safe flex flex-col min-h-screen selection:bg-primary-container selection:text-white">
+
+  <!-- Top Navigation Header: Logo in one corner, Menu bar in the other corner -->
+  <header class="w-full px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-4 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20 sticky top-0">
+    <!-- Corner 1 (Left Corner): Logo & Branding -->
+    <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group cursor-pointer">
+      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-md ring-1 ring-white/60 shrink-0 group-hover:scale-105 transition-transform">
+        <img alt="Al Murafaqa Logo" class="w-full h-full object-contain" src="hero-emblem.png">
+      </div>
+      <div class="flex flex-col min-w-0 justify-center">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-headline text-lg sm:text-xl text-on-surface font-extrabold tracking-tight truncate leading-none">Al Murafaqa</span>
+          <span class="font-headline text-[11px] sm:text-[13px] text-primary font-bold tracking-wide bg-primary/10 px-2.5 py-0.5 rounded-lg border border-primary/25 leading-none uppercase truncate max-w-full">KOLIYOORPADAV</span>
+        </div>
+        <span id="splash-live-status" class="font-body text-[10px] sm:text-[11px] text-primary font-bold tracking-widest uppercase mt-1 truncate">KOLIYOORPADAV EDITION • Cultural Fest</span>
+      </div>
+    </a>
+
+    
+  </header>
+<!-- Main View -->
+  <main class="flex-1 flex flex-col relative w-full max-w-lg mx-auto px-margin bg-surface justify-center">
+    <div class="flex flex-col w-full gap-space-lg pb-space-lg">
+
+      <!-- Prominent Centerpiece Logo Card with Royal Violet & Sun Gold Glow -->
+      <div class="relative flex items-center justify-center w-full py-space-xs">
+        <div class="absolute inset-0 mx-auto w-4/5 h-full rounded-full bg-gradient-to-br from-[#5B47B0]/35 via-[#E89823]/20 to-transparent blur-2xl pointer-events-none"></div>
+        <div class="relative w-full rounded-3xl bg-gradient-to-br from-[#140F36] via-[#1E1848] to-[#2A1F62] border border-[#5B47B0]/40 p-6 sm:p-8 shadow-2xl flex flex-col items-center justify-center gap-4 overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-violet-500/20 blur-2xl pointer-events-none"></div>
+          <img alt="Al Murafaqa Emblem" class="relative z-10 w-44 sm:w-52 h-auto object-contain filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.5)]" src="hero-emblem.png">
+          <div class="relative z-10 bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-lg border border-white/60">
+            <img alt="Al Murafaqa Wordmark" class="h-12 sm:h-14 w-auto object-contain" src="hero-title.png">
+          </div>
+        </div>
+      </div>
+
+      <!-- Festival Title, Theme & Welcoming Subtitle -->
+      <div class="flex flex-col items-center text-center gap-space-sm px-space-xs">
+        <span class="font-label-sm text-label-sm tracking-widest uppercase text-on-surface-variant font-semibold">
+          Welcome to
+        </span>
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">
+          Al Murafaqa
+        </h1>
+        <span class="inline-block font-headline text-[12px] sm:text-[14px] font-bold tracking-widest uppercase text-primary bg-primary/10 border border-primary/25 px-3.5 py-1 rounded-full">
+          KOLIYOORPADAV
+        </span>
+        <p class="font-headline-sm text-headline-sm text-primary">
+          The Power of Ilm: Light, Growth & Transformation
+        </p>
+      </div>
+
+      <!-- Primary & Secondary Actions -->
+      <div class="flex flex-col gap-space-sm w-full pt-space-xs">
+        <!-- Button to open main page (index.html) -->
+        <button onclick="enterSite('home.html')" class="w-full py-space-md px-space-lg rounded-xl bg-gradient-to-r from-secondary-container to-primary-container text-primary-fixed font-label-lg text-label-lg shadow-lg flex items-center justify-center gap-space-sm active:scale-95 transition-transform cursor-pointer" type="button">
+          <span>Explore Festival</span>
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+
+        <!-- Button to open login/portal (login.html) -->
+        <button onclick="enterSite('login.html')" class="w-full py-space-md px-space-lg rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg shadow-md flex items-center justify-center gap-space-sm active:scale-95 transition-transform cursor-pointer" type="button">
+          <span class="material-symbols-outlined text-[20px] text-primary">school</span>
+          <span>Student Competitor Portal</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Redesigned Opening Festival Loader (Midnight Indigo, Royal Violet & Sun Gold) -->
+  <div id="simple-page-loader" class="fixed inset-0 z-50 bg-[#140F36]/95 backdrop-blur-xl flex flex-col items-center justify-center px-6 opacity-0 pointer-events-none transition-opacity duration-300 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#5B47B0]/30 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#E89823]/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center max-w-xs w-full">
+      <div class="relative flex items-center justify-center w-28 h-28 mb-5">
+        <div class="absolute inset-0 rounded-full border-2 border-[#5B47B0]/30 border-t-[#E89823] animate-spin"></div>
+        <div class="absolute inset-2 rounded-full border border-violet-300/20 border-b-amber-300/70 animate-spin" style="animation-direction: reverse; animation-duration: 2.6s;"></div>
+        <img src="hero-emblem.png" alt="Al Murafaqa Emblem" class="w-16 h-16 object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)] animate-pulse">
+      </div>
+
+      <div class="bg-white/95 px-4 py-2 rounded-2xl shadow-lg mb-4 border border-white/60">
+        <img src="hero-title.png" alt="Al Murafaqa" class="h-10 w-auto object-contain">
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+        Koliyoorpadav Edition
+      </span>
+
+      <p class="text-violet-100 font-bold text-xs tracking-[0.18em] uppercase">Opening Festival Portal...</p>
+
+      <div class="w-52 h-1.5 bg-white/10 rounded-full mt-4 overflow-hidden border border-white/10">
+        <div id="loader-progress-bar" class="h-full bg-gradient-to-r from-[#5B47B0] via-[#7C69D4] to-[#E89823] rounded-full w-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isEntering = false;
+
+    function enterSite(destination) {
+      if (isEntering) return;
+      isEntering = true;
+
+      try {
+        sessionStorage.setItem('almurafaqa_koliyoor_welcome_seen', 'true');
+      } catch (e) {}
+
+      // Show simple loading page overlay
+      const loader = document.getElementById('simple-page-loader');
+      const progressBar = document.getElementById('loader-progress-bar');
+      if (loader) {
+        loader.classList.remove('opacity-0', 'pointer-events-none');
+        loader.classList.add('opacity-100');
+        if (progressBar) {
+          progressBar.style.transition = 'none';
+          progressBar.style.width = '0%';
+          setTimeout(() => {
+            progressBar.style.transition = 'width 1.9s cubic-bezier(0.16, 1, 0.3, 1)';
+            progressBar.style.width = '100%';
+          }, 30);
+        }
+      }
+
+      const target = destination || 'home.html';
+      const separator = target.includes('?') ? '&' : '?';
+      const finalUrl = target.includes('#')
+        ? target.replace('#', separator + 'entered=true#')
+        : target + separator + 'entered=true';
+
+      // 2-second smooth loading display before opening
+      setTimeout(() => {
+        window.location.href = finalUrl;
+      }, 2000);
+    }
+
+    // Reset loader if user navigates back using browser history
+    window.addEventListener('pageshow', () => {
+      isEntering = false;
+      const loader = document.getElementById('simple-page-loader');
+      const progressBar = document.getElementById('loader-progress-bar');
+      if (loader) {
+        loader.classList.remove('opacity-100');
+        loader.classList.add('opacity-0', 'pointer-events-none');
+      }
+      if (progressBar) {
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '0%';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          try {
+            sessionStorage.setItem('almurafaqa_koliyoor_welcome_seen', 'true');
+          } catch (err) {}
+          const href = link.getAttribute('href');
+          if (href && !href.startsWith('http') && !href.startsWith('//')) {
+            e.preventDefault();
+            enterSite(href);
+          }
+        });
+      });
+    });
+  </script>
+  <script type="module">
+    import { db, evaluateFestLiveStatus } from './supabase-config.js';
+    try {
+      const settings = await db.getSettings();
+      const status = evaluateFestLiveStatus(settings?.fest_dates || []);
+      const el = document.getElementById('splash-live-status');
+      if (el && status.configured) {
+        el.textContent = `KOLIYOORPADAV EDITION • ${status.shortBadge}`;
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>

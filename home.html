@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <meta content="mobile_tab" name="shell-type">
+  <title>Al Murafaqa • KOLIYOORPADAV EDITION — Live Cultural Gathering</title>
+
+  <!-- Welcome Page Splash Entry Check -->
+  <script>
+    (function() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasEnteredParam = urlParams.has('entered') || urlParams.has('skip_welcome') || urlParams.has('home');
+        const hasHash = window.location.hash && window.location.hash.length > 1;
+        const isFromWelcome = document.referrer && document.referrer.toLowerCase().includes('welcome.html');
+        const hasSeenWelcome = sessionStorage.getItem('almurafaqa_koliyoor_welcome_seen') === 'true';
+
+        if (hasEnteredParam) {
+          sessionStorage.setItem('almurafaqa_koliyoor_welcome_seen', 'true');
+          const cleanUrl = window.location.pathname + (window.location.hash || '');
+          window.history.replaceState({}, '', cleanUrl);
+          return;
+        }
+
+        if (!hasSeenWelcome && !isFromWelcome && !hasHash) {
+          window.location.replace('welcome.html');
+        }
+      } catch (e) {
+        console.warn('Welcome entry check:', e);
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect">
+  <link rel="preload" href="./fonts/FractulAlt-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="modulepreload" href="supabase-config.js">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            white: "#FFFFFF",
+            black: "#140F36",
+            "fest-red": "#5B47B0",
+            "fest-red-dark": "#1E1848",
+            "fest-red-light": "#7C69D4",
+            "fest-orange": "#E89823",
+            "fest-orange-warm": "#F3C13A",
+            "fest-gold": "#F5F3FF",
+            "fest-dark": "#140F36",
+            "fest-cream": "#F5F3FF",
+            "on-primary": "#F5F3FF",
+            primary: "#5B47B0",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#A78BFA",
+            "on-secondary": "#F5F3FF",
+            "inverse-primary": "#7C69D4",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#1A1446",
+            "surface-bright": "#FAF8FF",
+            "secondary-fixed-dim": "#A78BFA",
+            "inverse-on-surface": "#F5F3FF",
+            "on-secondary-container": "#F5F3FF",
+            "on-surface": "#1E1848",
+            "surface-container-low": "#F5F3FF",
+            error: "#ffb4ab",
+            "primary-fixed": "#EDE9FE",
+            "inverse-surface": "#1A1446",
+            "primary-fixed-dim": "#A78BFA",
+            "tertiary-fixed": "#EDE9FE",
+            "on-primary-fixed-variant": "#4C3B99",
+            outline: "#6B5E99",
+            "on-secondary-fixed": "#1A1446",
+            "surface-dim": "#E2DCFA",
+            background: "#F5F3FF",
+            "tertiary-container": "#FEF3C7",
+            "surface-container-high": "#DDD6FE",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-container": "#EDE9FE",
+            "on-tertiary-container": "#1A1446",
+            "surface-variant": "#DDD6FE",
+            "surface-container-highest": "#C4B5FD",
+            "on-background": "#1E1848",
+            "on-surface-variant": "#473B75",
+            surface: "#F5F3FF",
+            "secondary-fixed": "#EDE9FE",
+            "on-primary-fixed": "#1A1446",
+            "secondary-container": "#3B2D7A",
+            "outline-variant": "#C4B5FD",
+            secondary: "#4C3B99",
+            "primary-container": "#6E5AC4",
+            tertiary: "#E89823",
+            "on-primary-container": "#F5F3FF",
+            "on-tertiary": "#F5F3FF",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#4C3B99",
+            "on-secondary-fixed-variant": "#4C3B99",
+            "surface-tint": "#5B47B0"
+          },
+          fontFamily: {
+            headline: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            body: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            display: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            label: ["Fractul", "Noto Sans Arabic", "sans-serif"],
+            sans: ["Fractul", "Noto Sans Arabic", "sans-serif"]
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+        min-height: max(884px, 100dvh);
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      button, input, select, textarea {
+        font-family: 'Fractul', 'Noto Sans Arabic', sans-serif;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* ================= AMBIENT BACKGROUND MOTIONS (GPU HARDWARE-ACCELERATED) ================= */
+    @keyframes orbDriftOne {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(20px, 15px, 0) scale(1.04); }
+    }
+
+    @keyframes orbDriftTwo {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(-20px, -15px, 0) scale(1.05); }
+    }
+
+    @keyframes orbDriftThree {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(15px, -20px, 0) scale(1.04); }
+    }
+
+    @keyframes emblemFloat {
+      0%, 100% { transform: translate3d(0, 35px, 0) scale(1.02); }
+      50% { transform: translate3d(0, 20px, 0) scale(1.04); }
+    }
+
+    .animate-orb-1 {
+      animation: orbDriftOne 18s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .animate-orb-2 {
+      animation: orbDriftTwo 22s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .animate-orb-3 {
+      animation: orbDriftThree 20s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .animate-emblem {
+      animation: emblemFloat 26s ease-in-out infinite;
+      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* ================= SLIDE & REVEAL ANIMATIONS ================= */
+    .reveal-slide-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-slide-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-slide-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) !important;
+    }
+
+    /* Schedule card filter slide animation */
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .card-slide-enter {
+      animation: cardSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Modal slide up */
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Continuous Infinite Left Marquee for Thematic Tracks */
+    @keyframes tracksSlideInfinite {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-tracks-marquee {
+      display: flex;
+      width: max-content;
+      animation: tracksSlideInfinite 45s linear infinite;
+      will-change: transform;
+    }
+    .animate-tracks-marquee:hover,
+    .animate-media-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .animate-media-marquee {
+      display: flex;
+      width: max-content;
+      animation: tracksSlideInfinite 32s linear infinite;
+      will-change: transform;
+    }
+
+    .tracks-mask {
+      mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+    }
+
+    /* ================= MOBILE HIGH-END APP POLISH ================= */
+    .scrollbar-none {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Navigation Drawer & App Polish */
+    #mobile-menu-drawer {
+      will-change: transform;
+    }
+
+    /* Elevated Schedule Cards with Tactile Tap Feel */
+    .schedule-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+      box-shadow: 0 4px 20px -2px rgba(20, 15, 54, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(232, 152, 35, 0.16);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .schedule-card:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 10px -2px rgba(20, 15, 54, 0.1);
+      border-color: rgba(232, 152, 35, 0.45);
+    }
+
+    /* Filter Chips Tap Micro-interaction */
+    .filter-chip {
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-chip:active {
+      transform: scale(0.92);
+    }
+    .filter-chip.active-chip {
+      background: linear-gradient(135deg, #E89823, #7C69D4) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(232, 152, 35, 0.35);
+      border: 1px solid rgba(245, 235, 208, 0.4);
+    }
+
+    /* Hanging Jar Pendulum Motion (Suspended from Rope) */
+    @keyframes jarPendulumSwing {
+      0% {
+        transform: rotate(-6deg);
+      }
+      50% {
+        transform: rotate(6deg);
+      }
+      100% {
+        transform: rotate(-6deg);
+      }
+    }
+
+    .animate-swinging-jar {
+      transform-origin: 50% 0%;
+      animation: jarPendulumSwing 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+
+    @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+      .animate-orb-1,
+      .animate-orb-2,
+      .animate-orb-3,
+      .animate-emblem {
+        animation: none !important;
+        will-change: auto !important;
+      }
+    }
+  </style>
+  <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
+</head>
+<body class="bg-white text-neutral-800 font-body antialiased min-h-screen relative selection:bg-fest-orange/30 selection:text-fest-red">
+
+  <!-- Ambient Pure Violet Atmosphere with Lightweight Radial Glows -->
+  <div class="absolute top-0 left-0 right-0 h-[2100px] bg-gradient-to-b from-[#1E1042] via-[#4C2F9E] to-[#6D47D9] pointer-events-none z-0 overflow-hidden">
+    <div class="animate-orb-1 absolute -top-32 -left-20 w-[480px] h-[480px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(139,92,246,0) 70%);"></div>
+    <div class="animate-orb-2 absolute top-44 -right-24 w-[420px] h-[420px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(196,181,253,0.25) 0%, rgba(196,181,253,0) 70%);"></div>
+    <div class="animate-orb-3 absolute top-[650px] left-1/4 w-[450px] h-[450px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(124,58,237,0.35) 0%, rgba(124,58,237,0) 70%);"></div>
+    <div class="animate-orb-1 absolute top-[1200px] -right-20 w-[450px] h-[450px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(167,139,250,0.22) 0%, rgba(167,139,250,0) 70%);"></div>
+
+    <!-- Soft transition scrim into pure white lower half -->
+    <div class="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-b from-transparent to-[#F5F3FF] z-10"></div>
+  </div>
+
+  <!-- Top Navigation Header & Menu Bar (Minimal Logo + Menu Icon Only) -->
+  <header class="fixed top-0 left-0 right-0 w-full max-w-full z-50 pt-safe bg-[#1E1042]/90 backdrop-blur-xl border-b border-violet-300/20 shadow-[0_4px_24px_-4px_rgba(20,10,48,0.5)]">
+    <div class="min-h-[68px] sm:h-20 px-4 sm:px-6 w-full max-w-full flex items-center justify-between py-2 sm:py-0">
+      <!-- Logo Only -->
+      <a href="home.html" aria-label="Al Murafaqa Home" class="flex items-center group cursor-pointer shrink-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/25 ring-2 ring-white/80 shrink-0 group-hover:scale-105 transition-transform">
+          <img alt="Al Murafaqa" decoding="async" class="w-full h-full object-contain filter drop-shadow-sm" src="hero-emblem.png">
+        </div>
+      </a>
+
+      <!-- Menu Icon Only -->
+      <button id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/10 hover:bg-white/20 border border-violet-300/35 hover:border-violet-200/70 text-white flex items-center justify-center transition-all shadow-md cursor-pointer active:scale-95 backdrop-blur-md">
+        <span class="material-symbols-outlined text-[22px] sm:text-[24px] text-violet-100">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= LUXURY SLIDE-OUT NAVIGATION DRAWER ================= -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden opacity-0 transition-opacity duration-300"></div>
+
+  <div id="mobile-menu-drawer" class="fixed top-0 right-0 bottom-0 w-[320px] sm:w-[380px] max-w-[88vw] z-50 bg-[#1E1042]/98 backdrop-blur-2xl border-l border-violet-300/30 shadow-[-16px_0_48px_rgba(0,0,0,0.7)] flex flex-col justify-between transition-transform duration-300 translate-x-full overflow-hidden">
+    
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto scrollbar-none p-5 sm:p-6 flex flex-col gap-6 relative z-10">
+
+      <!-- Clean Drawer Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
+            <img src="hero-emblem.png" alt="Al Murafaqa" loading="lazy" decoding="async" class="w-full h-full object-contain">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-base font-extrabold text-white leading-tight">Al Murafaqa</span>
+            <span class="font-body text-[11px] text-violet-200/80 font-semibold">Koliyoorpadav</span>
+          </div>
+        </div>
+        <button id="close-mobile-menu" aria-label="Close menu" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-all active:scale-90 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Simple Clean Navigation Links -->
+      <nav class="flex flex-col gap-1 font-body">
+        <a href="#explore-section" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">home</span>
+          <span class="font-semibold text-sm">Home</span>
+        </a>
+        <a href="schedule.html" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">calendar_month</span>
+          <span class="font-semibold text-sm">Schedule</span>
+        </a>
+        <a href="results.html" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">emoji_events</span>
+          <span class="font-semibold text-sm">Results &amp; Podium</span>
+        </a>
+        <a href="participants.html" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">groups</span>
+          <span class="font-semibold text-sm">Participants</span>
+        </a>
+        <a href="media.html" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">perm_media</span>
+          <span class="font-semibold text-sm">Media &amp; Highlights</span>
+        </a>
+        <a href="judgment.html" class="drawer-link flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-violet-100 hover:text-white hover:bg-white/10 transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-violet-300">fact_check</span>
+          <span class="font-semibold text-sm">Judging Rules</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Clean Drawer Footer -->
+    <div class="p-5 border-t border-white/10 relative z-10 shrink-0">
+      <a href="login.html" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] hover:brightness-110 text-white font-bold text-center text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">login</span>
+        <span>Sign In</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Emergency Maintenance Mode Overlay -->
+  <div id="maintenance-overlay" class="hidden fixed inset-0 z-50 bg-fest-dark/95 backdrop-blur-lg flex flex-col items-center justify-center p-6 text-center text-white">
+    <div class="w-16 h-16 rounded-2xl bg-fest-red/20 border border-fest-red text-fest-orange flex items-center justify-center mb-4 shadow-lg">
+      <span class="material-symbols-outlined text-[36px]">construction</span>
+    </div>
+    <h2 class="font-headline text-2xl font-bold text-fest-cream">Festival Maintenance In Progress</h2>
+    <p class="font-body text-sm text-fest-cream/80 max-w-md mt-2 mb-6">
+      The Al Murafaqa portal is undergoing scheduled maintenance or stage system calibration. Live broadcasts and updates will resume shortly.
+    </p>
+    <a href="login.html" class="px-5 py-2.5 rounded-xl bg-fest-orange hover:bg-fest-orange-warm text-white font-body text-xs font-bold transition-all shadow-md">
+      Staff &amp; Delegate Gateway
+    </a>
+  </div>
+
+  <!-- Main View Container -->
+  <main id="explore-section" class="flex flex-col relative w-full pb-12 z-10 min-h-screen pt-20">
+    <div class="flex flex-col w-full">
+
+      <!-- ================= HERO & BRANDING SECTION (RESPONSIVE SPLIT + MOBILE-FIRST LOCKUP) ================= -->
+      <section class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-14 lg:pt-20 pb-8 sm:pb-16 z-10">
+        <div class="reveal-slide-down grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+
+          <!-- Right Column on Desktop / First on Mobile: Brand Emblem & Wordmark Card -->
+          <div class="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[420px] lg:max-w-[380px] rounded-3xl lg:rounded-[2rem] bg-gradient-to-br from-[#23124D]/95 via-[#321B6B]/95 to-[#44268C]/90 border border-violet-300/30 p-4 sm:p-6 lg:p-7 shadow-[0_20px_50px_rgba(24,10,58,0.65)] backdrop-blur-xl flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:gap-5 overflow-hidden">
+              <!-- Ambient Pure Violet Glow -->
+              <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-violet-400/25 blur-3xl pointer-events-none"></div>
+              <div class="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-purple-500/25 blur-3xl pointer-events-none"></div>
+
+              <!-- Hexagonal Emblem -->
+              <img src="hero-emblem.png" alt="Al Murafaqa Hexagonal Ilm Emblem" fetchpriority="high" decoding="async" class="relative z-10 w-24 h-24 sm:w-32 sm:h-32 lg:w-52 lg:h-52 object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:scale-105 shrink-0">
+
+              <!-- Clean Wordmark Lockup + Mobile Sublabel -->
+              <div class="relative z-10 flex-1 lg:w-full flex flex-col gap-2 min-w-0">
+                <div class="w-full bg-white/95 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 shadow-lg border border-white/60 flex items-center justify-center">
+                  <img src="hero-title.png" alt="Al Murafaqa Title Typography" fetchpriority="high" decoding="async" class="h-10 sm:h-12 lg:h-16 w-auto object-contain">
+                </div>
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-violet-200/85 px-1 lg:pt-1 lg:border-t lg:border-violet-300/15">
+                  <span>Al Murafaqa</span>
+                  <span class="text-violet-200">Koliyoorpadav</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column on Desktop / Second on Mobile: Editorial Theme, Status & Actions -->
+          <div class="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-4 sm:gap-5">
+            <!-- Status & Location Strip -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              <span id="hero-live-status-badge" class="inline-flex items-center gap-1.5 bg-[#2E1065]/75 hover:bg-[#2E1065]/90 text-violet-100 border border-violet-300/35 shadow-md px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider backdrop-blur-md transition-all">
+                <span id="hero-live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-violet-300">verified</span>
+                <span id="hero-live-status-text">Official Gathering</span>
+              </span>
+              <span class="inline-flex items-center gap-1 bg-violet-400/15 text-violet-100 border border-violet-300/30 px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">
+                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-violet-300">location_on</span>
+                <span>Koliyoorpadav</span>
+              </span>
+            </div>
+
+            <!-- Theme Eyebrow & Main Headline -->
+            <div class="flex flex-col items-center lg:items-start gap-2">
+              <span class="inline-flex items-center gap-2 text-violet-200 font-body text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.2em]">
+                <span class="hidden lg:inline-block w-6 h-[2px] bg-violet-400 rounded-full"></span>
+                Central Theme • Koliyoorpadav Edition
+              </span>
+              <h1 class="font-headline text-[26px] sm:text-[42px] lg:text-[50px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-white to-purple-200 tracking-tight leading-[1.12] filter drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
+                The Power of Ilm: Light, Growth &amp; Transformation
+              </h1>
+              <p class="font-body text-[14px] sm:text-[17px] text-violet-100/90 font-medium max-w-2xl leading-relaxed mt-0.5">
+                Celebrating Islamic scholarship, education, and individual brilliance—from the Dome of Imam al-Shafi'i to the radiant light of knowledge that removes ignorance and inspires continuous growth.
+              </p>
+            </div>
+
+            <!-- Key Pillars -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+                <span>🕌</span><span>Dome of Imam al-Shafi'i</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+                <span>📚</span><span>Islamic Scholarship &amp; Ilm</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+                <span>☀️</span><span>Light &amp; Excellence</span>
+              </span>
+            </div>
+
+            <!-- Primary Hero Actions (2-column grid on mobile, inline flex on desktop) -->
+            <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 pt-1 w-full sm:w-auto max-w-[420px] sm:max-w-none">
+              <a href="schedule.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white font-headline text-xs sm:text-sm font-extrabold shadow-lg shadow-violet-600/35 hover:brightness-110 active:scale-95 transition-all">
+                <span>Explore Schedule</span>
+                <span class="material-symbols-outlined text-[16px] sm:text-[18px]">arrow_forward</span>
+              </a>
+              <a href="results.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-violet-400/15 hover:bg-violet-400/25 text-white border border-violet-300/30 font-headline text-xs sm:text-sm font-bold backdrop-blur-md active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px] sm:text-[18px] text-violet-200">emoji_events</span>
+                <span>Live Results</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= THEMATIC TRACKS (LIVE PROGRAMMES) ================= -->
+      <section id="thematic-tracks" class="reveal-slide-up w-full mt-6">
+        <div class="px-5 flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-fest-gold"></span>
+            <h2 class="font-headline text-[18px] text-white font-bold">Competition Tracks</h2>
+          </div>
+          <span id="home-tracks-count-label" class="font-body text-[12px] text-fest-cream/80 font-medium">Live Programmes</span>
+        </div>
+
+        <div class="w-full overflow-hidden tracks-mask py-1">
+          <div id="home-tracks-container" class="px-5 flex flex-nowrap items-center gap-3">
+            <div class="flex items-center gap-2.5 bg-fest-red-dark/85 border border-fest-orange/20 px-4 py-3 rounded-xl text-xs text-fest-cream/75 shrink-0">
+              <span>Loading live competition tracks...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIVE TICKER, ANNOUNCEMENTS & ON-STAGE STRIP ================= -->
+      <section id="home-live-command-strip" class="w-full max-w-5xl mx-auto px-3 sm:px-6 mt-4 flex flex-col gap-3">
+        <!-- Dynamic Live Ticker -->
+        <div id="home-live-ticker-bar" class="hidden rounded-2xl bg-gradient-to-r from-[#1A1446] via-[#5B47B0] to-[#1A1446] border border-fest-gold/40 px-4 py-2.5 text-white shadow-lg flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-400 text-[#140F36] font-mono text-[10px] font-extrabold uppercase tracking-wider">LIVE</span>
+            <p id="home-live-ticker-text" class="text-xs sm:text-sm font-semibold text-amber-50 truncate"></p>
+          </div>
+          <a href="kiosk.html" class="shrink-0 text-[11px] font-bold text-fest-gold hover:underline flex items-center gap-1">
+            <span>Auditorium Board</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Active / Urgent Announcements Banner -->
+        <div id="home-urgent-announcement-bar" class="hidden rounded-2xl bg-amber-50 border border-amber-300/80 px-4 py-3 text-neutral-900 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-amber-600 text-[20px] shrink-0 mt-0.5">campaign</span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="home-announcement-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Notice</span>
+                <h3 id="home-announcement-title" class="font-headline text-sm font-bold text-neutral-900 truncate"></h3>
+              </div>
+              <p id="home-announcement-body" class="text-xs text-neutral-700 mt-0.5 line-clamp-2"></p>
+            </div>
+          </div>
+          <button type="button" id="btn-home-open-alerts-banner" class="shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 font-bold text-[11px] transition-all cursor-pointer">
+            View All Bulletins
+          </button>
+        </div>
+
+        <!-- Live Stage Ops & Venue Delays Strip -->
+        <div id="home-stage-ops-strip" class="hidden rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200/90 p-3.5 sm:p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="font-headline text-sm font-extrabold text-neutral-900">Now On Stage &amp; Live Venue Telemetry</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="home-stage-restriction-pill" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200"></span>
+              <a href="kiosk.html" class="text-[11px] font-bold text-fest-red hover:underline">Open Kiosk Mode →</a>
+            </div>
+          </div>
+          <div id="home-stage-ops-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ================= LIVE VIDEO STREAM SHOWCASE ================= -->
+      <section class="reveal-slide-up w-full max-w-5xl mx-auto px-3 sm:px-6 mt-6 flex flex-col gap-3" id="video-en-vivo">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-fest-orange-warm text-[22px] sm:text-[25px]">sensors</span>
+            <h2 class="font-headline text-[19px] sm:text-[23px] text-white font-bold" id="video-section-heading">Main Stage Broadcast</h2>
+          </div>
+          <span id="video-live-badge" class="font-body text-[11px] sm:text-xs text-fest-gold bg-fest-gold/20 border border-fest-gold/30 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-bold flex items-center gap-1.5">
+            <span id="video-live-dot" class="w-1.5 h-1.5 rounded-full bg-fest-gold animate-pulse"></span>
+            <span id="video-viewer-count-top">LIVE</span>
+          </span>
+        </div>
+
+        <!-- Video Player Card (Balanced showcase size) -->
+        <div id="video-player-card" class="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-fest-dark border border-fest-orange/25 shadow-2xl flex flex-col transition-all">
+          <div id="video-media-container" class="relative w-full aspect-video min-h-[220px] sm:min-h-[340px] lg:min-h-[420px] max-h-[350px] sm:max-h-[460px] lg:max-h-[540px] bg-gradient-to-br from-[#140F36] via-[#5B47B0] to-[#1E1848] bg-cover bg-center overflow-hidden flex items-center justify-center group">
+            <div id="video-backdrop-overlay" class="absolute inset-0 bg-gradient-to-t from-fest-dark via-fest-dark/30 to-black/60 pointer-events-none"></div>
+
+            <!-- Live Streaming Top Overlay Badges -->
+            <div class="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between z-10 pointer-events-auto">
+              <div class="flex items-center gap-2">
+                <span id="video-overlay-live-pill" class="flex items-center gap-1.5 bg-fest-red/90 text-white font-body text-[11px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-full backdrop-blur-md">
+                  <span id="video-overlay-live-dot" class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                  <span id="video-overlay-live-text">LIVE</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Central Play / Pause Button with Orange Glow -->
+            <button aria-label="Play or pause stream" class="relative z-10 w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-fest-orange-warm to-fest-orange text-white flex items-center justify-center shadow-[0_0_26px_rgba(227,90,36,0.68)] hover:scale-105 active:scale-90 transition-all pointer-events-auto" id="toggle-stream">
+              <span class="material-symbols-outlined text-[32px] sm:text-[38px] ml-0.5" id="play-icon">play_arrow</span>
+            </button>
+
+            <!-- Soundwave indicators -->
+            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-end gap-1 h-5 sm:h-6 px-2 py-1 rounded-md bg-black/60 backdrop-blur-md pointer-events-none">
+              <span class="w-1 bg-fest-gold rounded-full h-2.5 animate-pulse"></span>
+              <span class="w-1 bg-fest-gold rounded-full h-4 animate-bounce"></span>
+              <span class="w-1 bg-fest-gold rounded-full h-1.5 animate-pulse"></span>
+              <span class="w-1 bg-fest-gold rounded-full h-3.5 animate-bounce"></span>
+            </div>
+          </div>
+
+          <!-- Video Details Strip -->
+          <div class="p-4 sm:p-5 flex flex-col gap-1.5 bg-[#531127] border-t border-fest-orange/20">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col min-w-0">
+                <span id="video-venue-label" class="font-body text-[10px] sm:text-[11px] text-fest-gold font-bold tracking-wider uppercase">MAIN STAGE</span>
+                <h3 id="video-title" class="font-headline text-[15px] sm:text-[19px] text-white truncate font-bold mt-0.5">
+                  Main Stage Broadcast
+                </h3>
+                <p id="video-description" class="font-body text-[12px] sm:text-[13px] text-fest-cream/75 mt-0.5 truncate">
+                  Live programme stage stream
+                </p>
+              </div>
+              <button aria-label="Share stream" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-fest-orange flex items-center justify-center text-white shrink-0 active:scale-95 transition-all" id="share-stream">
+                <span class="material-symbols-outlined text-[17px] sm:text-[19px]">share</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MEDIA & HIGHLIGHTS GALLERY SECTION ================= -->
+      <section id="media-gallery" class="hidden reveal-slide-up w-full max-w-7xl mx-auto px-4 sm:px-6 mt-10 flex flex-col gap-4 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#1E1848] to-[#5B47B0] text-amber-300 flex items-center justify-center shadow-md shrink-0">
+              <span class="material-symbols-outlined text-[22px]">perm_media</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-[19px] sm:text-[24px] text-neutral-900 font-extrabold tracking-tight">Media &amp; Highlights</h2>
+              <p class="font-body text-xs text-neutral-600">Festival stage photos, official posters, and video highlights.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="home-media-filter-chips" class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/90 border border-neutral-200 text-xs">
+              <button type="button" data-media-type="all" class="home-media-chip px-3 py-1 rounded-lg font-bold bg-fest-red text-white cursor-pointer">All</button>
+              <button type="button" data-media-type="photo" class="home-media-chip px-3 py-1 rounded-lg font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer">Photos</button>
+              <button type="button" data-media-type="video" class="home-media-chip px-3 py-1 rounded-lg font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer">Videos</button>
+              <button type="button" data-media-type="poster" class="home-media-chip px-3 py-1 rounded-lg font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer">Posters</button>
+            </div>
+            <a href="media.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shadow-sm transition-all shrink-0">
+              <span>View All Media</span>
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full overflow-hidden tracks-mask py-1">
+          <div id="home-media-grid" class="flex flex-nowrap items-stretch gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================= THE POWER OF ILM: LIGHT, GROWTH & TRANSFORMATION SECTION ================= -->
+      <section class="reveal-slide-up w-full px-3 sm:px-5 mt-8 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-fest-red text-[22px] sm:text-[24px] shrink-0">auto_awesome</span>
+            <h2 class="font-headline text-[18px] sm:text-[24px] text-neutral-900 font-extrabold tracking-tight leading-snug">The Power of Ilm: Light, Growth & Transformation</h2>
+          </div>
+          <span class="font-body text-[10px] sm:text-[12px] text-[#1A1446] bg-fest-gold/25 border border-fest-orange/30 px-2.5 sm:px-3 py-1 rounded-full font-bold uppercase tracking-wider shrink-0">
+            Heritage Guide
+          </span>
+        </div>
+
+        <div class="relative w-full rounded-3xl bg-neutral-50/90 border border-neutral-200/90 p-5 sm:p-10 lg:p-12 flex flex-col gap-6 sm:gap-8 shadow-xl shadow-black/5 overflow-hidden">
+          <!-- Top Section: Al Murafaqa Title & Narrative -->
+          <div class="flex flex-col gap-3 min-w-0">
+            <div class="flex items-center gap-2.5 sm:gap-3 bg-gradient-to-r from-fest-red/20 via-fest-orange/15 to-transparent border-l-4 border-fest-red px-3 sm:px-4 py-2 sm:py-2.5 rounded-r-2xl w-fit max-w-full">
+              <span class="material-symbols-outlined text-fest-red text-[22px] sm:text-[32px] shrink-0">school</span>
+              <span class="font-headline text-[16px] sm:text-[30px] font-extrabold uppercase tracking-wide text-fest-red drop-shadow-sm truncate">Koliyoorpadav</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mt-1">
+              <h3 class="font-headline text-[32px] sm:text-[56px] font-extrabold text-[#1A1446] tracking-tight leading-none drop-shadow-sm">Al Murafaqa</h3>
+              <span class="text-[12px] sm:text-[16px] font-bold uppercase tracking-wider text-[#1A1446] bg-fest-orange/15 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-fest-orange/30 shadow-sm">KOLIYOORPADAV EDITION</span>
+            </div>
+            <p class="font-body text-[16px] sm:text-[20px] text-neutral-800 leading-relaxed font-normal mt-1">
+              The Al Murafaqa (Koliyoorpadav Edition) emblem represents the power of Ilm (Knowledge) as a source of light, growth, and transformation—uniting Islamic scholarship, education, and individual excellence within a hexagonal frame.
+            </p>
+          </div>
+
+          <!-- Motifs & Core Symbolism Pills in a Single Line -->
+          <div class="pt-6 border-t border-neutral-200/80 flex flex-col gap-3 min-w-0 w-full overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-[18px] sm:text-[21px] text-[#1A1446] font-bold tracking-tight">Emblem Motifs &amp; Core Symbolism</span>
+              <span class="text-[11px] font-semibold text-fest-orange uppercase tracking-wider flex items-center gap-1 sm:hidden">
+                Swipe <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </span>
+            </div>
+            <div class="relative w-full overflow-hidden">
+              <div class="flex items-center flex-nowrap overflow-x-auto gap-2.5 pb-2 scrollbar-none w-full" style="display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;">
+                <div class="inline-flex items-center gap-2 bg-fest-orange/15 hover:bg-fest-orange/25 border border-fest-orange/30 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">🕌</span><span class="font-bold text-[#1A1446]">Dome of Imam al-Shafi'i:</span><span>Islamic Scholarship</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-fest-orange/15 hover:bg-fest-orange/25 border border-fest-orange/30 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">📚</span><span class="font-bold text-[#1A1446]">Two Books:</span><span>Education &amp; Learning</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-fest-orange/15 hover:bg-fest-orange/25 border border-fest-orange/30 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">ع</span><span class="font-bold text-[#1A1446]">Arabic Letter Ayn:</span><span>Beginning of Ilm</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-fest-gold/25 hover:bg-fest-gold/35 border border-amber-400/40 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">☀️</span><span class="font-bold text-[#1A1446]">Radiant Sun:</span><span>Universal Light</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-fest-gold/25 hover:bg-fest-gold/35 border border-amber-400/40 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">⭐</span><span class="font-bold text-[#1A1446]">Golden Star:</span><span>Individual Excellence</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-fest-orange/15 hover:bg-fest-orange/25 border border-fest-orange/30 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">📶</span><span class="font-bold text-[#1A1446]">Ascending Steps:</span><span>Progress &amp; Growth</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-violet-100 hover:bg-violet-200/70 border border-violet-300 px-3.5 py-2 rounded-xl text-[13px] sm:text-[14px] font-body text-neutral-900 shadow-sm transition-colors whitespace-nowrap shrink-0 flex-nowrap">
+                  <span class="text-[19px]">⬡</span><span class="font-bold text-[#1A1446]">Hexagonal Frame:</span><span>Unity of Knowledge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme Explanation Section with Logo on the Left -->
+          <div class="pt-6 border-t border-neutral-200/80 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fest-red"></span>
+              <span class="font-headline text-[15px] text-fest-red font-bold uppercase tracking-wider">THEME EXPLANATION</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mt-1">
+              <!-- Logo on the left of Theme Explanation -->
+              <div class="md:col-span-4 lg:col-span-3 flex flex-col items-center justify-center">
+                <div class="relative w-full max-w-[220px] sm:max-w-[250px] aspect-square rounded-2xl bg-[#140F36] p-2.5 border border-amber-400/40 shadow-xl shadow-black/25 overflow-hidden flex items-center justify-center group">
+                  <div class="absolute inset-0 bg-gradient-to-tr from-fest-red/25 via-transparent to-amber-400/20 pointer-events-none"></div>
+                  <img src="logo-symbolism.png" alt="Al Murafaqa Hexagonal Ilm Emblem" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-xl transition-transform duration-500 group-hover:scale-105 relative z-10">
+                </div>
+              </div>
+
+              <!-- Theme Explanation Quote on the right -->
+              <div class="md:col-span-8 lg:col-span-9">
+                <blockquote class="relative p-6 sm:p-8 rounded-r-2xl rounded-l-md bg-fest-orange/15 border-l-4 border-fest-red shadow-sm overflow-hidden">
+                  <span aria-hidden="true" class="absolute top-1 left-2 font-headline text-[48px] sm:text-[56px] leading-none text-fest-red/25 select-none pointer-events-none">“</span>
+                  <p class="relative z-10 pl-5 font-body italic text-[15px] sm:text-[18px] text-[#1A1446] leading-relaxed font-medium">
+                    The logo represents the power of Ilm (Knowledge) as a source of light, growth, and transformation. The dome of Imam al-Shafi'i symbolises Islamic scholarship and spirituality, while the two books represent education and learning. The Arabic letter ع (Ayn) signifies the beginning of Ilm. The radiant sun represents knowledge spreading light and removing ignorance, while the small star symbolises individual excellence and the ascending steps represent continuous growth.
+                  </p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FESTIVAL METRICS ================= -->
+      <section class="reveal-slide-up w-full max-w-2xl sm:max-w-3xl mx-auto px-4 sm:px-6 mt-6 mb-2">
+        <div class="grid grid-cols-3 gap-3 w-full">
+          <div class="flex flex-col items-center justify-between p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-fest-orange/50 transition-all duration-300 text-center h-full">
+            <div class="w-9 h-9 rounded-full bg-fest-orange/15 text-fest-orange flex items-center justify-center mb-2 mx-auto shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-[19px]">groups</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span id="home-metric-teams" class="font-headline text-[24px] sm:text-[28px] font-extrabold text-[#1A1446] tracking-tight leading-none mb-1.5">0</span>
+              <span class="font-body text-[10px] sm:text-[12px] font-bold text-neutral-500 uppercase tracking-wider text-center">TOTAL TEAMS</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-between p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-fest-gold/50 transition-all duration-300 text-center h-full">
+            <div class="w-9 h-9 rounded-full bg-fest-gold/25 text-[#1A1446] flex items-center justify-center mb-2 mx-auto shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-[19px]">school</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span id="home-metric-students" class="font-headline text-[24px] sm:text-[28px] font-extrabold text-[#1A1446] tracking-tight leading-none mb-1.5">0</span>
+              <span class="font-body text-[10px] sm:text-[12px] font-bold text-neutral-500 uppercase tracking-wider text-center">STUDENTS</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-between p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 hover:border-fest-red/40 transition-all duration-300 text-center h-full">
+            <div class="w-9 h-9 rounded-full bg-fest-red/10 text-fest-red flex items-center justify-center mb-2 mx-auto shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-[19px]">event_note</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span id="home-metric-events" class="font-headline text-[24px] sm:text-[28px] font-extrabold text-[#1A1446] tracking-tight leading-none mb-1.5">0</span>
+              <span class="font-body text-[10px] sm:text-[12px] font-bold text-neutral-500 uppercase tracking-wider text-center">PROGRAMMES</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LATEST RESULTS & LIVE UPDATES SECTION ================= -->
+      <section id="results" class="reveal-slide-up w-full max-w-7xl mx-auto px-4 sm:px-6 mt-10 flex flex-col gap-5 scroll-mt-24">
+        <!-- Section Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-fest-dark shadow-lg shadow-amber-500/25 shrink-0 ring-2 ring-amber-300/40">
+              <span class="material-symbols-outlined text-[26px]">emoji_events</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <h2 class="font-headline text-[20px] sm:text-[26px] text-neutral-900 font-extrabold tracking-tight">Latest Results &amp; Live Updates</h2>
+                <span class="text-[10px] bg-amber-500/20 text-amber-800 border border-amber-500/30 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse shrink-0">Live</span>
+              </div>
+              <p class="font-body text-xs sm:text-sm text-neutral-600 mt-0.5">
+                Recently declared winners and latest podium standings certified by the festival jury.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Actions: Total Badge & Button to Full Results Page -->
+          <div class="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+            <span id="results-count-badge" class="font-body text-xs font-bold text-fest-red bg-fest-red/10 border border-fest-red/20 px-3 py-1.5 rounded-xl">
+              Syncing results...
+            </span>
+            <a href="results.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shadow-md hover:shadow-lg transition-all group shrink-0">
+              <span>View All Results</span>
+              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Team Championship Podium (Broadsheet Ledger) -->
+        <div id="home-team-podium" class="relative overflow-hidden rounded-2xl bg-[#FAF8FF] text-[#140F36] border border-[#5B47B0]/25 shadow-[0_14px_38px_-14px_rgba(20,15,54,0.16)] p-4 sm:p-7">
+          <!-- Broadsheet Masthead -->
+          <div class="pb-4 mb-5 border-b-4 border-double border-[#5B47B0]">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs font-['JetBrains_Mono',monospace] uppercase tracking-widest text-[#5B47B0] pb-2.5 border-b border-[#DDD6FE]">
+              <span>AL MURAFAQA OFFICIAL GAZETTE · LIVE EDITION</span>
+              <span id="podium-gazette-status" class="tabular-nums">LIVE CHAMPIONSHIP STANDINGS</span>
+            </div>
+            <div class="pt-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3.5">
+              <div>
+                <h3 class="font-headline text-2xl sm:text-4xl font-black tracking-tight text-[#5B47B0] leading-tight">
+                  Championship Podium
+                </h3>
+                <p class="font-body text-xs sm:text-sm text-[#473B75] mt-1">
+                  Official institutional standings certified by the festival jury.
+                </p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+                <a href="results.html#team-standings-section" class="px-3.5 py-2 border border-[#5B47B0] text-[11px] font-bold uppercase tracking-wider text-[#5B47B0] hover:bg-[#5B47B0] hover:text-[#FAF8FF] transition-colors">
+                  Full Leaderboard
+                </a>
+                <a href="results.html" class="px-3.5 py-2 bg-[#5B47B0] text-[#FAF8FF] text-[11px] font-bold uppercase tracking-wider hover:bg-[#1E1848] transition-colors">
+                  View All Results →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elevated 3-Column Championship Podium -->
+          <div id="home-standings-strip" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div class="col-span-full py-8 text-center font-['JetBrains_Mono',monospace] text-xs uppercase tracking-widest text-[#473B75]">
+              Syncing championship podium...
+            </div>
+          </div>
+
+          <!-- Ruled Chasing Pack Ledger (4th+ place if available) -->
+          <div id="home-podium-runners" class="hidden mt-6 flex-col gap-3"></div>
+        </div>
+
+        <!-- Filter Bar: Category Chips & Search -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-neutral-200/90 shadow-sm">
+          <!-- Category Chips -->
+          <div id="results-category-chips" class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 md:pb-0 w-full md:w-auto">
+            <button type="button" class="results-cat-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-fest-red text-white shadow-sm shrink-0 cursor-pointer" data-category="ALL">
+              All Categories
+            </button>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative w-full md:w-72 shrink-0">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-[18px]">search</span>
+            <input type="text" id="results-search-input" placeholder="Search programme or contender..." class="w-full pl-9 pr-3 py-2 text-xs bg-neutral-100 hover:bg-neutral-200/60 focus:bg-white focus:ring-2 focus:ring-fest-red/30 border border-neutral-200 rounded-xl outline-none font-body transition-all">
+          </div>
+        </div>
+
+        <!-- Results Grid Container -->
+        <div id="results-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Loading placeholder state -->
+          <div class="col-span-full py-12 flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-10 h-10 border-3 border-fest-red/20 border-t-fest-red rounded-full animate-spin"></div>
+            <p class="font-body text-sm font-semibold text-neutral-500">Loading festival results...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LOWER SECTION: GATHERING ESSENTIALS ================= -->
+      <div id="schedule-section" class="w-full bg-[#F5F3FF] mt-8 pt-8 pb-4 rounded-t-[36px] shadow-[0_-12px_36px_rgba(45,16,26,0.06)] border-t border-neutral-200/60 flex flex-col gap-8">
+
+        <!-- ================= BOTTOM SECTION 1: VENUE & FESTIVAL ESSENTIALS ================= -->
+        <section class="reveal-slide-up w-full px-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fest-orange"></span>
+              <h2 class="font-headline text-[19px] text-neutral-900 font-bold">Gathering Grounds &amp; Info</h2>
+            </div>
+            <span class="font-body text-[11px] text-fest-red font-bold uppercase tracking-wider">Campus Map</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Venue Location Card -->
+            <div class="rounded-2xl bg-neutral-50 border border-neutral-200/80 p-4 flex items-start gap-3 hover:border-fest-orange/40 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-fest-red/10 text-fest-red flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">location_on</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-[14px] font-bold text-neutral-900">Badriya Juma Masjid</span>
+                <span class="font-body text-[12px] text-neutral-600 mt-0.5 leading-snug">Koliyoorpadav</span>
+              </div>
+            </div>
+
+            <!-- Festival Program & Schedule Card -->
+            <a href="schedule.html" class="rounded-2xl bg-neutral-50 border border-neutral-200/80 p-4 flex items-start gap-3 hover:border-fest-orange/40 hover:bg-fest-gold/5 transition-all text-left">
+              <div class="w-10 h-10 rounded-xl bg-fest-gold/25 text-[#1A1446] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-[14px] font-bold text-neutral-900 flex items-center gap-1.5">
+                  Programmes &amp; Schedule
+                  <span class="material-symbols-outlined text-[16px] text-fest-orange">arrow_forward</span>
+                </span>
+                <span id="home-footer-programmes-summary" class="font-body text-[12px] text-neutral-600 mt-0.5 leading-snug">Delegation Teams &amp; Festival Programmes</span>
+              </div>
+            </a>
+
+            <!-- Helpdesk & Hospitality Card -->
+            <div class="rounded-2xl bg-neutral-50 border border-neutral-200/80 p-4 flex items-start gap-3 hover:border-fest-orange/40 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-fest-orange/15 text-fest-orange flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">support_agent</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-headline text-[14px] font-bold text-neutral-900">Hospitality Desk</span>
+                <span class="font-body text-[12px] text-neutral-600 mt-0.5 leading-snug">Delegate Lounge &amp; Prayer Hall • West Wing</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= BOTTOM SECTION 2: FESTIVAL FOOTER ================= -->
+        <footer class="reveal-slide-up w-full px-5 pt-2 pb-4">
+          <div class="rounded-3xl bg-fest-dark text-fest-cream p-6 sm:p-8 border border-fest-orange/25 relative overflow-hidden">
+            <div class="animate-orb-1 absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-fest-red/40 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/10">
+              <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                  <img alt="Al Murafaqa Emblem" class="w-full h-full object-contain" src="hero-emblem.png">
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-headline text-[17px] sm:text-[20px] font-extrabold text-white tracking-tight truncate">Al Murafaqa • KOLIYOORPADAV EDITION</h3>
+                  <p class="font-headline text-[14px] sm:text-[16px] text-fest-gold font-bold mt-0.5 truncate">Koliyoorpadav</p>
+                  <p class="font-body text-[11px] sm:text-[12px] text-fest-cream/70 mt-0.5 truncate">The Power of Ilm: Light, Growth & Transformation</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="#explore-section" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-fest-orange text-[12px] font-semibold text-white transition-colors">Theme</a>
+                <a href="#video-en-vivo" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-fest-orange text-[12px] font-semibold text-white transition-colors">Main Stage</a>
+                <a href="schedule.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-fest-orange text-[12px] font-semibold text-white transition-colors">Schedule</a>
+                <a href="judgment.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-fest-orange text-[12px] font-semibold text-white transition-colors">Judging Rules</a>
+                <a href="login.html" class="px-3 py-1.5 rounded-lg bg-fest-red hover:bg-fest-red-light text-[12px] font-bold text-white transition-colors flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px]">login</span> Sign In
+                </a>
+              </div>
+            </div>
+
+            <div class="relative z-10 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-fest-cream/65 font-body">
+              <span id="home-footer-copyright">© 2026 Al Murafaqa Cultural &amp; Literary Gathering. All rights reserved.</span>
+              <span class="text-fest-gold/90 font-semibold">Koliyoorpadav Edition • Live Cultural Portal</span>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= DELEGATE PASS & QUICK LOOKUP MODAL ================= -->
+  <div id="home-pass-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-sm rounded-3xl bg-white p-6 flex flex-col gap-4 shadow-2xl border border-neutral-200">
+      <button type="button" id="close-home-pass-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+      <div class="text-center pr-6">
+        <span class="font-body text-[10px] text-fest-orange font-bold uppercase tracking-widest">AL MURAFAQA • ENTRY ACCREDITATION</span>
+        <h3 class="font-headline text-xl font-extrabold text-neutral-900 mt-0.5">Delegate Pass &amp; Lookup</h3>
+      </div>
+
+      <form id="home-pass-lookup-form" class="flex items-center gap-2">
+        <input id="home-pass-lookup-input" type="text" placeholder="Ticket / Student code (ALM-... or STU-...)" class="flex-1 min-w-0 h-9 px-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-mono text-neutral-900 focus:outline-none focus:border-fest-red" />
+        <button type="submit" class="h-9 px-3.5 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shrink-0 cursor-pointer">Find</button>
+      </form>
+
+      <div id="home-pass-card-body" class="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 flex flex-col items-center text-center gap-2.5">
+        <div class="w-40 h-40 rounded-xl bg-white border border-neutral-200 p-2 flex items-center justify-center">
+          <img id="home-pass-qr-img" src="" alt="Delegate QR Code" class="w-full h-full object-contain" />
+        </div>
+        <div id="home-pass-holder-name" class="font-headline font-bold text-base text-neutral-900">Guest Festival Pass</div>
+        <div id="home-pass-holder-meta" class="text-[11px] font-mono font-bold text-fest-red">Present code at ingress gate</div>
+        <div id="home-pass-checkin-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <a id="home-pass-profile-link" href="profile.html" class="text-fest-red font-bold hover:underline">Open Full ID Card →</a>
+        <a href="schedule.html" class="text-neutral-600 font-semibold hover:text-neutral-900">View Schedule</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FESTIVAL BULLETINS MODAL ================= -->
+  <div id="home-alerts-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 flex flex-col gap-4 shadow-2xl border border-neutral-200 max-h-[85vh]">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-fest-orange">Live Festival Dispatch</span>
+          <h3 class="font-headline text-xl font-extrabold text-neutral-900">Official Announcements</h3>
+        </div>
+        <button type="button" id="close-home-alerts-modal" class="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="home-alerts-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <div class="py-8 text-center text-xs text-neutral-500">Checking official festival announcements...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-fest-dark text-white border border-fest-gold/40 px-4 py-2.5 rounded-full shadow-2xl font-body text-[12px] font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <span class="material-symbols-outlined text-fest-gold text-[18px]">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Toast Helper
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
+    let toastTimeout;
+
+    function showToast(message) {
+      if (!toastBanner || !toastText) return;
+      toastText.textContent = message;
+      toastBanner.classList.remove('opacity-0', 'translate-y-3');
+      toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.add('opacity-0', 'translate-y-3');
+        toastBanner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // Scroll-Reveal Slide Effects using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal-slide-up, .reveal-slide-left, .reveal-slide-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // High-Performance Throttled Parallax on Background Emblem during Scroll
+    const parallaxEmblem = document.getElementById('parallax-emblem');
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          if (parallaxEmblem) {
+            const scrollY = window.scrollY;
+            if (scrollY < 800) {
+              parallaxEmblem.style.transform = `translate3d(0, ${Math.round(scrollY * 0.12)}px, 0)`;
+            }
+          }
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    // Stream Play/Pause Toggle
+    const toggleBtn = document.getElementById('toggle-stream');
+    const playIcon = document.getElementById('play-icon');
+    let isPlaying = false;
+
+    if (toggleBtn && playIcon) {
+      toggleBtn.addEventListener('click', () => {
+        if (window.launchStreamPlayback && window.launchStreamPlayback()) {
+          return;
+        }
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        toggleBtn.classList.toggle('scale-105', isPlaying);
+        showToast(isPlaying ? 'Live stream playing in HD' : 'Live stream paused');
+      });
+    }
+
+    // Share Stream Button
+    const shareStreamBtn = document.getElementById('share-stream');
+    if (shareStreamBtn) {
+      shareStreamBtn.addEventListener('click', async () => {
+        const title = document.getElementById('video-title')?.textContent || 'Al Murafaqa Live Stage Broadcast';
+        const url = window.location.href.split('#')[0] + '#video-en-vivo';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, text: `Watch ${title} live on Al Murafaqa`, url });
+          } catch (e) {}
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+          showToast('Live stream link copied to clipboard!');
+        }
+      });
+    }
+
+    // Fullscreen Toggle
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const videoCard = document.getElementById('video-player-card');
+    if (fullscreenBtn && videoCard) {
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          const request = videoCard.requestFullscreen || videoCard.webkitRequestFullscreen;
+          if (request) {
+            Promise.resolve(request.call(videoCard)).catch(() => showToast('Fullscreen is unavailable in this browser'));
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) Promise.resolve(exit.call(document)).catch(() => showToast('Could not exit fullscreen'));
+        }
+      });
+    }
+
+    // Video Quality Toggle
+    const qualityBtn = document.getElementById('quality-btn');
+    const streamQualities = ['1080p HD (Auto)', '720p HD', '480p SD'];
+    let currentQualityIdx = 0;
+    if (qualityBtn) {
+      qualityBtn.addEventListener('click', () => {
+        currentQualityIdx = (currentQualityIdx + 1) % streamQualities.length;
+        showToast(`Stream quality set to ${streamQualities[currentQualityIdx]}`);
+      });
+    }
+
+    // Filter Chips selection with smooth card slide-in & filtering
+    const chips = document.querySelectorAll('.filter-chip');
+    const scheduleCards = document.querySelectorAll('.schedule-card');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.remove('active-chip', 'bg-fest-red', 'text-white', 'shadow-md', 'shadow-fest-red/25');
+          c.classList.add('bg-neutral-100', 'text-neutral-700');
+        });
+        chip.classList.add('active-chip', 'bg-fest-red', 'text-white', 'shadow-md', 'shadow-fest-red/25');
+        chip.classList.remove('bg-neutral-100', 'text-neutral-700');
+
+        const filter = chip.getAttribute('data-filter');
+        scheduleCards.forEach((card) => {
+          const categories = card.getAttribute('data-category') || '';
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Remind Me & Book Workshop Buttons
+    document.querySelectorAll('.remind-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[15px] text-fest-red">notifications_active</span> Reminder Set';
+        showToast('Reminder scheduled 15 mins before session');
+      });
+    });
+
+    document.querySelectorAll('.book-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Seat Reserved ✓';
+        btn.classList.remove('bg-fest-orange', 'hover:bg-fest-orange-warm');
+        btn.classList.add('bg-fest-red');
+        showToast('Workshop seat reserved successfully');
+      });
+    });
+
+    // Header Notification Button
+    const notifBtn = document.getElementById('notif-btn');
+    if (notifBtn) {
+      notifBtn.addEventListener('click', () => {
+        showToast('Official festival schedule and certified results are synced live.');
+      });
+    }
+
+    // Mobile Navigation Drawer Toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+    function openDrawer() {
+      if (!mobileMenuOverlay || !mobileMenuDrawer) return;
+      mobileMenuOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        mobileMenuOverlay.classList.remove('opacity-0');
+        mobileMenuDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      if (!mobileMenuOverlay || !mobileMenuDrawer) return;
+      mobileMenuOverlay.classList.add('opacity-0');
+      mobileMenuDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        mobileMenuOverlay.classList.add('hidden');
+      }, 300);
+    }
+
+    if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openDrawer);
+    if (closeMobileMenu) closeMobileMenu.addEventListener('click', closeDrawer);
+    if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeDrawer);
+
+    // Close drawer when any drawer link is clicked
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+  </script>
+
+  <script type="module">
+    import {
+      db,
+      evaluateFestLiveStatus,
+      formatFestDateShort,
+      computeChampionshipStandings,
+      buildQrImageUrl,
+      buildFallbackQrDataUri,
+      resolveMediaEmbed
+    } from './supabase-config.js';
+
+    let latestSettings = null;
+    let activeVideoSettings = {
+      video_url: '',
+      video_title: 'Main Stage Broadcast',
+      video_poster_url: 'video-poster.jpg'
+    };
+
+    function hydrateLiveDateStatus(settings) {
+      const status = evaluateFestLiveStatus(settings?.fest_dates || []);
+      const headerTxt = document.getElementById('header-live-status-text');
+      const drawerSched = document.getElementById('drawer-schedule-badge');
+      const drawerRes = document.getElementById('drawer-results-live-badge');
+      const heroBadge = document.getElementById('hero-live-status-badge');
+      const heroDot = document.getElementById('hero-live-status-dot');
+      const heroTxt = document.getElementById('hero-live-status-text');
+
+      if (!status.configured) {
+        if (headerTxt) headerTxt.textContent = 'KOLIYOORPADAV EDITION • CULTURAL FEST';
+        if (drawerSched) drawerSched.textContent = 'Schedule';
+        if (drawerRes) {
+          drawerRes.className = 'text-[10px] text-amber-300 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 flex items-center gap-1';
+          drawerRes.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Results';
+        }
+        if (heroTxt) heroTxt.textContent = 'Official Gathering';
+        return status;
+      }
+
+      if (status.isLive) {
+        if (headerTxt) headerTxt.textContent = `KOLIYOORPADAV EDITION • LIVE • DAY ${status.activeDay.day_number}`;
+        if (drawerSched) {
+          drawerSched.className = 'text-[10px] text-red-200 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/25 border border-red-400/40';
+          drawerSched.textContent = `Live • Day ${status.activeDay.day_number}`;
+        }
+        if (drawerRes) {
+          drawerRes.className = 'text-[10px] text-amber-300 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 flex items-center gap-1';
+          drawerRes.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Live';
+        }
+        if (heroBadge && heroDot && heroTxt) {
+          heroBadge.className = 'inline-flex items-center gap-2 bg-red-600/85 hover:bg-red-600 text-white border border-amber-300/60 shadow-lg shadow-red-950/40 px-4 py-1.5 rounded-full font-body text-[11px] sm:text-[12px] font-bold uppercase tracking-wider backdrop-blur-md transition-all';
+          heroDot.className = 'w-2 h-2 rounded-full bg-white animate-ping';
+          const dayLabel = status.activeDay.label ? ` • ${status.activeDay.label}` : '';
+          heroTxt.textContent = `LIVE NOW • Day ${status.activeDay.day_number} (${status.activeDay.shortDate})${dayLabel}`;
+        }
+      } else if (status.state === 'upcoming' || status.state === 'between') {
+        if (headerTxt) headerTxt.textContent = `KOLIYOORPADAV EDITION • ${status.shortBadge}`;
+        if (drawerSched) {
+          drawerSched.className = 'text-[10px] text-fest-cream/80 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10';
+          drawerSched.textContent = `${status.totalDays} Days`;
+        }
+        if (drawerRes) {
+          drawerRes.className = 'text-[10px] text-fest-cream/80 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10 flex items-center gap-1';
+          drawerRes.innerHTML = '<span>Podium</span>';
+        }
+        if (heroBadge && heroDot && heroTxt) {
+          heroBadge.className = 'inline-flex items-center gap-2 bg-black/35 hover:bg-black/45 text-fest-gold border border-fest-gold/45 shadow-lg shadow-black/25 px-4 py-1.5 rounded-full font-body text-[11px] sm:text-[12px] font-bold uppercase tracking-wider backdrop-blur-md transition-all';
+          heroDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          heroTxt.textContent = `${status.countdownText} • ${status.dateRangeText}`;
+        }
+      } else {
+        if (headerTxt) headerTxt.textContent = 'KOLIYOORPADAV EDITION • CONCLUDED';
+        if (drawerSched) {
+          drawerSched.className = 'text-[10px] text-fest-cream/70 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 border border-white/10';
+          drawerSched.textContent = 'Archive';
+        }
+        if (drawerRes) {
+          drawerRes.className = 'text-[10px] text-amber-200 font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 flex items-center gap-1';
+          drawerRes.innerHTML = '<span>Final</span>';
+        }
+        if (heroBadge && heroDot && heroTxt) {
+          heroBadge.className = 'inline-flex items-center gap-2 bg-black/35 text-fest-cream border border-fest-gold/30 shadow-lg shadow-black/25 px-4 py-1.5 rounded-full font-body text-[11px] sm:text-[12px] font-bold uppercase tracking-wider backdrop-blur-md transition-all';
+          heroDot.className = 'w-2 h-2 rounded-full bg-slate-300';
+          heroTxt.textContent = `Festival Concluded • ${status.dateRangeText}`;
+        }
+      }
+
+      return status;
+    }
+
+    function getEmbedUrl(rawUrl) {
+      if (!rawUrl) return null;
+      const url = rawUrl.trim();
+
+      // 1. Google Drive Links (view, preview, sharing, open?id=, uc?id=)
+      const driveMatch = url.match(/(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|uc\?export=download&id=)|docs\.google\.com\/file\/d\/)([\w-]+)/i);
+      if (driveMatch && driveMatch[1]) {
+        const fileId = driveMatch[1];
+        return {
+          type: 'drive',
+          fileId: fileId,
+          src: `https://drive.google.com/file/d/${fileId}/preview`,
+        };
+      }
+
+      // 2. YouTube Links (watch, youtu.be, embed, live, shorts)
+      const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|live\/|shorts\/))([\w-]{11})/i);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          type: 'youtube',
+          src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1`,
+        };
+      }
+
+      // 3. Vimeo Links
+      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/i);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return {
+          type: 'vimeo',
+          src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+        };
+      }
+
+      // 4. Direct video formats
+      if (url.match(/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i) || url.includes('.m3u8')) {
+        return {
+          type: 'video',
+          src: url,
+        };
+      }
+
+      // 5. Generic HTTP / HTTPS iframe
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        return {
+          type: 'iframe',
+          src: url,
+        };
+      }
+      return null;
+    }
+
+    function hydrateVideoSection(settings) {
+      if (!settings) return;
+      activeVideoSettings = { ...activeVideoSettings, ...settings };
+
+      const heading = document.getElementById('video-section-heading');
+      if (heading && settings.video_heading) heading.textContent = settings.video_heading;
+
+      const title = document.getElementById('video-title');
+      if (title && settings.video_title) title.textContent = settings.video_title;
+
+      const desc = document.getElementById('video-description');
+      if (desc && settings.video_description) desc.textContent = settings.video_description;
+
+      const venue = document.getElementById('video-venue-label');
+      if (venue && settings.video_venue) venue.textContent = settings.video_venue.toUpperCase();
+
+      const viewTop = document.getElementById('video-viewer-count-top');
+      const viewBtm = document.getElementById('video-viewers-bottom-text');
+      if (viewTop && settings.video_viewer_count) viewTop.textContent = settings.video_viewer_count;
+      if (viewBtm && settings.video_viewer_count) viewBtm.textContent = settings.video_viewer_count;
+
+      const durText = document.getElementById('video-duration-text');
+      if (durText && settings.video_duration_note) durText.textContent = settings.video_duration_note;
+
+      const mediaBox = document.getElementById('video-media-container');
+      let posterUrl = settings.video_poster_url;
+      if (!posterUrl || posterUrl.includes('AB6AXuBI4u7wM1') || posterUrl.includes('googleusercontent')) {
+        posterUrl = 'video-poster.jpg?v=3';
+      }
+      if (mediaBox && !mediaBox.querySelector('iframe, video')) {
+        mediaBox.style.backgroundImage = `url("${posterUrl}")`;
+      }
+
+      // Live status pill (driven by configured festival dates + video_is_live toggle)
+      const livePill = document.getElementById('video-overlay-live-pill');
+      const liveText = document.getElementById('video-overlay-live-text');
+      const liveDot = document.getElementById('video-live-dot');
+      const overlayDot = document.getElementById('video-overlay-live-dot');
+      const topBadge = document.getElementById('video-live-badge');
+      const festStatus = evaluateFestLiveStatus(settings.fest_dates || []);
+      const toggleLive = settings.video_is_live !== false;
+
+      if (festStatus.configured) {
+        if (festStatus.isLive && toggleLive) {
+          if (livePill) livePill.className = 'flex items-center gap-1.5 bg-fest-red/90 text-white font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+          if (liveText) liveText.textContent = `LIVE • DAY ${festStatus.activeDay.day_number}`;
+          if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-white animate-pulse';
+          if (topBadge) topBadge.className = 'font-body text-[11px] text-fest-gold bg-fest-gold/20 border border-fest-gold/30 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-fest-gold animate-pulse';
+          if (viewTop) viewTop.textContent = settings.video_viewer_count || `LIVE • DAY ${festStatus.activeDay.day_number}`;
+        } else if (festStatus.state === 'upcoming' || festStatus.state === 'between') {
+          if (livePill) livePill.className = 'flex items-center gap-1.5 bg-amber-950/90 text-amber-200 border border-amber-400/30 font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+          if (liveText) liveText.textContent = `UPCOMING • ${festStatus.nextDay.shortDate.toUpperCase()}`;
+          if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+          if (topBadge) topBadge.className = 'font-body text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+          if (viewTop) viewTop.textContent = festStatus.countdownText;
+        } else if (festStatus.state === 'concluded') {
+          if (livePill) livePill.className = 'flex items-center gap-1.5 bg-neutral-800/90 text-neutral-300 font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+          if (liveText) liveText.textContent = 'ENDED • ARCHIVE';
+          if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+          if (topBadge) topBadge.className = 'font-body text-[11px] text-neutral-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+          if (viewTop) viewTop.textContent = 'CONCLUDED';
+        } else {
+          if (livePill) livePill.className = 'flex items-center gap-1.5 bg-neutral-800/90 text-neutral-300 font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+          if (liveText) liveText.textContent = 'OFFLINE';
+          if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+          if (topBadge) topBadge.className = 'font-body text-[11px] text-neutral-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1.5';
+          if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+          if (viewTop) viewTop.textContent = 'OFFLINE';
+        }
+      } else if (toggleLive) {
+        if (livePill) livePill.className = 'flex items-center gap-1.5 bg-fest-red/90 text-white font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+        if (liveText) liveText.textContent = 'LIVE';
+        if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-white animate-pulse';
+        if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-fest-gold animate-pulse';
+      } else {
+        if (livePill) livePill.className = 'flex items-center gap-1.5 bg-neutral-800/90 text-neutral-300 font-body text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md';
+        if (liveText) liveText.textContent = 'OFFLINE';
+        if (overlayDot) overlayDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+        if (liveDot) liveDot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-400';
+        if (viewTop) viewTop.textContent = 'OFFLINE';
+      }
+    }
+
+    window.launchStreamPlayback = function() {
+      const mediaBox = document.getElementById('video-media-container');
+      if (!mediaBox) return false;
+
+      const rawUrl = activeVideoSettings?.video_url;
+      if (!rawUrl) {
+        if (window.showToast) window.showToast('No broadcast link configured yet');
+        return false;
+      }
+      const embed = getEmbedUrl(rawUrl);
+
+      if (embed) {
+        mediaBox.style.backgroundImage = 'none';
+        if (embed.type === 'video') {
+          mediaBox.innerHTML = `
+            <video class="w-full h-full aspect-video rounded-2xl object-cover" src="${embed.src}" controls autoplay playsinline></video>
+          `;
+        } else {
+          let src = embed.src;
+          if (embed.type === 'youtube') {
+            if (!src.includes('autoplay=1')) {
+              src += (src.includes('?') ? '&' : '?') + 'autoplay=1';
+            }
+          } else if (embed.type === 'vimeo') {
+            if (!src.includes('autoplay=1')) {
+              src += (src.includes('?') ? '&' : '?') + 'autoplay=1';
+            }
+          }
+          mediaBox.innerHTML = `
+            <iframe class="w-full h-full aspect-video rounded-2xl" src="${src}" title="${activeVideoSettings?.video_title || 'Main Stage Broadcast'}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+          `;
+        }
+        if (window.showToast) window.showToast('Now streaming main stage video broadcast');
+        return true;
+      }
+      return false;
+    };
+
+    // Hydrate active settings (Video Section, Live Dates Status, Ticker, Stage Ops, Metrics & Pass Lookup)
+    function renderHomePassCard(passData = {}) {
+      const qrImg = document.getElementById('home-pass-qr-img');
+      const nameEl = document.getElementById('home-pass-holder-name');
+      const metaEl = document.getElementById('home-pass-holder-meta');
+      const badgeEl = document.getElementById('home-pass-checkin-badge');
+      const profileLink = document.getElementById('home-pass-profile-link');
+
+      const code = passData.ticket_code || passData.code || passData.chest_number || 'ALM-GUEST-PASS';
+      const holder = passData.name || passData.leader_name || 'Guest / Public Delegate';
+      const inst = passData.institution || passData.college_name || passData.team_name || 'Al Murafaqa Gathering';
+      const targetUrl = new URL(`profile.html?code=${encodeURIComponent(code)}`, window.location.href).href;
+
+      if (qrImg) {
+        qrImg.onerror = () => {
+          qrImg.onerror = null;
+          qrImg.src = buildFallbackQrDataUri(code);
+        };
+        qrImg.src = buildQrImageUrl(targetUrl, 180);
+      }
+      if (nameEl) nameEl.textContent = holder;
+      if (metaEl) metaEl.textContent = `${code} • ${inst}`;
+      if (badgeEl) {
+        if (typeof passData.checked_in === 'boolean') {
+          badgeEl.className = passData.checked_in
+            ? 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200'
+            : 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+          badgeEl.textContent = passData.checked_in ? 'Gate Checked In' : 'Registered • Ready for Gate';
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+      if (profileLink) {
+        profileLink.href = passData.id ? `profile.html?id=${encodeURIComponent(passData.id)}` : `profile.html?code=${encodeURIComponent(code)}`;
+      }
+    }
+
+    function openHomePassModal(prefillCode = '') {
+      const modal = document.getElementById('home-pass-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      let savedPass = {};
+      try {
+        savedPass = JSON.parse(localStorage.getItem('almurafaqa_koliyoor_delegate_pass') || '{}') || {};
+      } catch {}
+      const input = document.getElementById('home-pass-lookup-input');
+      if (input && prefillCode) input.value = prefillCode;
+      if (prefillCode) {
+        lookupPassByCode(prefillCode);
+      } else {
+        renderHomePassCard(savedPass);
+      }
+    }
+
+    function closeHomePassModal() {
+      const modal = document.getElementById('home-pass-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function lookupPassByCode(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) {
+        if (window.showToast) window.showToast('Enter a ticket or student code to look up');
+        return;
+      }
+      try {
+        const [regs, students] = await Promise.all([
+          db.getRegistrations(),
+          db.getTeamStudents()
+        ]);
+        const matchedStudent = (students || []).find((s) =>
+          [s.student_code, s.code, s.chest_number, s.id, s.student_name, s.name].some((v) => String(v || '').toLowerCase() === q || String(v || '').toLowerCase().includes(q))
+        );
+        if (matchedStudent) {
+          const leader = (await (db.getTeamLeaders ? db.getTeamLeaders() : [])).find((l) => l.id === matchedStudent.team_leader_id);
+          const payload = {
+            id: matchedStudent.id,
+            name: matchedStudent.student_name || matchedStudent.name || 'Delegation Student',
+            code: matchedStudent.student_code || matchedStudent.code || matchedStudent.chest_number,
+            institution: leader?.institution_name || leader?.team_name || matchedStudent.team_leaders?.institution_name || 'Delegation Member',
+            checked_in: Boolean(matchedStudent.checked_in)
+          };
+          localStorage.setItem('almurafaqa_koliyoor_delegate_pass', JSON.stringify(payload));
+          renderHomePassCard(payload);
+          if (window.showToast) window.showToast(`Loaded pass for ${payload.name}`);
+          return;
+        }
+        const matchedReg = (regs || []).find((r) =>
+          [r.ticket_code, r.id, r.leader_name].some((v) => String(v || '').toLowerCase() === q || String(v || '').toLowerCase().includes(q))
+        );
+        if (matchedReg) {
+          const payload = {
+            id: matchedReg.id,
+            name: matchedReg.leader_name || 'Registered Delegate',
+            ticket_code: matchedReg.ticket_code || String(matchedReg.id).slice(0, 8).toUpperCase(),
+            institution: matchedReg.college_name || matchedReg.team_name || 'Public Registration',
+            checked_in: Boolean(matchedReg.checked_in)
+          };
+          localStorage.setItem('almurafaqa_koliyoor_delegate_pass', JSON.stringify(payload));
+          renderHomePassCard(payload);
+          if (window.showToast) window.showToast(`Loaded pass for ${payload.name}`);
+          return;
+        }
+        renderHomePassCard({ ticket_code: rawQuery.trim().toUpperCase(), name: 'Code Not Found in Roster', institution: 'Verify spelling or check Participants directory' });
+      } catch (err) {
+        console.warn('Pass lookup failed:', err);
+      }
+    }
+
+    function openHomeAlertsModal() {
+      const modal = document.getElementById('home-alerts-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHomeAlertsModal() {
+      const modal = document.getElementById('home-alerts-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-home-pass-quick')?.addEventListener('click', () => openHomePassModal());
+    document.getElementById('close-home-pass-modal')?.addEventListener('click', closeHomePassModal);
+    document.getElementById('home-pass-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'home-pass-modal') closeHomePassModal();
+    });
+    document.getElementById('home-pass-lookup-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      lookupPassByCode(document.getElementById('home-pass-lookup-input')?.value || '');
+    });
+    document.getElementById('btn-home-alerts-quick')?.addEventListener('click', openHomeAlertsModal);
+    document.getElementById('btn-home-open-alerts-banner')?.addEventListener('click', openHomeAlertsModal);
+    document.getElementById('close-home-alerts-modal')?.addEventListener('click', closeHomeAlertsModal);
+    document.getElementById('home-alerts-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'home-alerts-modal') closeHomeAlertsModal();
+    });
+
+    if (window.location.hash === '#open-pass') {
+      const codeParam = new URLSearchParams(window.location.search).get('code') || '';
+      setTimeout(() => openHomePassModal(codeParam), 120);
+    }
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#open-pass') openHomePassModal();
+    });
+
+    function hydrateLiveCommandStrip(settings, stageOps, restrictions, announcements, events, leaders, students) {
+      // Dynamic metrics
+      const activeTeamsCount = Math.max((leaders || []).length, 0);
+      const studentsCount = (students || []).length;
+      const eventsCount = (events || []).length;
+      const teamsEl = document.getElementById('home-metric-teams');
+      const studentsEl = document.getElementById('home-metric-students');
+      const eventsEl = document.getElementById('home-metric-events');
+      const summaryEl = document.getElementById('home-footer-programmes-summary');
+      const copyEl = document.getElementById('home-footer-copyright');
+
+      if (teamsEl) teamsEl.textContent = String(activeTeamsCount);
+      if (studentsEl) studentsEl.textContent = String(studentsCount);
+      if (eventsEl) eventsEl.textContent = String(eventsCount);
+      if (summaryEl) {
+        summaryEl.textContent = `${activeTeamsCount} Teams Competing • ${eventsCount} Programmes`;
+      }
+      if (copyEl) {
+        const year = new Date().getFullYear();
+        copyEl.textContent = `© ${year} Al Murafaqa Cultural & Literary Gathering. All rights reserved.`;
+      }
+
+      // Live Competition Tracks (populated from real DB events, zero hardcoded mock subjects)
+      const tracksEl = document.getElementById('home-tracks-container');
+      const tracksLabelEl = document.getElementById('home-tracks-count-label');
+      const realEvents = Array.isArray(events) ? events : [];
+      if (tracksLabelEl) {
+        tracksLabelEl.textContent = realEvents.length > 0 ? `${realEvents.length} Live Programmes` : 'No Programmes Yet';
+      }
+      if (tracksEl) {
+        if (realEvents.length === 0) {
+          tracksEl.className = 'px-5 flex items-center gap-3';
+          tracksEl.innerHTML = `
+            <div class="flex items-center gap-2.5 bg-fest-red-dark/85 border border-fest-orange/20 px-4 py-3 rounded-xl text-xs text-fest-cream/80">
+              <span class="material-symbols-outlined text-[18px] text-fest-gold">event_note</span>
+              <span>No programmes published yet. Configure competition tracks in Admin to display them here.</span>
+            </div>
+          `;
+        } else {
+          const cardsHtml = realEvents.map((evt) => `
+            <a href="schedule.html" class="flex items-center gap-2.5 bg-fest-red-dark/85 border border-fest-orange/20 hover:border-fest-gold/50 px-3.5 py-2.5 rounded-xl transition-all duration-300 shadow-md min-w-[220px] max-w-[260px] shrink-0">
+              <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-fest-gold to-fest-orange flex items-center justify-center text-fest-dark shadow-sm shrink-0">
+                <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-[13px] text-white font-bold truncate">${escapeHtml(evt.title || 'Programme')}</span>
+                <span class="font-body text-[10px] text-fest-cream/75 truncate">${escapeHtml(evt.category || 'General')}${evt.venue ? ` • ${escapeHtml(evt.venue)}` : ''}</span>
+              </div>
+            </a>
+          `).join('');
+          tracksEl.className = 'animate-tracks-marquee flex flex-nowrap items-center gap-3 px-2';
+          const durationSec = Math.max(28, realEvents.length * 6);
+          tracksEl.style.animationDuration = `${durationSec}s`;
+          tracksEl.innerHTML = cardsHtml + cardsHtml;
+        }
+      }
+
+      // Live Ticker
+      const tickerBar = document.getElementById('home-live-ticker-bar');
+      const tickerTextEl = document.getElementById('home-live-ticker-text');
+      if (tickerBar && tickerTextEl) {
+        if (settings?.live_ticker_enabled && settings?.live_ticker_text) {
+          tickerTextEl.textContent = settings.live_ticker_text;
+          tickerBar.classList.remove('hidden');
+        } else {
+          tickerBar.classList.add('hidden');
+        }
+      }
+
+      // Announcements Badge + Banner + Modal List
+      const activeAnnouncements = (announcements || []).filter((a) => a && a.is_active !== false);
+      const badgeEl = document.getElementById('home-alerts-badge');
+      if (badgeEl) {
+        if (activeAnnouncements.length > 0) {
+          badgeEl.textContent = String(activeAnnouncements.length);
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      const alertsListEl = document.getElementById('home-alerts-list');
+      if (alertsListEl) {
+        if (activeAnnouncements.length === 0) {
+          alertsListEl.innerHTML = `<div class="py-8 text-center text-xs text-neutral-500">No active announcements at the moment.</div>`;
+        } else {
+          alertsListEl.innerHTML = activeAnnouncements.map((a) => `
+            <div class="rounded-2xl p-3.5 border ${a.urgent ? 'bg-amber-50 border-amber-300' : 'bg-neutral-50 border-neutral-200'} flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-headline font-bold text-sm text-neutral-900">${escapeHtml(a.title)}</span>
+                ${a.urgent ? '<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-bold uppercase">Urgent</span>' : '<span class="px-2 py-0.5 rounded-full bg-neutral-200 text-neutral-700 text-[9px] font-bold uppercase">Bulletin</span>'}
+              </div>
+              <p class="text-xs text-neutral-700 leading-relaxed">${escapeHtml(a.content)}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      const urgentBar = document.getElementById('home-urgent-announcement-bar');
+      const featuredAnnouncement = activeAnnouncements.find((a) => a.urgent) || activeAnnouncements[0];
+      if (urgentBar && featuredAnnouncement) {
+        const titleEl = document.getElementById('home-announcement-title');
+        const bodyEl = document.getElementById('home-announcement-body');
+        const pillEl = document.getElementById('home-announcement-badge');
+        if (titleEl) titleEl.textContent = featuredAnnouncement.title || 'Festival Bulletin';
+        if (bodyEl) bodyEl.textContent = featuredAnnouncement.content || '';
+        if (pillEl) pillEl.textContent = featuredAnnouncement.urgent ? 'Urgent Notice' : 'Announcement';
+        urgentBar.classList.remove('hidden');
+      } else if (urgentBar) {
+        urgentBar.classList.add('hidden');
+      }
+
+      // Live Stage Ops Strip
+      const stageStrip = document.getElementById('home-stage-ops-strip');
+      const stageCardsEl = document.getElementById('home-stage-ops-cards');
+      const restPill = document.getElementById('home-stage-restriction-pill');
+      const stages = Array.isArray(stageOps?.stages) ? stageOps.stages : [];
+      if (restPill) {
+        const notes = [];
+        if (stageOps?.stage_curfew || restrictions?.curfew) notes.push('Stage Curfew');
+        if (stageOps?.av_embargo || restrictions?.av_embargo) notes.push('AV Embargo');
+        if (stageOps?.greenroom_restrict || restrictions?.greenroom) notes.push('Greenroom Restricted');
+        if (notes.length > 0) {
+          restPill.textContent = notes.join(' • ');
+          restPill.classList.remove('hidden');
+        } else {
+          restPill.classList.add('hidden');
+        }
+      }
+      if (stageStrip && stageCardsEl) {
+        if (stages.length > 0 || stageOps?.directive_note) {
+          stageCardsEl.innerHTML = (stages.length > 0 ? stages.slice(0, 3) : [{ stage_name: 'Festival Control', current_performer: stageOps.directive_note || 'Live Operations Active', delay_minutes: 0 }]).map((st, idx) => {
+            const delay = Number(st.delay_minutes || st.delay || 0);
+            return `
+              <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-3 flex flex-col gap-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-fest-red truncate">${escapeHtml(st.stage_name || st.name || `Stage ${idx + 1}`)}</span>
+                  ${delay > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">+${delay}m</span>` : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Active</span>'}
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-neutral-900 truncate">${escapeHtml(st.current_performer || st.active_performer || st.current_event || 'Standby')}</div>
+              </div>
+            `;
+          }).join('');
+          stageStrip.classList.remove('hidden');
+        } else {
+          stageStrip.classList.add('hidden');
+        }
+      }
+    }
+
+    try {
+      const [settings, restrictions, stageOps, announcements, events, leaders, students] = await Promise.all([
+        db.getSettings(),
+        db.getRestrictions ? db.getRestrictions() : null,
+        db.getStageOps ? db.getStageOps() : null,
+        db.getAnnouncements ? db.getAnnouncements() : [],
+        db.getEvents ? db.getEvents() : [],
+        db.getTeamLeaders ? db.getTeamLeaders() : [],
+        db.getTeamStudents ? db.getTeamStudents() : []
+      ]);
+      if (settings) {
+        latestSettings = settings;
+        hydrateLiveDateStatus(settings);
+        hydrateVideoSection(settings);
+      }
+      hydrateLiveCommandStrip(settings, stageOps, restrictions, announcements, events, leaders, students);
+      if (settings?.maintenance_mode || restrictions?.site_lockdown) {
+        const maint = document.getElementById('maintenance-overlay');
+        if (maint) maint.classList.remove('hidden');
+      }
+      setInterval(() => {
+        if (!document.hidden && latestSettings) {
+          hydrateLiveDateStatus(latestSettings);
+          hydrateVideoSection(latestSettings);
+        }
+      }, 60000);
+    } catch (err) {
+      console.warn('Could not load settings:', err);
+    }
+
+    // -------------------------------------------------------------------------
+    // OFFICIAL RESULTS & PODIUM SYSTEM
+    // -------------------------------------------------------------------------
+    let cachedWinnersList = [];
+    let cachedEventsMap = {};
+    let activeResultCategory = 'ALL';
+    let resultSearchQuery = '';
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderResultsGrid() {
+      const container = document.getElementById('results-cards-container');
+      if (!container) return;
+
+      // Group cached winners by event
+      const byEvent = {};
+      cachedWinnersList.forEach(w => {
+        if (!byEvent[w.event_id]) byEvent[w.event_id] = [];
+        byEvent[w.event_id].push(w);
+      });
+
+      let eventIds = Object.keys(byEvent);
+
+      // Filter by Category
+      if (activeResultCategory && activeResultCategory !== 'ALL') {
+        eventIds = eventIds.filter(id => {
+          const evt = cachedEventsMap[id];
+          const cat = evt?.category || byEvent[id][0]?.events?.category || '';
+          return cat.toLowerCase() === activeResultCategory.toLowerCase();
+        });
+      }
+
+      // Filter by Search Query
+      if (resultSearchQuery) {
+        eventIds = eventIds.filter(id => {
+          const evt = cachedEventsMap[id];
+          const title = (evt?.title || byEvent[id][0]?.events?.title || '').toLowerCase();
+          const cat = (evt?.category || byEvent[id][0]?.events?.category || '').toLowerCase();
+          const code = (evt?.code || evt?.event_code || '').toLowerCase();
+          const hasContender = byEvent[id].some(w => 
+            (w.winner_name || '').toLowerCase().includes(resultSearchQuery) ||
+            (w.college_name || '').toLowerCase().includes(resultSearchQuery)
+          );
+          return title.includes(resultSearchQuery) || cat.includes(resultSearchQuery) || code.includes(resultSearchQuery) || hasContender;
+        });
+      }
+
+      // Sort eventIds by latest update time of their winners (most recent declared first)
+      eventIds.sort((a, b) => {
+        const timeA = Math.max(...byEvent[a].map(w => new Date(w.updated_at || w.created_at || 0).getTime()));
+        const timeB = Math.max(...byEvent[b].map(w => new Date(w.updated_at || w.created_at || 0).getTime()));
+        return timeB - timeA;
+      });
+
+      if (eventIds.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-12 px-6 rounded-3xl bg-white border border-neutral-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-3 shadow-inner">
+              <span class="material-symbols-outlined text-[28px]">military_tech</span>
+            </div>
+            <h3 class="font-headline text-lg sm:text-xl font-bold text-neutral-900">No Declared Results Found</h3>
+            <p class="font-body text-xs sm:text-sm text-neutral-500 max-w-md mt-1">
+              ${resultSearchQuery ? 'No competition or contender matched your search query. Try a different keyword.' : 'Competitions are currently underway. The latest verified standings will pop up here in real time as certified by the jury.'}
+            </p>
+            <a href="results.html" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shadow-md transition-all">
+              <span>Open Results Directory</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      // Display top latest 3 declared events on the home page showcase
+      const DISPLAY_LIMIT = 3;
+      const displayEventIds = eventIds.slice(0, DISPLAY_LIMIT);
+
+      let cardsHtml = displayEventIds.map(eventId => {
+        const evt = cachedEventsMap[eventId];
+        const winners = byEvent[eventId].sort((a, b) => Number(a.position) - Number(b.position));
+        const eventTitle = evt?.title || winners[0]?.events?.title || 'Competition Event';
+        const eventCategory = evt?.category || winners[0]?.events?.category || 'General';
+        const eventCode = evt?.code || evt?.event_code || '';
+
+        const w1 = winners.find(w => Number(w.position) === 1);
+        const w2 = winners.find(w => Number(w.position) === 2);
+        const w3 = winners.find(w => Number(w.position) === 3);
+
+        return `
+          <div class="bg-white rounded-3xl border border-neutral-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 overflow-hidden min-w-0">
+            <!-- Event Card Top -->
+            <div class="flex flex-col gap-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-fest-orange/15 text-fest-red border border-fest-orange/30 truncate max-w-[160px]">
+                  ${escapeHtml(eventCategory)}
+                </span>
+                ${eventCode ? `<span class="text-[10px] font-mono text-neutral-400 font-bold shrink-0">${escapeHtml(eventCode)}</span>` : ''}
+              </div>
+              <h3 class="font-headline text-base sm:text-lg font-bold text-neutral-900 leading-snug line-clamp-2">
+                ${escapeHtml(eventTitle)}
+              </h3>
+            </div>
+
+            <!-- Podium Standings -->
+            <div class="flex flex-col gap-2 pt-3 border-t border-neutral-100 min-w-0">
+              <!-- 1st Place (Gold) -->
+              ${w1 ? `
+                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-fest-dark flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                      🥇
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline text-xs sm:text-sm font-bold text-neutral-900 truncate">${escapeHtml(w1.winner_name)}</span>
+                      <span class="font-body text-[10px] text-amber-800 truncate">${escapeHtml(w1.college_name || 'Contender')}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg shrink-0">1st Place</span>
+                </div>
+              ` : ''}
+
+              <!-- 2nd Place (Silver) -->
+              ${w2 ? `
+                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-slate-400 to-slate-200 text-slate-800 flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                      🥈
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline text-xs sm:text-sm font-bold text-neutral-900 truncate">${escapeHtml(w2.winner_name)}</span>
+                      <span class="font-body text-[10px] text-slate-600 truncate">${escapeHtml(w2.college_name || 'Contender')}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded-lg shrink-0">2nd Place</span>
+                </div>
+              ` : ''}
+
+              <!-- 3rd Place (Bronze) -->
+              ${w3 ? `
+                <div class="flex items-center justify-between p-2.5 rounded-2xl bg-orange-50/60 border border-orange-200/70 gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-700 to-orange-400 text-white flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                      🥉
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline text-xs sm:text-sm font-bold text-neutral-900 truncate">${escapeHtml(w3.winner_name)}</span>
+                      <span class="font-body text-[10px] text-orange-800 truncate">${escapeHtml(w3.college_name || 'Contender')}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-100 px-2 py-0.5 rounded-lg shrink-0">3rd Place</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Add "View All Results & Standings" banner card
+      cardsHtml += `
+        <div class="col-span-full mt-2 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-fest-red/10 via-amber-500/10 to-fest-orange/10 border border-fest-red/20 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-fest-red text-white flex items-center justify-center shrink-0 shadow-md">
+              <span class="material-symbols-outlined text-[22px]">workspace_premium</span>
+            </div>
+            <div>
+              <h4 class="font-headline text-sm sm:text-base font-bold text-neutral-900">Official Results Directory &amp; Full Team Standings</h4>
+              <p class="font-body text-xs text-neutral-600 mt-0.5">Explore declared programmes, category filters, and championship point leaderboards.</p>
+            </div>
+          </div>
+          <a href="results.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-fest-red hover:bg-fest-red-light text-white text-xs font-bold shadow-md hover:shadow-lg transition-all shrink-0">
+            <span>Explore All Results</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      `;
+
+      container.innerHTML = cardsHtml;
+    }
+
+    function renderTeamPodium(rankPoints = { first: 10, second: 5, third: 3 }, leadersList = []) {
+      const podiumCard = document.getElementById('home-team-podium');
+      const standingsStrip = document.getElementById('home-standings-strip');
+      const runnersEl = document.getElementById('home-podium-runners');
+      if (!podiumCard || !standingsStrip) return;
+
+      const standingsData = computeChampionshipStandings(cachedWinnersList, Object.values(cachedEventsMap), {
+        publishedOnly: true,
+        defaultPoints: {
+          1: Number(rankPoints?.first ?? 10),
+          2: Number(rankPoints?.second ?? 5),
+          3: Number(rankPoints?.third ?? 3)
+        }
+      });
+
+      let teams = standingsData.teams || [];
+      const isAwaitingResults = teams.length === 0;
+
+      if (isAwaitingResults) {
+        const registeredTeams = (Array.isArray(leadersList) ? leadersList : [])
+          .map(l => (l?.institution_name || l?.team_name || '').trim())
+          .filter(Boolean);
+        const uniqueTeams = Array.from(new Set(registeredTeams)).slice(0, 3);
+        teams = [0, 1, 2].map(i => ({
+          institution: uniqueTeams[i] || (i === 0 ? 'Awaiting 1st Champion' : i === 1 ? 'Awaiting 2nd Place' : 'Awaiting 3rd Place'),
+          points: 0,
+          first: 0,
+          second: 0,
+          third: 0,
+          placeholder: !uniqueTeams[i]
+        }));
+      }
+
+      const gazetteStatusEl = document.getElementById('podium-gazette-status');
+      const declaredCount = new Set(
+        (cachedWinnersList || [])
+          .filter(w => {
+            const ev = cachedEventsMap[w.event_id];
+            return !ev || ev.is_published !== false;
+          })
+          .map(w => w.event_id)
+          .filter(Boolean)
+      ).size;
+      if (gazetteStatusEl) {
+        gazetteStatusEl.textContent = declaredCount > 0
+          ? `${declaredCount} PROGRAMME${declaredCount === 1 ? '' : 'S'} DECLARED · ${teams.length} TEAMS RANKED`
+          : 'AWAITING OFFICIAL DECLARATIONS';
+      }
+
+      const first = teams[0];
+      const second = teams[1];
+      const third = teams[2];
+      const firstPts = Number(first?.points || 0);
+      const formatPts = (n) => Number(n || 0).toLocaleString();
+      const formatDiff = (pts) => {
+        const diff = Math.max(0, firstPts - Number(pts || 0));
+        return diff === 0 ? 'TIED FOR 1ST' : `-${formatPts(diff)} PTS`;
+      };
+
+      const runnersCards = [
+        second ? { team: second, label: 'No. 02 · Silver' } : null,
+        third ? { team: third, label: 'No. 03 · Bronze' } : null
+      ].filter(Boolean);
+
+      standingsStrip.className = 'grid grid-cols-1 md:grid-cols-3 gap-4 items-end';
+      standingsStrip.innerHTML = `
+        <!-- 1st Place (Center & Elevated on Desktop, First on Mobile) -->
+        <article class="order-1 md:order-2 relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#23124D] via-[#4C2F9E] to-[#7C3AED] text-white shadow-[0_18px_40px_-10px_rgba(91,71,176,0.55)] border border-violet-300/40 flex flex-col justify-between gap-5 md:min-h-[270px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
+              <span>👑</span> 1st Place · Leader
+            </span>
+            <span class="material-symbols-outlined text-2xl text-amber-300" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">emoji_events</span>
+          </div>
+
+          <div>
+            <h4 class="font-headline text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight break-words">
+              ${escapeHtml(first.institution)}
+            </h4>
+            <p class="font-body text-xs text-violet-100/80 mt-1.5">
+              ${declaredCount > 0
+                ? `Certified across ${declaredCount} declared programme${declaredCount === 1 ? '' : 's'}`
+                : 'Awaiting initial jury results'}
+            </p>
+          </div>
+
+          <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/20">
+            <div>
+              <span class="font-['JetBrains_Mono',monospace] text-[10px] uppercase tracking-widest text-violet-200 block">Points</span>
+              <p class="font-['JetBrains_Mono',monospace] text-3xl sm:text-4xl font-extrabold text-amber-300 tabular-nums leading-none mt-1">
+                ${formatPts(first.points)}
+              </p>
+            </div>
+            <div class="flex flex-wrap justify-end gap-1.5 font-['JetBrains_Mono',monospace] text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded-md bg-white/15">${first.first}G</span>
+              <span class="px-2 py-0.5 rounded-md bg-white/15">${first.second}S</span>
+              <span class="px-2 py-0.5 rounded-md bg-white/15">${first.third}B</span>
+            </div>
+          </div>
+        </article>
+
+        ${second ? `
+          <!-- 2nd Place (Left on Desktop, Second on Mobile) -->
+          <article class="order-2 md:order-1 rounded-3xl p-5 sm:p-6 bg-white border border-violet-200 shadow-md flex flex-col justify-between gap-4 md:min-h-[225px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-100 text-[#5B47B0] font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
+                🥈 2nd · Silver
+              </span>
+              <span class="font-['JetBrains_Mono',monospace] text-[10px] font-semibold text-[#473B75] tabular-nums">
+                ${formatDiff(second.points)}
+              </span>
+            </div>
+            <h4 class="font-headline text-xl sm:text-2xl font-extrabold text-[#140F36] leading-snug break-words">
+              ${escapeHtml(second.institution)}
+            </h4>
+            <div class="flex items-end justify-between gap-3 pt-3 border-t border-violet-100">
+              <p class="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl font-extrabold text-[#5B47B0] tabular-nums leading-none">
+                ${formatPts(second.points)} <span class="text-[10px] font-bold uppercase text-[#473B75]">pts</span>
+              </p>
+              <div class="flex gap-1 font-['JetBrains_Mono',monospace] text-[10px] font-bold text-[#473B75]">
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.first}G</span>
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.second}S</span>
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.third}B</span>
+              </div>
+            </div>
+          </article>
+        ` : ''}
+
+        ${third ? `
+          <!-- 3rd Place (Right on Desktop, Third on Mobile) -->
+          <article class="order-3 md:order-3 rounded-3xl p-5 sm:p-6 bg-white border border-violet-200 shadow-md flex flex-col justify-between gap-4 md:min-h-[205px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-100 text-[#5B47B0] font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
+                🥉 3rd · Bronze
+              </span>
+              <span class="font-['JetBrains_Mono',monospace] text-[10px] font-semibold text-[#473B75] tabular-nums">
+                ${formatDiff(third.points)}
+              </span>
+            </div>
+            <h4 class="font-headline text-xl sm:text-2xl font-extrabold text-[#140F36] leading-snug break-words">
+              ${escapeHtml(third.institution)}
+            </h4>
+            <div class="flex items-end justify-between gap-3 pt-3 border-t border-violet-100">
+              <p class="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl font-extrabold text-[#5B47B0] tabular-nums leading-none">
+                ${formatPts(third.points)} <span class="text-[10px] font-bold uppercase text-[#473B75]">pts</span>
+              </p>
+              <div class="flex gap-1 font-['JetBrains_Mono',monospace] text-[10px] font-bold text-[#473B75]">
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.first}G</span>
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.second}S</span>
+                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.third}B</span>
+              </div>
+            </div>
+          </article>
+        ` : ''}
+      `;
+
+      if (runnersEl) {
+        const runners = isAwaitingResults ? [] : teams.slice(3, 8);
+        if (runners.length > 0) {
+          const remaining = teams.length - 8;
+          runnersEl.innerHTML = `
+            <div class="flex items-baseline justify-between border-b-2 border-[#5B47B0] pb-2">
+              <h4 class="font-headline text-lg sm:text-xl font-bold text-[#5B47B0]">
+                Institutional Ledger — Chasing Pack
+              </h4>
+              <span class="font-['JetBrains_Mono',monospace] text-[11px] text-[#473B75]">
+                ${teams.length} Institutions Ranked
+              </span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="border-b border-[#5B47B0] font-['JetBrains_Mono',monospace] text-[10px] sm:text-xs uppercase text-[#5B47B0]">
+                  <tr>
+                    <th scope="col" class="py-2.5 pr-3">Pos</th>
+                    <th scope="col" class="py-2.5 pr-3">Institution</th>
+                    <th scope="col" class="py-2.5 px-2 sm:px-3 text-center">Gold</th>
+                    <th scope="col" class="py-2.5 px-2 sm:px-3 text-center">Silver</th>
+                    <th scope="col" class="py-2.5 px-2 sm:px-3 text-center">Bronze</th>
+                    <th scope="col" class="py-2.5 pl-3 text-right">Points</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#DDD6FE]">
+                  ${runners.map((t, i) => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-['JetBrains_Mono',monospace] text-[#473B75]">${String(i + 4).padStart(2, '0')}</td>
+                      <td class="py-2.5 pr-3 font-headline font-bold text-[#140F36]">${escapeHtml(t.institution)}</td>
+                      <td class="py-2.5 px-2 sm:px-3 text-center font-['JetBrains_Mono',monospace] tabular-nums">${t.first}</td>
+                      <td class="py-2.5 px-2 sm:px-3 text-center font-['JetBrains_Mono',monospace] tabular-nums">${t.second}</td>
+                      <td class="py-2.5 px-2 sm:px-3 text-center font-['JetBrains_Mono',monospace] tabular-nums">${t.third}</td>
+                      <td class="py-2.5 pl-3 text-right font-['JetBrains_Mono',monospace] font-bold text-[#5B47B0] tabular-nums">${formatPts(t.points)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${remaining > 0 ? `
+              <div class="flex justify-end pt-1">
+                <a href="results.html#team-standings-section" class="font-['JetBrains_Mono',monospace] text-[11px] font-bold uppercase tracking-wider text-[#5B47B0] hover:underline">
+                  View +${remaining} more institutions →
+                </a>
+              </div>
+            ` : ''}
+          `;
+          runnersEl.classList.remove('hidden');
+          runnersEl.classList.add('flex');
+        } else {
+          runnersEl.classList.add('hidden');
+          runnersEl.classList.remove('flex');
+        }
+      }
+
+      podiumCard.classList.remove('hidden');
+    }
+
+    async function loadOfficialResults() {
+      const container = document.getElementById('results-cards-container');
+      const countBadge = document.getElementById('results-count-badge');
+      const chipsContainer = document.getElementById('results-category-chips');
+      const podiumCard = document.getElementById('home-team-podium');
+
+      try {
+        const [winnersData, eventsData, restrictions, rankPoints, leadersData] = await Promise.all([
+          db.getWinners(),
+          db.getEvents(),
+          db.getRestrictions ? db.getRestrictions() : null,
+          db.getRankPoints ? db.getRankPoints() : null,
+          db.getTeamLeaders ? db.getTeamLeaders() : []
+        ]);
+
+        if (restrictions?.score_embargo) {
+          cachedWinnersList = [];
+          if (podiumCard) podiumCard.classList.add('hidden');
+          if (countBadge) countBadge.textContent = 'Jury Embargo Active';
+          if (container) {
+            container.innerHTML = `
+              <div class="col-span-full py-12 px-6 rounded-3xl bg-amber-50/90 border border-amber-300 shadow-sm flex flex-col items-center justify-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 mb-3 shadow-inner">
+                  <span class="material-symbols-outlined text-[28px]">gavel</span>
+                </div>
+                <h3 class="font-headline text-lg sm:text-xl font-bold text-neutral-900">Results Under Jury Embargo</h3>
+                <p class="font-body text-xs sm:text-sm text-neutral-600 max-w-md mt-1">
+                  Live podium announcements are temporarily withheld during jury moderation. Certified standings will resume once the embargo is lifted.
+                </p>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        // Map events by ID
+        cachedEventsMap = {};
+        if (Array.isArray(eventsData)) {
+          eventsData.forEach(evt => {
+            if (evt && evt.id) cachedEventsMap[evt.id] = evt;
+          });
+        }
+
+        // Only published winners
+        cachedWinnersList = (winnersData || []).filter(w => w && w.published !== false && w.winner_name && w.winner_name.trim().length > 0);
+
+        // Group by event_id
+        const byEvent = {};
+        cachedWinnersList.forEach(w => {
+          if (!byEvent[w.event_id]) byEvent[w.event_id] = [];
+          byEvent[w.event_id].push(w);
+        });
+
+        const publishedEventIds = Object.keys(byEvent);
+
+        if (countBadge) {
+          countBadge.textContent = `${publishedEventIds.length} Programmes Declared`;
+        }
+
+        // Build category chips dynamically
+        if (chipsContainer) {
+          const categoriesSet = new Set();
+          publishedEventIds.forEach(id => {
+            const evt = cachedEventsMap[id];
+            const cat = evt?.category || byEvent[id][0]?.events?.category;
+            if (cat) categoriesSet.add(cat);
+          });
+
+          let chipsHtml = `
+            <button type="button" class="results-cat-btn ${activeResultCategory === 'ALL' ? 'bg-fest-red text-white shadow-sm' : 'bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700'} px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer" data-category="ALL">
+              All (${publishedEventIds.length})
+            </button>
+          `;
+
+          Array.from(categoriesSet).sort().forEach(cat => {
+            const isActive = activeResultCategory.toLowerCase() === cat.toLowerCase();
+            chipsHtml += `
+              <button type="button" class="results-cat-btn ${isActive ? 'bg-fest-red text-white shadow-sm' : 'bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700'} px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer" data-category="${escapeHtml(cat)}">
+                ${escapeHtml(cat)}
+              </button>
+            `;
+          });
+
+          chipsContainer.innerHTML = chipsHtml;
+
+          chipsContainer.querySelectorAll('.results-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeResultCategory = btn.getAttribute('data-category') || 'ALL';
+              chipsContainer.querySelectorAll('.results-cat-btn').forEach(b => {
+                b.className = 'results-cat-btn bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer';
+              });
+              btn.className = 'results-cat-btn bg-fest-red text-white shadow-sm px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer';
+              renderResultsGrid();
+            });
+          });
+        }
+
+        renderResultsGrid();
+        renderTeamPodium(rankPoints || { first: 10, second: 5, third: 3 }, leadersData);
+
+        // Search input listener
+        const searchInput = document.getElementById('results-search-input');
+        if (searchInput && !searchInput.dataset.bound) {
+          searchInput.dataset.bound = 'true';
+          searchInput.addEventListener('input', (e) => {
+            resultSearchQuery = (e.target.value || '').trim().toLowerCase();
+            renderResultsGrid();
+          });
+        }
+
+      } catch (err) {
+        console.warn('Failed to load official results:', err);
+        renderTeamPodium();
+        if (container) {
+          container.innerHTML = `
+            <div class="col-span-full p-8 rounded-2xl bg-white border border-neutral-200 text-center">
+              <span class="material-symbols-outlined text-[36px] text-amber-500 mb-2">emoji_events</span>
+              <p class="font-headline text-base text-neutral-800 font-bold">Results are being synchronized</p>
+              <p class="font-body text-xs text-neutral-500 mt-1">Please refresh shortly to view declared podiums.</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Auto-load results on load
+    loadOfficialResults();
+
+    // -------------------------------------------------------------------------
+    // MEDIA GALLERY & LIGHTBOX
+    // -------------------------------------------------------------------------
+    let cachedHomeMedia = [];
+    let activeHomeMediaFilter = 'all';
+
+    function renderHomeMediaGrid() {
+      const section = document.getElementById('media-gallery');
+      const grid = document.getElementById('home-media-grid');
+      if (!section || !grid) return;
+
+      if (!cachedHomeMedia || cachedHomeMedia.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      const filtered = cachedHomeMedia
+        .filter((m) => activeHomeMediaFilter === 'all' || m.media_type === activeHomeMediaFilter);
+
+      if (filtered.length === 0) {
+        grid.className = 'w-full';
+        grid.style.animationDuration = '';
+        grid.innerHTML = '<div class="w-full py-8 text-center text-xs text-neutral-500 bg-white/80 rounded-2xl border border-neutral-200">No items in this media category yet.</div>';
+        return;
+      }
+
+      const buildCardHtml = (item) => {
+        const resolved = resolveMediaEmbed(item.media_url, item.media_type);
+        const thumb = item.thumbnail_url || resolved.thumbUrl;
+        const isVideo = item.media_type === 'video' || resolved.kind === 'youtube' || resolved.kind === 'vimeo' || resolved.kind === 'video';
+        const coverHtml = thumb
+          ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-300">`
+          : `<div class="w-full h-44 sm:h-48 bg-gradient-to-br from-[#1E1848] to-[#16050B] flex flex-col items-center justify-center text-amber-300 gap-2"><span class="material-symbols-outlined text-[42px]">play_circle</span><span class="text-[11px] font-bold uppercase tracking-wider">Watch Video</span></div>`;
+
+        return `
+          <div onclick="window.openHomeMediaLightbox('${escapeHtml(item.id)}')" class="w-[260px] sm:w-[300px] shrink-0 group cursor-pointer rounded-2xl bg-white border border-neutral-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <div class="relative overflow-hidden bg-neutral-100">
+              ${coverHtml}
+              ${isVideo ? '<div class="absolute inset-0 bg-black/25 flex items-center justify-center"><span class="w-12 h-12 rounded-full bg-fest-red/90 text-white flex items-center justify-center shadow-lg"><span class="material-symbols-outlined text-[28px]">play_arrow</span></span></div>' : ''}
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-black/70 text-white backdrop-blur-xs">${escapeHtml(item.category || item.media_type)}</span>
+            </div>
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-1.5">
+              <div>
+                <h3 class="font-headline font-bold text-sm text-neutral-900 line-clamp-1 group-hover:text-fest-red transition-colors">${escapeHtml(item.title)}</h3>
+                ${item.caption ? `<p class="font-body text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(item.caption)}</p>` : ''}
+              </div>
+              <span class="text-[11px] font-bold text-fest-red inline-flex items-center gap-1 mt-1">${isVideo ? 'Play Highlight' : 'View Full Size'} <span class="material-symbols-outlined text-[14px]">open_in_full</span></span>
+            </div>
+          </div>
+        `;
+      };
+
+      // Repeat items enough times so the seamless marquee fills wide viewports smoothly
+      let baseCards = filtered.map(buildCardHtml).join('');
+      while (filtered.length > 0 && baseCards.length > 0 && baseCards.split('openHomeMediaLightbox').length - 1 < 4) {
+        baseCards += filtered.map(buildCardHtml).join('');
+      }
+
+      grid.className = 'animate-media-marquee flex flex-nowrap items-stretch gap-4 px-2';
+      const itemCount = Math.max(4, filtered.length);
+      grid.style.animationDuration = `${Math.max(24, itemCount * 7)}s`;
+      grid.innerHTML = baseCards + baseCards;
+    }
+
+    window.openHomeMediaLightbox = function (id) {
+      const item = (cachedHomeMedia || []).find((m) => m.id === id);
+      const modal = document.getElementById('modal-media-lightbox');
+      const body = document.getElementById('media-lightbox-body');
+      const title = document.getElementById('media-lightbox-title');
+      const caption = document.getElementById('media-lightbox-caption');
+      if (!item || !modal || !body) return;
+
+      const resolved = resolveMediaEmbed(item.media_url, item.media_type);
+      if (title) title.textContent = item.title || 'Media';
+      if (caption) caption.textContent = item.caption || '';
+
+      if (resolved.kind === 'youtube' || resolved.kind === 'vimeo') {
+        body.innerHTML = `<iframe class="w-full aspect-video rounded-xl" src="${escapeHtml(resolved.embedUrl)}" title="${escapeHtml(item.title)}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (resolved.kind === 'video') {
+        body.innerHTML = `<video class="w-full max-h-[70vh] rounded-xl bg-black" controls autoplay src="${escapeHtml(resolved.embedUrl)}"></video>`;
+      } else {
+        body.innerHTML = `<img src="${escapeHtml(resolved.embedUrl)}" alt="${escapeHtml(item.title)}" class="w-full max-h-[75vh] object-contain rounded-xl mx-auto"/>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeHomeMediaLightbox = function () {
+      const modal = document.getElementById('modal-media-lightbox');
+      const body = document.getElementById('media-lightbox-body');
+      if (body) body.innerHTML = '';
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    async function loadHomeMediaGallery() {
+      try {
+        cachedHomeMedia = db.getMediaItems ? await db.getMediaItems({ publishedOnly: true }) : [];
+        renderHomeMediaGrid();
+      } catch (err) {
+        console.warn('Media gallery load skipped:', err);
+      }
+      document.querySelectorAll('.home-media-chip').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = 'true';
+        btn.addEventListener('click', () => {
+          activeHomeMediaFilter = btn.getAttribute('data-media-type') || 'all';
+          document.querySelectorAll('.home-media-chip').forEach((b) => {
+            b.className = 'home-media-chip px-3 py-1 rounded-lg font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer';
+          });
+          btn.className = 'home-media-chip px-3 py-1 rounded-lg font-bold bg-fest-red text-white cursor-pointer';
+          renderHomeMediaGrid();
+        });
+      });
+    }
+
+    loadHomeMediaGallery();
+    
+  </script>
+
+  <!-- Media Lightbox Modal -->
+  <div id="modal-media-lightbox" class="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if (event.target === this) window.closeHomeMediaLightbox()">
+    <div class="max-w-4xl w-full bg-[#1C0710] border border-fest-gold/30 rounded-3xl overflow-hidden shadow-2xl text-white">
+      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="media-lightbox-title" class="font-headline font-bold text-base truncate">Media</h3>
+          <p id="media-lightbox-caption" class="text-xs text-fest-cream/70 truncate"></p>
+        </div>
+        <button type="button" onclick="window.closeHomeMediaLightbox()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="media-lightbox-body" class="p-4 bg-black/40"></div>
+    </div>
+  </div>
+  
+</body>
+</html>
