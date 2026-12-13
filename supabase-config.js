@@ -275,7 +275,7 @@ export function getShareablePortalUrl(token = '', page = 'leader.html') {
 // 1. SUPABASE CREDENTIALS (PASTE YOUR SUPABASE DETAILS HERE)
 // ------------------------------------------------------------------------------
 export const SUPABASE_CONFIG = {
-  // Connected to live Supabase project (Al Murafaqa Koliyoorpadav)
+  // Connected to live Supabase project (Al Murafaqa Koliyoor Padavu)
   url: 'https://ayuhxiaxczxkqofojhmf.supabase.co',
   anonKey: 'sb_publishable_hmUWXjPBqpjHIzYFleqESQ_k4QcPyAM',
 };
@@ -592,7 +592,7 @@ export function normalizeProgrammeLimits(raw) {
 
 const DEFAULT_SETTINGS = {
   id: 1,
-  fest_name: 'Al Murafaqa • KOLIYOORPADAV EDITION',
+  fest_name: 'Al Murafaqa • KOLIYOOR PADAVU EDITION',
   registrations_open: true,
   maintenance_mode: false,
   live_ticker_enabled: false,
@@ -2731,7 +2731,7 @@ export const db = {
     return {
       version: '5.1',
       export_date: new Date().toISOString(),
-      fest_name: 'Al Murafaqa • KOLIYOORPADAV EDITION',
+      fest_name: 'Al Murafaqa • KOLIYOOR PADAVU EDITION',
       collections: {
         settings,
         events,

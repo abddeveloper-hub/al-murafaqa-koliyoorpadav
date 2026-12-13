@@ -1480,7 +1480,7 @@ function printJudgeScoringGrid(mode = 'filled') {
       <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0F172A; padding-bottom: 8px; margin-bottom: 10px;">
         <div>
           <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #5B47B0;">
-            Al Murafaqa • KOLIYOORPADAV EDITION • ${isBlank ? 'Blank Paper Adjudication Grid' : 'Official Jury Scoring Grid'}
+            Al Murafaqa • KOLIYOOR PADAVU EDITION • ${isBlank ? 'Blank Paper Adjudication Grid' : 'Official Jury Scoring Grid'}
           </div>
           <h1 style="font-size: 17px; font-weight: 800; margin: 2px 0 0;">${escapeHtml(progCode + (activeFest?.title || 'Programme'))}</h1>
           <div style="font-size: 11px; color: #475569; margin-top: 2px;">

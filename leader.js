@@ -1,5 +1,5 @@
 // ==============================================================================
-// AL MURAFAQA • KOLIYOORPADAV EDITION — TEAM LEADER PORTAL CONTROLLER (leader.js)
+// AL MURAFAQA • KOLIYOOR PADAVU EDITION — TEAM LEADER PORTAL CONTROLLER (leader.js)
 // Vanilla ES Module with Token Access, Student Roster & Programme Allocation Desk
 // ==============================================================================
 

@@ -2094,7 +2094,7 @@ window.openEventParticipantsModal = function (eventId) {
     const printHeaderHtml = `
       <div class="print-only-prog-header" style="border-bottom: 2px solid #0F172A; padding-bottom: 10px; margin-bottom: 14px;">
         <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #5B47B0;">
-          Al Murafaqa • KOLIYOORPADAV EDITION • Programme Participants List
+          Al Murafaqa • KOLIYOOR PADAVU EDITION • Programme Participants List
         </div>
         <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 4px;">
           <div>
@@ -5886,7 +5886,7 @@ function openTabulationSheetModal(eventId) {
   const judgeNames = Array.from(new Set(
     ranked.flatMap((r) => r.judges.map((j) => j.judge_name))
   ));
-  const settingsName = cachedSettings?.fest_name || 'Al Murafaqa • KOLIYOORPADAV EDITION';
+  const settingsName = cachedSettings?.fest_name || 'Al Murafaqa • KOLIYOOR PADAVU EDITION';
 
   body.innerHTML = `
     <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -11694,7 +11694,7 @@ function setupJudgmentsControls() {
         <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0F172A; padding-bottom: 8px; margin-bottom: 10px;">
           <div>
             <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #5B47B0;">
-              Al Murafaqa • KOLIYOORPADAV EDITION • Blank Jury Adjudication Grid
+              Al Murafaqa • KOLIYOOR PADAVU EDITION • Blank Jury Adjudication Grid
             </div>
             <h1 style="font-size: 17px; font-weight: 800; margin: 2px 0 0;">${escapeHtml((evt.code ? `[${evt.code}] ` : '') + evt.title)}</h1>
             <div style="font-size: 11px; color: #475569; margin-top: 2px;">
@@ -12396,7 +12396,7 @@ function setupEnhancedAdminFeatures() {
             <div class="w-full max-w-[740px] mx-auto bg-[#FAF6EE] text-[#140F36] p-8 rounded-2xl border-4 border-[#E89823] shadow-lg relative overflow-hidden text-center space-y-3" style="break-inside: avoid; page-break-after: always;">
               <div class="flex flex-col items-center">
                 <img src="logo-symbolism.png" alt="Emblem" class="w-12 h-12 object-contain mb-1"/>
-                <span class="font-headline text-xs font-extrabold text-[#5B47B0] tracking-[0.22em] uppercase">AL MURAFAQA • KOLIYOORPADAV</span>
+                <span class="font-headline text-xs font-extrabold text-[#5B47B0] tracking-[0.22em] uppercase">AL MURAFAQA • KOLIYOOR PADAVU</span>
               </div>
               <h2 class="font-headline text-2xl font-extrabold text-[#5B47B0]">CERTIFICATE OF MERIT</h2>
               <p class="text-xs text-slate-600 italic">This credential of high honor is formally conferred upon</p>
