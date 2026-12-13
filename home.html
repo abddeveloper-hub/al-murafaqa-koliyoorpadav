@@ -2077,8 +2077,8 @@
           .map(l => (l?.institution_name || l?.team_name || '').trim())
           .filter(Boolean);
         const uniqueTeams = Array.from(new Set(registeredTeams)).slice(0, 3);
-        teams = [0, 1, 2].map(i => ({
-          institution: uniqueTeams[i] || (i === 0 ? 'Awaiting 1st Champion' : i === 1 ? 'Awaiting 2nd Place' : 'Awaiting 3rd Place'),
+        teams = [0, 1].map(i => ({
+          institution: uniqueTeams[i] || (i === 0 ? 'Awaiting 1st Champion' : 'Awaiting 2nd Place'),
           points: 0,
           first: 0,
           second: 0,
@@ -2118,10 +2118,10 @@
         third ? { team: third, label: 'No. 03 · Bronze' } : null
       ].filter(Boolean);
 
-      standingsStrip.className = 'grid grid-cols-1 md:grid-cols-3 gap-4 items-end';
+      standingsStrip.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 items-end';
       standingsStrip.innerHTML = `
-        <!-- 1st Place (Center & Elevated on Desktop, First on Mobile) -->
-        <article class="order-1 md:order-2 relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#23124D] via-[#4C2F9E] to-[#7C3AED] text-white shadow-[0_18px_40px_-10px_rgba(91,71,176,0.55)] border border-violet-300/40 flex flex-col justify-between gap-5 md:min-h-[270px]">
+        <!-- 1st Place (Elevated Leader Card) -->
+        <article class="order-1 relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#23124D] via-[#4C2F9E] to-[#7C3AED] text-white shadow-[0_18px_40px_-10px_rgba(91,71,176,0.55)] border border-violet-300/40 flex flex-col justify-between gap-5 md:min-h-[260px]">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
               <span>👑</span> 1st Place · Leader
@@ -2156,11 +2156,11 @@
         </article>
 
         ${second ? `
-          <!-- 2nd Place (Left on Desktop, Second on Mobile) -->
-          <article class="order-2 md:order-1 rounded-3xl p-5 sm:p-6 bg-white border border-violet-200 shadow-md flex flex-col justify-between gap-4 md:min-h-[225px]">
+          <!-- 2nd Place (Runner-Up Card) -->
+          <article class="order-2 rounded-3xl p-5 sm:p-6 bg-white border border-violet-200 shadow-md flex flex-col justify-between gap-4 md:min-h-[215px]">
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-100 text-[#5B47B0] font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
-                🥈 2nd · Silver
+                🥈 2nd · Runner-Up
               </span>
               <span class="font-['JetBrains_Mono',monospace] text-[10px] font-semibold text-[#473B75] tabular-nums">
                 ${formatDiff(second.points)}
@@ -2177,33 +2177,6 @@
                 <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.first}G</span>
                 <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.second}S</span>
                 <span class="px-1.5 py-0.5 rounded bg-violet-50">${second.third}B</span>
-              </div>
-            </div>
-          </article>
-        ` : ''}
-
-        ${third ? `
-          <!-- 3rd Place (Right on Desktop, Third on Mobile) -->
-          <article class="order-3 md:order-3 rounded-3xl p-5 sm:p-6 bg-white border border-violet-200 shadow-md flex flex-col justify-between gap-4 md:min-h-[205px]">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-100 text-[#5B47B0] font-['JetBrains_Mono',monospace] text-[10px] font-extrabold uppercase tracking-widest">
-                🥉 3rd · Bronze
-              </span>
-              <span class="font-['JetBrains_Mono',monospace] text-[10px] font-semibold text-[#473B75] tabular-nums">
-                ${formatDiff(third.points)}
-              </span>
-            </div>
-            <h4 class="font-headline text-xl sm:text-2xl font-extrabold text-[#140F36] leading-snug break-words">
-              ${escapeHtml(third.institution)}
-            </h4>
-            <div class="flex items-end justify-between gap-3 pt-3 border-t border-violet-100">
-              <p class="font-['JetBrains_Mono',monospace] text-2xl sm:text-3xl font-extrabold text-[#5B47B0] tabular-nums leading-none">
-                ${formatPts(third.points)} <span class="text-[10px] font-bold uppercase text-[#473B75]">pts</span>
-              </p>
-              <div class="flex gap-1 font-['JetBrains_Mono',monospace] text-[10px] font-bold text-[#473B75]">
-                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.first}G</span>
-                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.second}S</span>
-                <span class="px-1.5 py-0.5 rounded bg-violet-50">${third.third}B</span>
               </div>
             </div>
           </article>

@@ -289,9 +289,9 @@
           const registeredTeams = (Array.isArray(leadersList) ? leadersList : [])
             .map((l) => (l?.institution_name || l?.team_name || '').trim())
             .filter(Boolean);
-          const uniqueTeams = Array.from(new Set(registeredTeams)).slice(0, 3);
-          teams = [0, 1, 2].map((i) => ({
-            institution: uniqueTeams[i] || (i === 0 ? 'Awaiting 1st Champion' : i === 1 ? 'Awaiting 2nd Place' : 'Awaiting 3rd Place'),
+          const uniqueTeams = Array.from(new Set(registeredTeams)).slice(0, 2);
+          teams = [0, 1].map((i) => ({
+            institution: uniqueTeams[i] || (i === 0 ? 'Awaiting 1st Champion' : 'Awaiting 2nd Place'),
             points: 0,
             first: 0,
             second: 0,
