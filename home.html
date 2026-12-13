@@ -353,27 +353,21 @@
   </style>
   <style id="fractul-font-face">@font-face { font-family: 'Fractul'; src: url('./fonts/FractulAlt-Bold.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }</style>
 </head>
-<body class="bg-[#2A155E] text-white font-body antialiased min-h-screen relative selection:bg-violet-500/40 selection:text-white">
+<body class="bg-white text-[#140F36] font-body antialiased min-h-screen relative selection:bg-violet-200 selection:text-[#140F36]">
 
-  <!-- Seamless Single-Tone Pure Violet Background -->
-  <div class="fixed inset-0 bg-[#2A155E] pointer-events-none z-0 overflow-hidden">
-    <div class="animate-orb-1 absolute -top-32 -left-20 w-[480px] h-[480px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(91,71,176,0.35) 0%, rgba(91,71,176,0) 70%);"></div>
-    <div class="animate-orb-2 absolute top-44 -right-24 w-[420px] h-[420px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(124,58,237,0) 70%);"></div>
-  </div>
-
-  <!-- Top Navigation Header & Menu Bar (Minimal Logo + Menu Icon Only) -->
-  <header class="fixed top-0 left-0 right-0 w-full max-w-full z-50 pt-safe bg-[#1E1042]/90 backdrop-blur-xl border-b border-violet-300/20 shadow-[0_4px_24px_-4px_rgba(20,10,48,0.5)]">
+  <!-- Top Navigation Header & Menu Bar (Clean White, Logo + Menu Icon Only) -->
+  <header class="fixed top-0 left-0 right-0 w-full max-w-full z-50 pt-safe bg-white/95 backdrop-blur-xl border-b border-slate-200">
     <div class="min-h-[68px] sm:h-20 px-4 sm:px-6 w-full max-w-full flex items-center justify-between py-2 sm:py-0">
       <!-- Logo Only -->
       <a href="home.html" aria-label="Al Murafaqa Home" class="flex items-center group cursor-pointer shrink-0">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/25 ring-2 ring-white/80 shrink-0 group-hover:scale-105 transition-transform">
-          <img alt="Al Murafaqa" decoding="async" class="w-full h-full object-contain filter drop-shadow-sm" src="hero-emblem.png">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white p-1.5 flex items-center justify-center border border-slate-200 shrink-0 group-hover:scale-105 transition-transform">
+          <img alt="Al Murafaqa" decoding="async" class="w-full h-full object-contain" src="hero-emblem.png">
         </div>
       </a>
 
-      <!-- Menu Icon Only -->
-      <button id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/10 hover:bg-white/20 border border-violet-300/35 hover:border-violet-200/70 text-white flex items-center justify-center transition-all shadow-md cursor-pointer active:scale-95 backdrop-blur-md">
-        <span class="material-symbols-outlined text-[22px] sm:text-[24px] text-violet-100">menu</span>
+      <!-- Menu Icon Only (Flat, No Glow) -->
+      <button id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#140F36] flex items-center justify-center transition-colors cursor-pointer active:scale-95">
+        <span class="material-symbols-outlined text-[22px] sm:text-[24px] text-[#140F36]">menu</span>
       </button>
     </div>
   </header>
@@ -462,79 +456,75 @@
       <section class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-14 lg:pt-20 pb-8 sm:pb-16 z-10">
         <div class="reveal-slide-down grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
 
-          <!-- Right Column on Desktop / First on Mobile: Brand Emblem & Wordmark Card -->
+          <!-- Right Column on Desktop / First on Mobile: Clean Light Brand Card (No Glow) -->
           <div class="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-[420px] lg:max-w-[380px] rounded-3xl lg:rounded-[2rem] bg-gradient-to-br from-[#23124D]/95 via-[#321B6B]/95 to-[#44268C]/90 border border-violet-300/30 p-4 sm:p-6 lg:p-7 shadow-[0_20px_50px_rgba(24,10,58,0.65)] backdrop-blur-xl flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:gap-5 overflow-hidden">
-              <!-- Ambient Pure Violet Glow -->
-              <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-violet-400/25 blur-3xl pointer-events-none"></div>
-              <div class="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-purple-500/25 blur-3xl pointer-events-none"></div>
-
+            <div class="relative w-full max-w-[420px] lg:max-w-[380px] rounded-3xl lg:rounded-[2rem] bg-[#F5F3FF] border border-violet-200 p-4 sm:p-6 lg:p-7 flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:gap-5">
               <!-- Hexagonal Emblem -->
-              <img src="hero-emblem.png" alt="Al Murafaqa Hexagonal Ilm Emblem" fetchpriority="high" decoding="async" class="relative z-10 w-24 h-24 sm:w-32 sm:h-32 lg:w-52 lg:h-52 object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:scale-105 shrink-0">
+              <img src="hero-emblem.png" alt="Al Murafaqa Hexagonal Ilm Emblem" fetchpriority="high" decoding="async" class="w-24 h-24 sm:w-32 sm:h-32 lg:w-52 lg:h-52 object-contain shrink-0">
 
-              <!-- Clean Wordmark Lockup + Mobile Sublabel -->
-              <div class="relative z-10 flex-1 lg:w-full flex flex-col gap-2 min-w-0">
-                <div class="w-full bg-white/95 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 shadow-lg border border-white/60 flex items-center justify-center">
+              <!-- Clean Wordmark Lockup + Sublabel -->
+              <div class="flex-1 lg:w-full flex flex-col gap-2 min-w-0">
+                <div class="w-full bg-white rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 border border-violet-100 flex items-center justify-center">
                   <img src="hero-title.png" alt="Al Murafaqa Title Typography" fetchpriority="high" decoding="async" class="h-10 sm:h-12 lg:h-16 w-auto object-contain">
                 </div>
-                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-violet-200/85 px-1 lg:pt-1 lg:border-t lg:border-violet-300/15">
+                <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#5B47B0] px-1 lg:pt-1 lg:border-t lg:border-violet-200">
                   <span>Al Murafaqa</span>
-                  <span class="text-violet-200">Muhyissunna Dars</span>
+                  <span>Muhyissunna Dars</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Left Column on Desktop / Second on Mobile: Editorial Theme, Status & Actions -->
+          <!-- Left Column on Desktop / Second on Mobile: Editorial Theme, Status & Flat Actions -->
           <div class="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-4 sm:gap-5">
             <!-- Status & Location Strip -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span id="hero-live-status-badge" class="inline-flex items-center gap-1.5 bg-[#2E1065]/75 hover:bg-[#2E1065]/90 text-violet-100 border border-violet-300/35 shadow-md px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider backdrop-blur-md transition-all">
-                <span id="hero-live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-violet-300">verified</span>
+              <span id="hero-live-status-badge" class="inline-flex items-center gap-1.5 bg-violet-50 text-[#5B47B0] border border-violet-200 px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                <span id="hero-live-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-[#5B47B0]">verified</span>
                 <span id="hero-live-status-text">Official Gathering</span>
               </span>
-              <span class="inline-flex items-center gap-1 bg-violet-400/15 text-violet-100 border border-violet-300/30 px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">
-                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-violet-300">location_on</span>
+              <span class="inline-flex items-center gap-1 bg-slate-100 text-[#140F36] border border-slate-200 px-3 py-1.5 rounded-full font-body text-[10px] sm:text-[11px] font-bold uppercase tracking-widest">
+                <span class="material-symbols-outlined text-[13px] sm:text-[14px] text-[#5B47B0]">location_on</span>
                 <span>Koliyoor Padavu</span>
               </span>
             </div>
 
             <!-- Theme Eyebrow & Main Headline -->
             <div class="flex flex-col items-center lg:items-start gap-2">
-              <span class="inline-flex items-center gap-2 text-violet-200 font-body text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.2em]">
-                <span class="hidden lg:inline-block w-6 h-[2px] bg-violet-400 rounded-full"></span>
+              <span class="inline-flex items-center gap-2 text-[#5B47B0] font-body text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.2em]">
+                <span class="hidden lg:inline-block w-6 h-[2px] bg-[#5B47B0] rounded-full"></span>
                 Central Theme • Koliyoor Padavu Edition
               </span>
-              <h1 class="font-headline text-[26px] sm:text-[42px] lg:text-[50px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-white to-purple-200 tracking-tight leading-[1.12] filter drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]">
+              <h1 class="font-headline text-[26px] sm:text-[42px] lg:text-[50px] font-extrabold text-[#140F36] tracking-tight leading-[1.12]">
                 The Power of Ilm: Light, Growth &amp; Transformation
               </h1>
-              <p class="font-body text-[14px] sm:text-[17px] text-violet-100/90 font-medium max-w-2xl leading-relaxed mt-0.5">
+              <p class="font-body text-[14px] sm:text-[17px] text-slate-600 font-medium max-w-2xl leading-relaxed mt-0.5">
                 Celebrating Islamic scholarship, education, and individual brilliance—from the Dome of Imam al-Shafi'i to the radiant light of knowledge that removes ignorance and inspires continuous growth.
               </p>
             </div>
 
             <!-- Key Pillars -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-[#140F36] bg-[#F5F3FF] border border-violet-200 px-3 py-1.5 rounded-xl font-semibold">
                 <span>🕌</span><span>Dome of Imam al-Shafi'i</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-[#140F36] bg-[#F5F3FF] border border-violet-200 px-3 py-1.5 rounded-xl font-semibold">
                 <span>📚</span><span>Islamic Scholarship &amp; Ilm</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-violet-100 bg-[#2E1065]/65 border border-violet-400/30 px-3 py-1.5 rounded-xl font-semibold backdrop-blur-md">
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-body text-[#140F36] bg-[#F5F3FF] border border-violet-200 px-3 py-1.5 rounded-xl font-semibold">
                 <span>☀️</span><span>Light &amp; Excellence</span>
               </span>
             </div>
 
-            <!-- Primary Hero Actions (2-column grid on mobile, inline flex on desktop) -->
+            <!-- Primary Hero Actions (Flat, No Glow) -->
             <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 pt-1 w-full sm:w-auto max-w-[420px] sm:max-w-none">
-              <a href="schedule.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white font-headline text-xs sm:text-sm font-extrabold shadow-lg shadow-violet-600/35 hover:brightness-110 active:scale-95 transition-all">
+              <a href="schedule.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-[#5B47B0] hover:bg-[#4C2F9E] text-white font-headline text-xs sm:text-sm font-extrabold active:scale-95 transition-colors">
                 <span>Explore Schedule</span>
                 <span class="material-symbols-outlined text-[16px] sm:text-[18px]">arrow_forward</span>
               </a>
-              <a href="results.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-violet-400/15 hover:bg-violet-400/25 text-white border border-violet-300/30 font-headline text-xs sm:text-sm font-bold backdrop-blur-md active:scale-95 transition-all">
-                <span class="material-symbols-outlined text-[16px] sm:text-[18px] text-violet-200">emoji_events</span>
+              <a href="results.html" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-violet-50 hover:bg-violet-100 text-[#140F36] border border-violet-200 font-headline text-xs sm:text-sm font-bold active:scale-95 transition-colors">
+                <span class="material-symbols-outlined text-[16px] sm:text-[18px] text-[#5B47B0]">emoji_events</span>
                 <span>Live Results</span>
               </a>
             </div>
@@ -547,15 +537,15 @@
       <section id="thematic-tracks" class="reveal-slide-up w-full mt-6">
         <div class="px-5 flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-fest-gold"></span>
-            <h2 class="font-headline text-[18px] text-white font-bold">Competition Tracks</h2>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#5B47B0]"></span>
+            <h2 class="font-headline text-[18px] text-[#140F36] font-bold">Competition Tracks</h2>
           </div>
-          <span id="home-tracks-count-label" class="font-body text-[12px] text-fest-cream/80 font-medium">Live Programmes</span>
+          <span id="home-tracks-count-label" class="font-body text-[12px] text-slate-500 font-medium">Live Programmes</span>
         </div>
 
         <div class="w-full overflow-hidden tracks-mask py-1">
           <div id="home-tracks-container" class="px-5 flex flex-nowrap items-center gap-3">
-            <div class="flex items-center gap-2.5 bg-fest-red-dark/85 border border-fest-orange/20 px-4 py-3 rounded-xl text-xs text-fest-cream/75 shrink-0">
+            <div class="flex items-center gap-2.5 bg-[#F5F3FF] border border-violet-200 px-4 py-3 rounded-xl text-xs text-[#140F36] shrink-0">
               <span>Loading live competition tracks...</span>
             </div>
           </div>
@@ -613,11 +603,11 @@
       <section class="reveal-slide-up w-full max-w-5xl mx-auto px-3 sm:px-6 mt-6 flex flex-col gap-3" id="video-en-vivo">
         <div class="flex items-center justify-between gap-2 px-1">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-fest-orange-warm text-[22px] sm:text-[25px]">sensors</span>
-            <h2 class="font-headline text-[19px] sm:text-[23px] text-white font-bold" id="video-section-heading">Main Stage Broadcast</h2>
+            <span class="material-symbols-outlined text-[#5B47B0] text-[22px] sm:text-[25px]">sensors</span>
+            <h2 class="font-headline text-[19px] sm:text-[23px] text-[#140F36] font-bold" id="video-section-heading">Main Stage Broadcast</h2>
           </div>
-          <span id="video-live-badge" class="font-body text-[11px] sm:text-xs text-fest-gold bg-fest-gold/20 border border-fest-gold/30 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-bold flex items-center gap-1.5">
-            <span id="video-live-dot" class="w-1.5 h-1.5 rounded-full bg-fest-gold animate-pulse"></span>
+          <span id="video-live-badge" class="font-body text-[11px] sm:text-xs text-[#5B47B0] bg-violet-50 border border-violet-200 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-bold flex items-center gap-1.5">
+            <span id="video-live-dot" class="w-1.5 h-1.5 rounded-full bg-[#5B47B0]"></span>
             <span id="video-viewer-count-top">LIVE</span>
           </span>
         </div>
@@ -637,8 +627,8 @@
               </div>
             </div>
 
-            <!-- Central Play / Pause Button with Orange Glow -->
-            <button aria-label="Play or pause stream" class="relative z-10 w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-fest-orange-warm to-fest-orange text-white flex items-center justify-center shadow-[0_0_26px_rgba(227,90,36,0.68)] hover:scale-105 active:scale-90 transition-all pointer-events-auto" id="toggle-stream">
+            <!-- Central Play / Pause Button (Flat, No Glow) -->
+            <button aria-label="Play or pause stream" class="relative z-10 w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-[#5B47B0] hover:bg-[#4C2F9E] text-white flex items-center justify-center active:scale-90 transition-all pointer-events-auto" id="toggle-stream">
               <span class="material-symbols-outlined text-[32px] sm:text-[38px] ml-0.5" id="play-icon">play_arrow</span>
             </button>
 
@@ -652,7 +642,7 @@
           </div>
 
           <!-- Video Details Strip -->
-          <div class="p-4 sm:p-5 flex flex-col gap-1.5 bg-[#531127] border-t border-fest-orange/20">
+          <div class="p-4 sm:p-5 flex flex-col gap-1.5 bg-[#1E1042] border-t border-violet-300/20">
             <div class="flex items-start justify-between gap-3">
               <div class="flex flex-col min-w-0">
                 <span id="video-venue-label" class="font-body text-[10px] sm:text-[11px] text-fest-gold font-bold tracking-wider uppercase">MAIN STAGE</span>
@@ -679,8 +669,8 @@
               <span class="material-symbols-outlined text-[22px]">perm_media</span>
             </div>
             <div>
-              <h2 class="font-headline text-[19px] sm:text-[24px] text-white font-extrabold tracking-tight">Media &amp; Highlights</h2>
-              <p class="font-body text-xs text-violet-200/80">Festival stage photos, official posters, and video highlights.</p>
+              <h2 class="font-headline text-[19px] sm:text-[24px] text-[#140F36] font-extrabold tracking-tight">Media &amp; Highlights</h2>
+              <p class="font-body text-xs text-slate-500">Festival stage photos, official posters, and video highlights.</p>
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -707,7 +697,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 px-1 sm:px-2">
           <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <span class="material-symbols-outlined text-fest-red text-[22px] sm:text-[24px] shrink-0">auto_awesome</span>
-            <h2 class="font-headline text-[18px] sm:text-[24px] text-white font-extrabold tracking-tight leading-snug">The Power of Ilm: Light, Growth & Transformation</h2>
+            <h2 class="font-headline text-[18px] sm:text-[24px] text-[#140F36] font-extrabold tracking-tight leading-snug">The Power of Ilm: Light, Growth & Transformation</h2>
           </div>
           <span class="font-body text-[10px] sm:text-[12px] text-[#1A1446] bg-fest-gold/25 border border-fest-orange/30 px-2.5 sm:px-3 py-1 rounded-full font-bold uppercase tracking-wider shrink-0">
             Heritage Guide
@@ -838,10 +828,10 @@
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                <h2 class="font-headline text-[20px] sm:text-[26px] text-white font-extrabold tracking-tight">Latest Results &amp; Live Updates</h2>
-                <span class="text-[10px] bg-violet-400/20 text-violet-100 border border-violet-300/35 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse shrink-0">Live</span>
+                <h2 class="font-headline text-[20px] sm:text-[26px] text-[#140F36] font-extrabold tracking-tight">Latest Results &amp; Live Updates</h2>
+                <span class="text-[10px] bg-violet-100 text-[#5B47B0] border border-violet-200 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">Live</span>
               </div>
-              <p class="font-body text-xs sm:text-sm text-violet-200/80 mt-0.5">
+              <p class="font-body text-xs sm:text-sm text-slate-500 mt-0.5">
                 Recently declared winners and latest podium standings certified by the festival jury.
               </p>
             </div>
@@ -925,16 +915,16 @@
       </section>
 
       <!-- ================= LOWER SECTION: GATHERING ESSENTIALS ================= -->
-      <div id="schedule-section" class="w-full bg-[#231152]/90 mt-8 pt-8 pb-4 rounded-t-[36px] shadow-[0_-12px_36px_rgba(12,6,36,0.35)] border-t border-violet-300/20 flex flex-col gap-8">
+      <div id="schedule-section" class="w-full bg-[#F5F3FF] mt-8 pt-8 pb-4 rounded-t-[36px] border-t border-violet-100 flex flex-col gap-8">
 
         <!-- ================= BOTTOM SECTION 1: VENUE & FESTIVAL ESSENTIALS ================= -->
         <section class="reveal-slide-up w-full px-5">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-violet-300"></span>
-              <h2 class="font-headline text-[19px] text-white font-bold">Gathering Grounds &amp; Info</h2>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#5B47B0]"></span>
+              <h2 class="font-headline text-[19px] text-[#140F36] font-bold">Gathering Grounds &amp; Info</h2>
             </div>
-            <span class="font-body text-[11px] text-violet-200 font-bold uppercase tracking-wider">Campus Map</span>
+            <span class="font-body text-[11px] text-[#5B47B0] font-bold uppercase tracking-wider">Campus Map</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
