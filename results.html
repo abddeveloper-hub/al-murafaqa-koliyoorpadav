@@ -316,6 +316,9 @@
       </div>
     </div>
 
+    <!-- Kalaprathibha & Category Toppers Spotlight -->
+    <div id="results-kalaprathibha-spotlight" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-violet-200 shadow-sm flex-col gap-4"></div>
+
     <!-- Results Filter Bar: Category Chips & Realtime Search -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-neutral-200/90 shadow-sm">
       
@@ -513,6 +516,87 @@
         defaultPoints: { 1: cachedRankPoints.first, 2: cachedRankPoints.second, 3: cachedRankPoints.third },
       });
 
+      // Render Kalaprathibha & Category Toppers Spotlight below Standings
+      const kalaSpotlight = document.getElementById('results-kalaprathibha-spotlight');
+      if (kalaSpotlight) {
+        const topInd = (standings.topIndividuals || []).filter((p) => p && Number(p.points || 0) > 0);
+        if (topInd.length === 0) {
+          kalaSpotlight.classList.add('hidden');
+          kalaSpotlight.classList.remove('flex');
+        } else {
+          const champ = topInd[0];
+          const catMap = {};
+          (cachedWinnersList || []).forEach((w) => {
+            const ev = cachedEventsMap[w.event_id];
+            if (ev && ev.is_published === false) return;
+            const cat = (ev?.category || w.events?.category || '').trim();
+            const name = (w.winner_name || '').trim();
+            if (!cat || !name || cat.toLowerCase() === 'general') return;
+            const pos = Number(w.position || 0);
+            const pts = pos === 1 ? Number(ev?.points_first ?? cachedRankPoints.first)
+              : pos === 2 ? Number(ev?.points_second ?? cachedRankPoints.second)
+              : pos === 3 ? Number(ev?.points_third ?? cachedRankPoints.third) : 0;
+            if (!pts) return;
+            if (!catMap[cat]) catMap[cat] = {};
+            const key = `${name.toLowerCase()}::${(w.institution_name || '').toLowerCase()}`;
+            if (!catMap[cat][key]) {
+              catMap[cat][key] = { name, institution: w.institution_name || 'Contender', points: 0 };
+            }
+            catMap[cat][key].points += pts;
+          });
+          const catToppers = Object.entries(catMap).map(([cat, map]) => {
+            const best = Object.values(map).sort((a, b) => b.points - a.points)[0];
+            return { category: cat, ...best };
+          }).filter((x) => x.name);
+
+          kalaSpotlight.innerHTML = `
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-violet-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-violet-100 text-[#5B47B0] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-base sm:text-lg font-bold text-[#140F36] leading-none">Kalaprathibha &amp; Category Toppers</h3>
+                  <span class="font-body text-[11px] text-slate-500">Top individual performers across declared programmes</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5B47B0] bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-lg">Individual Leaders</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
+              <div class="md:col-span-5 rounded-2xl bg-[#1E1042] text-white p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-mono text-[10px] font-extrabold uppercase">👑 Overall Kalaprathibha</span>
+                  <span class="font-mono text-xl font-black text-amber-300">${champ.points} <span class="text-[10px] font-bold">PTS</span></span>
+                </div>
+                <div>
+                  <div class="font-headline text-xl font-black text-white leading-snug">${escapeHtml(champ.name)}</div>
+                  <div class="font-body text-xs text-violet-200/85 mt-0.5">${escapeHtml(champ.institution)}</div>
+                </div>
+                <div class="flex gap-2 font-mono text-[10px] font-bold text-violet-100">
+                  <span class="px-2 py-0.5 rounded bg-white/10">🥇 ${champ.first}</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10">🥈 ${champ.second}</span>
+                  <span class="px-2 py-0.5 rounded bg-white/10">🥉 ${champ.third}</span>
+                </div>
+              </div>
+              <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${(catToppers.length > 0 ? catToppers : topInd.slice(1, 5).map((p, idx) => ({ category: '#' + (idx + 2) + ' Scorer', name: p.name, institution: p.institution, points: p.points }))).slice(0, 4).map((t) => `
+                  <div class="rounded-2xl bg-[#F5F3FF] border border-violet-200 p-3.5 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5B47B0] bg-white px-2 py-0.5 rounded-md border border-violet-200">${escapeHtml(t.category)}</span>
+                      <span class="font-mono text-sm font-extrabold text-[#140F36]">${t.points} pts</span>
+                    </div>
+                    <div class="font-headline text-sm font-bold text-[#140F36] truncate">${escapeHtml(t.name)}</div>
+                    <div class="font-body text-[11px] text-[#473B75] truncate">${escapeHtml(t.institution)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          kalaSpotlight.classList.remove('hidden');
+          kalaSpotlight.classList.add('flex');
+        }
+      }
+
       if (standingsView === 'divisions') {
         const divEntries = Object.entries(standings.divisions || {});
         if (divEntries.length === 0) {
@@ -551,7 +635,7 @@
         container.innerHTML = tops.slice(0, 6).map((person, idx) => `
           <div class="p-4 rounded-2xl bg-neutral-50/80 border border-neutral-200/90 shadow-sm flex flex-col justify-between gap-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${idx === 0 ? 'bg-amber-400 text-amber-950' : 'bg-neutral-200 text-neutral-700'}">#${idx + 1} Performer</span>
+              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${idx === 0 ? 'bg-amber-400 text-amber-950' : 'bg-neutral-200 text-neutral-700'}">${idx === 0 ? '👑 Kalaprathibha' : `#${idx + 1} Performer`}</span>
               <span class="font-headline text-lg font-black text-fest-red">${person.points} <span class="text-[10px] text-neutral-500">PTS</span></span>
             </div>
             <div>
