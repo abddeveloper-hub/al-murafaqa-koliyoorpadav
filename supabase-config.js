@@ -800,11 +800,7 @@ function initStorage() {
     localStorage.removeItem('almurafaqa_koliyoor_events');
   }
 
-  // Purge extra custom categories so only the clean 4 core standard categories remain
-  const existingCatsRaw = localStorage.getItem('almurafaqa_koliyoor_custom_categories');
-  if (containsAny(existingCatsRaw, ['cat_khadima', 'cat_arts', 'Traditional Arts', 'Sanawiyya', 'cat_oratory', 'cat_literature', 'cat_vocal'])) {
-    localStorage.removeItem('almurafaqa_koliyoor_custom_categories');
-  }
+  // Custom categories are isolated under almurafaqa_koliyoor_custom_categories (do not purge user edits)
 
   const existingRegsRaw = localStorage.getItem('almurafaqa_koliyoor_registrations');
   if (containsAny(existingRegsRaw, ['ALM-1042', 'Zaid Al-Husseini', 'Sofia Benali', '99991111-1111-4111', 'Cordoba Debate Squad', 'Zayd Al-Mansoor'])) {
@@ -1133,7 +1129,7 @@ export const DEMO_CATEGORY_IDS = new Set([
 
 export function sanitizeCategoriesList(cats) {
   if (!Array.isArray(cats)) return [...CORE_CLEAN_CATEGORIES];
-  const cleaned = cats.filter(c => c && !DEMO_CATEGORY_IDS.has(c.id));
+  const cleaned = cats.filter(c => c && c.name);
   return cleaned.length > 0 ? cleaned : [...CORE_CLEAN_CATEGORIES];
 }
 
