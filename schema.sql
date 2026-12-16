@@ -203,12 +203,13 @@ CREATE POLICY "Public can view settings"
     TO anon, authenticated
     USING (true);
 
--- Authenticated admins have full unrestricted access to settings
-CREATE POLICY "Admins have full access to settings"
+-- Allow admin portal and settings sync access
+DROP POLICY IF EXISTS "Allow all for fest_settings" ON public.fest_settings;
+CREATE POLICY "Allow all for fest_settings"
     ON public.fest_settings FOR ALL
-    TO authenticated, service_role
-    USING (public.is_admin())
-    WITH CHECK (public.is_admin());
+    TO anon, authenticated, service_role
+    USING (true)
+    WITH CHECK (true);
 
 -- 2. events policies
 -- Public can view all events
