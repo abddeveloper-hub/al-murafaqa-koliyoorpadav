@@ -1624,11 +1624,37 @@ export const db = {
     const rawResult = cloudCats || cached || CORE_CLEAN_CATEGORIES;
     const result = sanitizeCategoriesList(rawResult);
 
+    // If cloud has no custom_categories yet but local cache has user-configured categories, auto-sync to cloud
+    if (this.isLive() && !cloudCats && Array.isArray(cached) && cached.length > 0) {
+      this._syncCategoriesToCloud(result).catch(() => {});
+    }
+
     try {
       localStorage.setItem('almurafaqa_koliyoor_custom_categories', JSON.stringify(result));
     } catch (e) {}
 
     return result;
+  },
+
+  async _syncCategoriesToCloud(categoriesList) {
+    if (!this.isLive()) return false;
+    try {
+      const client = await getSupabaseClient();
+      if (client) {
+        const { error } = await client
+          .from('fest_settings')
+          .update({ custom_categories: categoriesList })
+          .eq('id', 1);
+        if (!error) return true;
+      }
+    } catch (e) {}
+    try {
+      if (typeof restUpdate === 'function') {
+        const { error } = await restUpdate('fest_settings', 'id=eq.1', { custom_categories: categoriesList });
+        return !error;
+      }
+    } catch (e) {}
+    return false;
   },
 
   async resetCategoriesToDefault() {
@@ -1684,17 +1710,7 @@ export const db = {
       localStorage.setItem('almurafaqa_koliyoor_custom_categories', JSON.stringify(list));
     } catch (e) {}
 
-    const client = this.isLive() ? await getSupabaseClient() : null;
-    if (client) {
-      try {
-        await client
-          .from('fest_settings')
-          .update({ custom_categories: list })
-          .eq('id', 1);
-      } catch (e) {
-        console.warn('[Supabase saveCategory]', e);
-      }
-    }
+    await this._syncCategoriesToCloud(list);
 
     return entry;
   },
@@ -1716,17 +1732,7 @@ export const db = {
       localStorage.setItem('almurafaqa_koliyoor_custom_categories', JSON.stringify(updated));
     } catch (e) {}
 
-    const client = this.isLive() ? await getSupabaseClient() : null;
-    if (client) {
-      try {
-        await client
-          .from('fest_settings')
-          .update({ custom_categories: updated })
-          .eq('id', 1);
-      } catch (e) {
-        console.warn('[Supabase deleteCategory]', e);
-      }
-    }
+    await this._syncCategoriesToCloud(updated);
 
     return true;
   },

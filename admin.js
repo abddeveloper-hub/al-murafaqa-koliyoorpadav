@@ -47,7 +47,7 @@ import {
   getProgrammeEligibilityBadgeText,
   normalizeZoneBucket,
   isGeneralTrackCategory,
-} from './supabase-config.js';
+} from './supabase-config.js?v=20261216';
 
 // Global State
 let currentTab = 'overview';
