@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS public.fest_settings (
     live_ticker_enabled BOOLEAN NOT NULL DEFAULT true,
     live_ticker_text TEXT NOT NULL DEFAULT 'Welcome to Al Murafaqa • Muhyissunna Dars Koliyoor Padavu • Live Cultural Gathering',
     upi_id TEXT NOT NULL DEFAULT 'almurafaqa@upi',
-    support_phone TEXT NOT NULL DEFAULT '+91 96066 60819',
+    support_phone TEXT NOT NULL DEFAULT '+91 98765 43210',
     -- Main Page Video Section Controls:
     video_heading TEXT NOT NULL DEFAULT 'Main Stage Broadcast',
     video_title TEXT NOT NULL DEFAULT 'Mystic Poetry Recital & Qurtuba Ensemble',

@@ -598,7 +598,7 @@ const DEFAULT_SETTINGS = {
   live_ticker_enabled: false,
   live_ticker_text: '',
   upi_id: '',
-  support_phone: '+91 96066 60819',
+  support_phone: '',
   // Main Page Video Section Controls
   video_heading: 'Main Stage Broadcast',
   video_title: '',
