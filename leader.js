@@ -725,16 +725,41 @@ function openAddTeamModal() {
   document.getElementById('team-group-edit-id').value = '';
   document.getElementById('modal-team-title').textContent = 'Assemble Delegation Team / Squad';
 
-  // Populate event dropdown
+  // Populate event dropdown (Team / Group programmes first)
   const eventSelect = document.getElementById('team-group-event');
   if (eventSelect) {
-    eventSelect.innerHTML = '<option value="">General Team (Any event)</option>';
-    cachedEvents.forEach((e) => {
+    eventSelect.innerHTML = '<option value="">-- Choose Team Programme (or General Squad) --</option>';
+    const sortedForTeam = [...cachedEvents].sort((a, b) => {
+      const aTeam = Number(a.team_size_max || 1) > 1 || a.participation_type === 'team';
+      const bTeam = Number(b.team_size_max || 1) > 1 || b.participation_type === 'team';
+      return Number(bTeam) - Number(aTeam);
+    });
+    sortedForTeam.forEach((e) => {
+      const isTeamEv = Number(e.team_size_max || 1) > 1 || e.participation_type === 'team';
       const opt = document.createElement('option');
       opt.value = e.id;
-      opt.textContent = `${e.title} • Day ${e.day_number} (${e.category} • Team: ${e.team_size_min || 1}-${e.team_size_max || 10})`;
+      opt.textContent = `${isTeamEv ? '[TEAM] ' : ''}${e.title} • ${e.category} (${e.team_size_min || 1}-${e.team_size_max || 1} members)`;
       eventSelect.appendChild(opt);
     });
+    eventSelect.onchange = () => {
+      const ev = cachedEvents.find((x) => x.id === eventSelect.value);
+      const nameInput = document.getElementById('team-group-name');
+      const catEl = document.getElementById('team-group-category');
+      if (ev) {
+        if (catEl && ev.category) catEl.value = ev.category;
+        if (nameInput && (!nameInput.value.trim() || nameInput.dataset.autoFilled === 'true')) {
+          nameInput.value = `${ev.title} Team`;
+          nameInput.dataset.autoFilled = 'true';
+        }
+      }
+      const checkedNow = Array.from(document.querySelectorAll('#team-students-checklist .team-member-checkbox:checked')).map((c) => c.value);
+      renderTeamStudentsChecklist(checkedNow);
+    };
+  }
+  const nameInput = document.getElementById('team-group-name');
+  if (nameInput) {
+    delete nameInput.dataset.autoFilled;
+    nameInput.oninput = () => { delete nameInput.dataset.autoFilled; };
   }
 
   renderTeamStudentsChecklist([]);
@@ -855,7 +880,12 @@ async function handleSaveTeamGroup(e) {
       notes: notes,
     });
 
-    showToast(`Team "${name}" saved with ${studentIds.length} members!`, 'success');
+    if (eventId && db.allocateStudentsToEvent) {
+      await db.allocateStudentsToEvent(activeLeader.id, eventId, studentIds);
+      showToast(`Team "${name}" saved & ${studentIds.length} student(s) assigned to programme!`, 'success');
+    } else {
+      showToast(`Team "${name}" saved with ${studentIds.length} members!`, 'success');
+    }
     closeAllModals();
     await loadDelegationData();
   } catch (err) {
