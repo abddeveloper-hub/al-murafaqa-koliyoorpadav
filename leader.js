@@ -920,10 +920,13 @@ function renderProgrammesGrid() {
     });
   }
 
+  const typeFilter = document.getElementById('filter-programme-type')?.value || '';
   const filteredEvents = cachedEvents.filter((ev) => {
     const matchesDay = !dayFilter || String(ev.day_number) === dayFilter;
     const matchesCat = !catFilter || ev.category === catFilter;
-    return matchesDay && matchesCat;
+    const isTeamEv = Number(ev.team_size_max || 1) > 1 || ev.participation_type === 'team';
+    const matchesType = !typeFilter || (typeFilter === 'team' ? isTeamEv : !isTeamEv);
+    return matchesDay && matchesCat && matchesType;
   });
 
   if (filteredEvents.length === 0) {
@@ -1199,6 +1202,21 @@ function openAllocationModal(eventId) {
       updateAllocSelectionCounter();
     };
   }
+  const autoBtn = document.getElementById('btn-alloc-autofill');
+  if (autoBtn) {
+    autoBtn.textContent = isTeam ? `Auto-Pick (${min})` : 'Auto-Pick (1)';
+    autoBtn.onclick = () => {
+      const targetCount = Math.max(1, min);
+      const boxes = Array.from(listContainer.querySelectorAll('.alloc-student-checkbox')).filter((cb) => !cb.disabled);
+      boxes.forEach((cb, i) => {
+        cb.checked = i < targetCount;
+      });
+      updateAllocSelectionCounter();
+      if (boxes.length < targetCount) {
+        showToast(`Only ${boxes.length} eligible student(s) available (need ${targetCount}).`, 'warning');
+      }
+    };
+  }
   applyAllocFilters();
 
   updateAllocSelectionCounter();
@@ -1257,7 +1275,13 @@ function updateAllocSelectionCounter() {
   const selected = document.querySelectorAll('#alloc-students-list .alloc-student-checkbox:checked');
   const counterEl = document.getElementById('alloc-selected-counter');
   if (counterEl) {
-    counterEl.textContent = `${selected.length} student${selected.length === 1 ? '' : 's'} selected`;
+    const min = Number(activeAllocEvent?.team_size_min || 1);
+    const max = Number(activeAllocEvent?.team_size_max || 1);
+    const maxInst = Number(activeAllocEvent?.max_teams_per_institution || 1);
+    const isTeam = max > 1 || activeAllocEvent?.participation_type === 'team';
+    const maxAllowed = isTeam ? (max * maxInst) : maxInst;
+    const ready = selected.length >= min && selected.length <= maxAllowed;
+    counterEl.textContent = `${selected.length} student${selected.length === 1 ? '' : 's'} selected${ready ? ' • Ready ✓' : ''}`;
   }
 }
 
@@ -1577,6 +1601,7 @@ function setupEventListeners() {
   document.getElementById('filter-team-category')?.addEventListener('change', renderTeamsGrid);
   document.getElementById('filter-programme-day')?.addEventListener('change', renderProgrammesGrid);
   document.getElementById('filter-programme-category')?.addEventListener('change', renderProgrammesGrid);
+  document.getElementById('filter-programme-type')?.addEventListener('change', renderProgrammesGrid);
 
   // Allocation Confirm & Remove
   document.getElementById('btn-confirm-allocation')?.addEventListener('click', handleConfirmAllocation);
