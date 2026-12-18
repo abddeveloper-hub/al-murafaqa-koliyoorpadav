@@ -1122,31 +1122,32 @@ function openAllocationModal(eventId) {
     const isDisabled = isRegLocked || ((!eligibility.eligible || quota.reached) && !isChecked);
 
     const label = document.createElement('label');
-    label.className = `flex items-center gap-3 p-3 rounded-xl border transition-colors ${
-      eligibility.eligible && !quota.reached
-        ? 'border-slate-200 hover:bg-slate-50 cursor-pointer'
+    const canPick = eligibility.eligible && !quota.reached;
+    label.dataset.eligible = canPick ? 'true' : 'false';
+    label.dataset.search = `${student.student_name || ''} ${student.student_code || ''} ${student.category || ''}`.toLowerCase();
+    label.className = `alloc-student-row flex items-center gap-3 p-3 rounded-xl border transition-colors ${
+      canPick
+        ? 'border-slate-200 hover:bg-violet-50/40 cursor-pointer'
         : 'border-slate-200/80 bg-slate-50/80 opacity-65 ' + (isDisabled ? 'cursor-not-allowed' : 'cursor-pointer')
     }`;
     label.innerHTML = `
       <input 
         type="checkbox" 
         value="${student.id}" 
-        class="alloc-student-checkbox rounded text-brand-600 focus:ring-brand-500 w-4 h-4" 
+        class="alloc-student-checkbox rounded text-[#5B47B0] focus:ring-[#5B47B0] w-4 h-4" 
         ${isChecked ? 'checked' : ''}
         ${isDisabled ? 'disabled' : ''}
       />
       <div class="min-w-0 flex-1">
         <div class="flex items-center justify-between gap-2">
           <span class="font-bold text-slate-900 text-xs truncate">${escapeHtml(student.student_name)}</span>
-          <span class="font-mono text-[10px] font-bold text-slate-500 shrink-0">${escapeHtml(student.student_code)}</span>
+          <span class="font-mono text-[10px] font-bold text-[#5B47B0] bg-violet-50 px-2 py-0.5 rounded-md shrink-0">${escapeHtml(student.student_code)}</span>
         </div>
-        <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
-          <span>${escapeHtml(student.category)}</span>
+        <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="font-semibold text-slate-700">${escapeHtml(student.category)}</span>
           ${eligibility.eligible
             ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Eligible</span>'
             : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHtml(eligibility.reason)}</span>`}
-          <span>•</span>
-          <span>${quota.categoryCount} cat / ${quota.generalCount} gen (${otherAssigned.length} other)</span>
           ${quota.reached ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">${escapeHtml(quota.reason)}</span>` : ''}
         </div>
       </div>
@@ -1155,6 +1156,51 @@ function openAllocationModal(eventId) {
     listContainer.appendChild(label);
   });
 
+  // Quick Search + Eligible-Only Filter + Clear Button
+  const searchEl = document.getElementById('alloc-student-search');
+  const eligBtn = document.getElementById('btn-alloc-toggle-eligible');
+  const clearBtn = document.getElementById('btn-alloc-clear-selection');
+
+  const applyAllocFilters = () => {
+    const q = (searchEl?.value || '').trim().toLowerCase();
+    const onlyEligible = eligBtn ? eligBtn.getAttribute('data-eligible-only') === 'true' : false;
+    listContainer.querySelectorAll('.alloc-student-row').forEach((row) => {
+      const cb = row.querySelector('.alloc-student-checkbox');
+      const isCheckedRow = Boolean(cb && cb.checked);
+      const matchQuery = !q || (row.dataset.search || '').includes(q);
+      const matchElig = !onlyEligible || row.dataset.eligible === 'true' || isCheckedRow;
+      row.classList.toggle('hidden', !(matchQuery && matchElig));
+    });
+  };
+
+  if (searchEl) {
+    searchEl.value = '';
+    searchEl.oninput = applyAllocFilters;
+  }
+  if (eligBtn) {
+    eligBtn.setAttribute('data-eligible-only', 'true');
+    eligBtn.textContent = 'Eligible Only: ON';
+    eligBtn.className = 'h-9 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer shrink-0';
+    eligBtn.onclick = () => {
+      const next = eligBtn.getAttribute('data-eligible-only') !== 'true';
+      eligBtn.setAttribute('data-eligible-only', next ? 'true' : 'false');
+      eligBtn.textContent = next ? 'Eligible Only: ON' : 'Eligible Only: OFF';
+      eligBtn.className = next
+        ? 'h-9 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer shrink-0'
+        : 'h-9 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer shrink-0';
+      applyAllocFilters();
+    };
+  }
+  if (clearBtn) {
+    clearBtn.onclick = () => {
+      listContainer.querySelectorAll('.alloc-student-checkbox').forEach((cb) => {
+        if (!cb.disabled) cb.checked = false;
+      });
+      updateAllocSelectionCounter();
+    };
+  }
+  applyAllocFilters();
+
   updateAllocSelectionCounter();
 
   // Attach change listener to update counter
@@ -1162,8 +1208,12 @@ function openAllocationModal(eventId) {
     cb.addEventListener('change', updateAllocSelectionCounter);
   });
 
-  // Populate Team Auto-Select Dropdown
+  // Populate Team Auto-Select Dropdown (hide cleanly if no squads exist)
+  const teamWrap = document.getElementById('alloc-team-quick-wrap');
   const teamSelect = document.getElementById('alloc-team-quick-select');
+  if (teamWrap) {
+    teamWrap.classList.toggle('hidden', !cachedTeams || cachedTeams.length === 0);
+  }
   if (teamSelect) {
     teamSelect.innerHTML = '<option value="">-- Choose Existing Team / Squad --</option>';
     cachedTeams.forEach((t) => {

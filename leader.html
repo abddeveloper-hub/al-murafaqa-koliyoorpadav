@@ -1042,18 +1042,32 @@
 
       <input type="hidden" id="alloc-event-id" value=""/>
 
-      <!-- Team Auto-Fill Quick Selector -->
-      <div class="mb-3 p-2.5 bg-purple-50 border border-purple-200 rounded-xl flex items-center gap-2 shrink-0">
+      <!-- Team Auto-Fill Quick Selector (auto-hidden if no squads created) -->
+      <div id="alloc-team-quick-wrap" class="mb-3 p-2.5 bg-purple-50 border border-purple-200 rounded-xl flex items-center gap-2 shrink-0">
         <span class="material-symbols-outlined text-[18px] text-purple-700">groups</span>
-        <span class="text-xs font-bold text-purple-900 shrink-0">Auto-Select Team:</span>
+        <span class="text-xs font-bold text-purple-900 shrink-0">Auto-Select Squad:</span>
         <select id="alloc-team-quick-select" class="flex-1 h-8 px-2 bg-white border border-purple-300 rounded-lg text-xs font-semibold text-purple-900 focus:outline-none">
           <option value="">-- Choose Existing Team / Squad --</option>
         </select>
       </div>
 
+      <!-- Quick Search + Eligible-Only Filter + 1-Click Clear -->
+      <div class="mb-2.5 flex flex-wrap items-center gap-2 shrink-0">
+        <div class="relative flex-1 min-w-[170px]">
+          <span class="material-symbols-outlined text-[16px] text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input type="text" id="alloc-student-search" placeholder="Search student or chest no..." class="w-full h-9 pl-8 pr-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#5B47B0] focus:bg-white"/>
+        </div>
+        <button type="button" id="btn-alloc-toggle-eligible" data-eligible-only="true" class="h-9 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer shrink-0">
+          Eligible Only: ON
+        </button>
+        <button type="button" id="btn-alloc-clear-selection" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer shrink-0">
+          Clear
+        </button>
+      </div>
+
       <!-- Zone Eligibility Banner -->
-      <div id="alloc-eligibility-note" class="px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] font-semibold text-emerald-900 mb-2.5 shrink-0 flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-[15px] text-emerald-700">verified_user</span>
+      <div id="alloc-eligibility-note" class="px-3 py-2 bg-violet-50 border border-violet-200 rounded-xl text-[11px] font-semibold text-[#5B47B0] mb-2.5 shrink-0 flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px] text-[#5B47B0]">verified_user</span>
         <span id="alloc-eligibility-note-text">Checking eligible zones...</span>
       </div>
 
