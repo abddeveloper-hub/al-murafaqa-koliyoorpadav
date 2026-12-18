@@ -134,12 +134,6 @@ async function initAdminApp() {
   await checkAuthSession();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initAdminApp);
-} else {
-  initAdminApp();
-}
-
 function isAdminSession(session) {
   if (!session) {
     if (typeof localStorage !== 'undefined') {
@@ -1909,7 +1903,7 @@ function setupEventControls() {
   // Add Programme Buttons (from events tab and team leaders tab)
   const btnAdd = document.getElementById('btn-open-add-event');
   if (btnAdd) {
-    btnAdd.addEventListener('click', window.openAddProgrammeModal);
+    btnAdd.addEventListener('click', () => window.openAddProgrammeModal());
   }
   const btnAssignJudgesProg = document.getElementById('btn-open-assign-judges-programmes');
   if (btnAssignJudgesProg) {
@@ -1917,7 +1911,7 @@ function setupEventControls() {
   }
   const btnAddLeader = document.getElementById('btn-open-team-leader-add-programme');
   if (btnAddLeader) {
-    btnAddLeader.addEventListener('click', window.openAddProgrammeModal);
+    btnAddLeader.addEventListener('click', () => window.openAddProgrammeModal());
   }
 
   // Code generator button
@@ -13055,4 +13049,11 @@ function setupCodeLetterProvider() {
   }
 
   renderCodeLetterProvider();
+}
+
+// Run initialization only after all top-level window.* handlers are defined
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAdminApp);
+} else {
+  initAdminApp();
 }
