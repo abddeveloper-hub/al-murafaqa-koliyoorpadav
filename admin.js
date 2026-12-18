@@ -47,6 +47,7 @@ import {
   getProgrammeEligibilityBadgeText,
   normalizeZoneBucket,
   isGeneralTrackCategory,
+  generateCodeLetterSequence,
 } from './supabase-config.js?v=20261216';
 
 // Global State
@@ -66,6 +67,7 @@ let cachedRestrictions = null;
 let cachedTeamLeaders = [];
 let cachedTeamStudents = [];
 let cachedTeamGroups = [];
+let cachedCodeLetters = {};
 let cachedTeamAssignments = [];
 let cachedJudgeTokens = [];
 let cachedJudgeProgrammeAssignments = [];
@@ -490,6 +492,7 @@ function setupEventListeners() {
     setupRankPointsSettings,
     setupProgrammeLimitsSettings,
     setupJudgmentsControls,
+    setupCodeLetterProvider,
     setupEnhancedAdminFeatures,
   ].forEach((fn) => {
     try { if (typeof fn === 'function') fn(); } catch (err) { console.error('[Admin Init]', fn?.name, err); }
@@ -589,7 +592,7 @@ window.switchTab = switchTab;
 
 async function loadAllData() {
   try {
-    const [settings, events, registrations, announcements, winners, scores, stageOps, auditLogs, restrictions, teamLeaders, categories, teamStudents, teamGroups, teamAssignments, judgeTokens, judgeProgrammeLinks, judgmentEntries, progConfigs, scoringCriteria, normalizedEvals, resultApprovals, hasCloudSession] = await Promise.all([
+    const [settings, events, registrations, announcements, winners, scores, stageOps, auditLogs, restrictions, teamLeaders, categories, teamStudents, teamGroups, teamAssignments, judgeTokens, judgeProgrammeLinks, judgmentEntries, progConfigs, scoringCriteria, normalizedEvals, resultApprovals, hasCloudSession, codeLettersMap] = await Promise.all([
       db.getSettings(),
       db.getEvents(),
       db.getRegistrations(),
@@ -612,6 +615,7 @@ async function loadAllData() {
       db.getAllEvaluations ? db.getAllEvaluations() : [],
       db.getResultApprovals ? db.getResultApprovals() : [],
       db.hasAuthenticatedCloudSession ? db.hasAuthenticatedCloudSession() : false,
+      db.getCodeLetters ? db.getCodeLetters() : {},
     ]);
 
     cachedSettings = settings;
@@ -633,6 +637,8 @@ async function loadAllData() {
     cachedJudgmentEntries = judgmentEntries || [];
     cachedProgrammeConfigs = (progConfigs && typeof progConfigs === 'object' && !Array.isArray(progConfigs)) ? progConfigs : {};
     cachedScoringCriteria = scoringCriteria || [];
+    cachedCodeLetters = (codeLettersMap && typeof codeLettersMap === 'object') ? codeLettersMap : {};
+    if (typeof renderCodeLetterProvider === 'function') renderCodeLetterProvider();
     cachedNormalizedEvaluations = normalizedEvals || [];
     cachedResultApprovals = resultApprovals || [];
     cachedHasCloudAdminSession = Boolean(hasCloudSession);
@@ -12849,3 +12855,205 @@ window.deleteMediaItem = async function (id) {
     showToast('Failed to delete media: ' + err.message, 'error');
   }
 };
+
+// ==============================================================================
+// RANDOM CODE LETTER PROVIDER (Anonymous Blind Judging Codes)
+// ==============================================================================
+
+function getCodeLetterContendersForEvent(eventId) {
+  if (!eventId) return [];
+  const { rows } = buildStageRollCallRows(eventId, {
+    events: cachedEvents,
+    registrations: cachedRegistrations,
+    teamStudents: cachedTeamStudents,
+    teamLeaders: cachedTeamLeaders,
+    teamAssignments: cachedTeamAssignments,
+    teamGroups: cachedTeamGroups,
+  });
+  return (rows || []).map((r, idx) => ({
+    key: String(r.registration_id || r.student_id || r.group_id || r.chest_number || r.name || `row-${idx}`).trim(),
+    chest: r.chest_number || r.ticket_code || '',
+    name: r.name || r.leader_name || r.team_name || 'Contender',
+    institution: r.institution || r.college_name || r.institution_name || 'Independent',
+  }));
+}
+
+function renderCodeLetterProvider() {
+  const selectEl = document.getElementById('code-letter-event-select');
+  const statusPill = document.getElementById('code-letter-status-pill');
+  const tableWrap = document.getElementById('code-letter-table-wrap');
+  const tableBody = document.getElementById('code-letter-table-body');
+  const lockBtn = document.getElementById('btn-toggle-code-letter-lock');
+  if (!selectEl) return;
+
+  const prevVal = selectEl.value;
+  const sortedEvents = sortEventsList(cachedEvents || []);
+  selectEl.innerHTML = `<option value="">Select Programme...</option>` + sortedEvents.map((ev) => {
+    const hasCodes = Boolean(cachedCodeLetters?.[ev.id]?.entries && Object.keys(cachedCodeLetters[ev.id].entries).length > 0);
+    return `<option value="${escapeHtml(ev.id)}">${escapeHtml(ev.code ? `[${ev.code}] ` : '')}${escapeHtml(ev.title)}${hasCodes ? ' ✓' : ''}</option>`;
+  }).join('');
+
+  if (prevVal && sortedEvents.some((e) => e.id === prevVal)) {
+    selectEl.value = prevVal;
+  } else if (!selectEl.value && sortedEvents.length > 0) {
+    selectEl.value = sortedEvents[0].id;
+  }
+
+  const eventId = selectEl.value;
+  const record = eventId ? cachedCodeLetters[eventId] : null;
+  const entries = (record && record.entries) ? record.entries : {};
+  const isLocked = Boolean(record?.locked);
+  const count = Object.keys(entries).length;
+
+  if (statusPill) {
+    if (count > 0) {
+      statusPill.className = `px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isLocked ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`;
+      statusPill.textContent = `${count} Assigned${isLocked ? ' • Locked' : ''}`;
+    } else {
+      statusPill.className = 'px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider';
+      statusPill.textContent = 'Not Generated';
+    }
+  }
+
+  if (lockBtn) {
+    lockBtn.innerHTML = `<span class="material-symbols-outlined text-[15px]">${isLocked ? 'lock' : 'lock_open'}</span><span>${isLocked ? 'Locked' : 'Lock'}</span>`;
+  }
+
+  if (!tableWrap || !tableBody) return;
+  if (!eventId || count === 0) {
+    tableWrap.classList.add('hidden');
+    tableBody.innerHTML = '';
+    return;
+  }
+
+  const contenders = getCodeLetterContendersForEvent(eventId);
+  const rows = contenders.map((c) => {
+    const code = entries[c.key] || entries[c.chest] || entries[c.name.toLowerCase()] || '—';
+    return { ...c, code };
+  }).sort((a, b) => String(a.code).localeCompare(String(b.code)));
+
+  tableBody.innerHTML = rows.map((r) => `
+    <tr class="hover:bg-violet-50/40">
+      <td class="py-2 px-3">
+        <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg bg-[#5B47B0] text-white font-mono font-extrabold text-xs tracking-wider">Code ${escapeHtml(r.code)}</span>
+      </td>
+      <td class="py-2 px-3 font-mono font-semibold text-slate-700">${escapeHtml(r.chest || '—')}</td>
+      <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+      <td class="py-2 px-3 text-slate-600">${escapeHtml(r.institution)}</td>
+    </tr>
+  `).join('');
+  tableWrap.classList.remove('hidden');
+}
+
+function setupCodeLetterProvider() {
+  const selectEl = document.getElementById('code-letter-event-select');
+  const btnGen = document.getElementById('btn-generate-code-letters');
+  const btnLock = document.getElementById('btn-toggle-code-letter-lock');
+  const btnPrint = document.getElementById('btn-print-code-letters');
+  const btnClear = document.getElementById('btn-clear-code-letters');
+
+  if (selectEl) {
+    selectEl.addEventListener('change', renderCodeLetterProvider);
+  }
+
+  if (btnGen) {
+    btnGen.addEventListener('click', async () => {
+      const eventId = selectEl?.value;
+      if (!eventId) {
+        showToast('Please select a programme first.', 'warning');
+        return;
+      }
+      if (cachedCodeLetters[eventId]?.locked) {
+        showToast('Code letters are locked for this programme. Unlock first to regenerate.', 'warning');
+        return;
+      }
+      const contenders = getCodeLetterContendersForEvent(eventId);
+      if (contenders.length === 0) {
+        showToast('No registered contenders or teams found for this programme yet.', 'warning');
+        return;
+      }
+
+      const codes = generateCodeLetterSequence(contenders.length);
+      const entriesMap = {};
+      contenders.forEach((c, i) => {
+        const code = codes[i];
+        entriesMap[c.key] = code;
+        if (c.chest) entriesMap[c.chest] = code;
+        if (c.name) entriesMap[c.name.toLowerCase()] = code;
+      });
+
+      btnGen.disabled = true;
+      try {
+        const saved = await db.saveEventCodeLetters(eventId, entriesMap, false);
+        cachedCodeLetters[eventId] = saved;
+        renderCodeLetterProvider();
+        showToast(`Generated ${contenders.length} random Code Letters (A–${codes[codes.length - 1]})!`, 'success');
+      } catch (err) {
+        showToast('Failed to save code letters: ' + err.message, 'error');
+      } finally {
+        btnGen.disabled = false;
+      }
+    });
+  }
+
+  if (btnLock) {
+    btnLock.addEventListener('click', async () => {
+      const eventId = selectEl?.value;
+      const rec = eventId ? cachedCodeLetters[eventId] : null;
+      if (!rec || !rec.entries || Object.keys(rec.entries).length === 0) {
+        showToast('Generate code letters before locking.', 'warning');
+        return;
+      }
+      const nextLocked = !rec.locked;
+      const saved = await db.saveEventCodeLetters(eventId, rec.entries, nextLocked);
+      cachedCodeLetters[eventId] = saved;
+      renderCodeLetterProvider();
+      showToast(nextLocked ? 'Code letters locked!' : 'Code letters unlocked.', 'info');
+    });
+  }
+
+  if (btnClear) {
+    btnClear.addEventListener('click', async () => {
+      const eventId = selectEl?.value;
+      if (!eventId || !cachedCodeLetters[eventId]) return;
+      if (cachedCodeLetters[eventId]?.locked) {
+        showToast('Unlock code letters before clearing.', 'warning');
+        return;
+      }
+      await db.clearEventCodeLetters(eventId);
+      delete cachedCodeLetters[eventId];
+      renderCodeLetterProvider();
+      showToast('Code letters cleared for this programme.', 'info');
+    });
+  }
+
+  if (btnPrint) {
+    btnPrint.addEventListener('click', () => {
+      const eventId = selectEl?.value;
+      const evt = (cachedEvents || []).find((e) => e.id === eventId);
+      const rec = eventId ? cachedCodeLetters[eventId] : null;
+      if (!evt || !rec?.entries) {
+        showToast('Generate code letters first to print the Decode Sheet.', 'warning');
+        return;
+      }
+      const contenders = getCodeLetterContendersForEvent(eventId).map((c) => ({
+        ...c,
+        code: rec.entries[c.key] || rec.entries[c.chest] || rec.entries[c.name.toLowerCase()] || '—',
+      })).sort((a, b) => String(a.code).localeCompare(String(b.code)));
+
+      const win = window.open('', '_blank', 'width=850,height=700');
+      if (!win) return;
+      win.document.write(`<!DOCTYPE html><html><head><title>Decode Sheet - ${escapeHtml(evt.title)}</title>
+        <style>body{font-family:Inter,sans-serif;padding:28px;color:#140F36}h1{margin:0 0 4px;font-size:20px}p{margin:0 0 16px;color:#473B75;font-size:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f5f3ff;color:#5B47B0;text-transform:uppercase;font-size:11px}.code{font-family:monospace;font-weight:800;font-size:15px;color:#5B47B0}</style>
+        </head><body>
+        <h1>CONFIDENTIAL DECODE SHEET — ${escapeHtml(evt.title)}</h1>
+        <p>Al Murafaqa • Muhyissunna Dars Koliyoor Padavu • ${escapeHtml(evt.category || '')} • ${escapeHtml(evt.venue || '')}</p>
+        <table><thead><tr><th>Code Letter</th><th>Chest / Ref</th><th>Contender / Team</th><th>Institution</th></tr></thead>
+        <tbody>${contenders.map((r) => `<tr><td class="code">Code ${escapeHtml(r.code)}</td><td>${escapeHtml(r.chest || '—')}</td><td><strong>${escapeHtml(r.name)}</strong></td><td>${escapeHtml(r.institution)}</td></tr>`).join('')}</tbody>
+        </table><script>window.print();<\/script></body></html>`);
+      win.document.close();
+    });
+  }
+
+  renderCodeLetterProvider();
+}

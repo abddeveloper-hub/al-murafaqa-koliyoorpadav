@@ -12,7 +12,7 @@ import {
   evaluateScoreGrade,
   validateCriteriaMarks,
   generateUuid,
-} from './supabase-config.js';
+} from './supabase-config.js?v=20261216';
 
 const SESSION_KEY = 'almurafaqa_koliyoor_judge_session_token';
 const DRAFT_KEY_PREFIX = 'almurafaqa_koliyoor_judge_draft_';
@@ -40,6 +40,46 @@ let realtimeChannel = null;
 let heartbeatTimer = null;
 let isDirty = false;
 let judgeBlindMode = false;
+let activeCodeLettersMap = {};
+
+function hasActiveCodeLetters() {
+  return Boolean(activeCodeLettersMap && Object.keys(activeCodeLettersMap).length > 0);
+}
+
+function getSubjectCodeLetter(obj) {
+  if (!obj || !hasActiveCodeLetters()) return '';
+  const candidates = [
+    obj.registration_id,
+    obj.student_id,
+    obj.group_id,
+    obj.subject_key,
+    obj.chest_number,
+    String(obj.participant_name || obj.contestant_name || '').trim().toLowerCase(),
+  ].filter(Boolean);
+  for (const key of candidates) {
+    const hit = activeCodeLettersMap[String(key).trim()];
+    if (hit) return hit;
+  }
+  return '';
+}
+
+function getJudgeDisplayIdentity(obj) {
+  const code = getSubjectCodeLetter(obj);
+  if (code) {
+    return {
+      isCoded: true,
+      code,
+      title: `Code ${code}`,
+      subtitle: 'Anonymous Code Letter',
+    };
+  }
+  return {
+    isCoded: false,
+    code: '',
+    title: obj?.participant_name || obj?.contestant_name || 'Contender',
+    subtitle: judgeBlindMode ? 'Institution Masked (Blind Mode)' : (obj?.team_or_institution || obj?.institution || 'Contender'),
+  };
+}
 
 function getDraftStorageKey() {
   if (!activeToken || !activeFest?.id) return '';
@@ -347,6 +387,17 @@ function populateWorkspace(verified) {
   workspaceCriteria = Array.isArray(verified.criteria) ? verified.criteria : [];
   workspaceCompetitors = Array.isArray(verified.competitors) ? verified.competitors : [];
   workspaceEvaluations = Array.isArray(verified.evaluations) ? verified.evaluations : [];
+  activeCodeLettersMap = {};
+  if (db.getCodeLetters && activeFest?.id) {
+    const targetFestId = activeFest.id;
+    db.getCodeLetters().then((allCodes) => {
+      if (activeFest?.id !== targetFestId) return;
+      activeCodeLettersMap = (allCodes && allCodes[targetFestId]?.entries) ? allCodes[targetFestId].entries : {};
+      if (typeof renderRemarksTable === 'function') renderRemarksTable();
+      if (typeof renderScorecardSubjectList === 'function') renderScorecardSubjectList();
+      if (selectedSubjectKey && typeof selectScorecardSubject === 'function') selectScorecardSubject(selectedSubjectKey);
+    }).catch(() => {});
+  }
 
   const presetSel = document.getElementById('select-judge-rubric-preset');
   if (presetSel) presetSel.value = inferRubricPresetForEvent(activeFest);
@@ -778,13 +829,26 @@ function renderScoringGrid() {
           <span class="judge-row-rank font-mono text-[11px] text-slate-400" data-idx="${idx}">—</span>
         </td>
         <td class="py-2 px-3 min-w-[220px]">
-          <div class="flex items-center gap-1 mb-1">
-            ${item.chest_number ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] font-bold text-slate-700 shrink-0">${escapeHtml(item.chest_number)}</span>` : ''}
-            <input type="text" class="input-rem-name flex-1 h-8 px-2.5 bg-white border border-slate-200 focus:border-indigo-600 rounded-lg text-xs font-bold text-slate-900" data-idx="${idx}" data-col="name" value="${escapeHtml(item.contestant_name)}" placeholder="Competitor / Team Name"/>
-          </div>
-          ${judgeBlindMode
-            ? `<div class="h-7 px-2.5 flex items-center bg-indigo-50/60 border border-indigo-200 rounded-lg text-[10px] font-semibold text-indigo-800">Institution Masked (Blind Mode)</div>`
-            : `<input type="text" class="input-rem-inst w-full h-7 px-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-600 rounded-lg text-[11px] text-slate-600" data-idx="${idx}" data-col="inst" value="${escapeHtml(item.institution)}" placeholder="Delegation / Institution"/>`}
+          ${(() => {
+            const disp = getJudgeDisplayIdentity(item);
+            if (disp.isCoded) {
+              return `
+                <div class="flex items-center gap-2 py-1">
+                  <span class="px-3 py-1 rounded-lg bg-[#5B47B0] text-white font-mono text-xs font-extrabold tracking-wider">${escapeHtml(disp.title)}</span>
+                  <span class="text-[10px] font-semibold text-slate-400">Anonymous</span>
+                </div>
+              `;
+            }
+            return `
+              <div class="flex items-center gap-1 mb-1">
+                ${item.chest_number ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] font-bold text-slate-700 shrink-0">${escapeHtml(item.chest_number)}</span>` : ''}
+                <input type="text" class="input-rem-name flex-1 h-8 px-2.5 bg-white border border-slate-200 focus:border-indigo-600 rounded-lg text-xs font-bold text-slate-900" data-idx="${idx}" data-col="name" value="${escapeHtml(item.contestant_name)}" placeholder="Competitor / Team Name"/>
+              </div>
+              ${judgeBlindMode
+                ? `<div class="h-7 px-2.5 flex items-center bg-indigo-50/60 border border-indigo-200 rounded-lg text-[10px] font-semibold text-indigo-800">Institution Masked (Blind Mode)</div>`
+                : `<input type="text" class="input-rem-inst w-full h-7 px-2.5 bg-slate-50 border border-slate-200 focus:border-indigo-600 rounded-lg text-[11px] text-slate-600" data-idx="${idx}" data-col="inst" value="${escapeHtml(item.institution)}" placeholder="Delegation / Institution"/>`}
+            `;
+          })()}
         </td>
         ${critCellsHtml}
         <td class="py-2 px-1.5 border-l border-slate-200 text-center">
@@ -1391,17 +1455,17 @@ function renderScorecardCompetitorsList() {
       PUBLISHED: 'bg-purple-100 text-purple-900',
       PENDING: 'bg-slate-100 text-slate-500',
     };
-    const instDisp = judgeBlindMode ? 'Masked (Blind Mode)' : (c.team_or_institution || 'Participant');
+    const disp = getJudgeDisplayIdentity(c);
     return `
       <button type="button" class="btn-sc-select-subject w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
         isSelected ? 'bg-indigo-50 border-indigo-500 shadow-xs' : 'bg-white border-slate-200 hover:border-slate-300'
       }" data-subject-key="${escapeHtml(c.subject_key)}">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-xs text-slate-900 truncate">${escapeHtml(c.participant_name)}</span>
+          <span class="font-bold text-xs ${disp.isCoded ? 'font-mono text-[#5B47B0]' : 'text-slate-900'} truncate">${escapeHtml(disp.title)}</span>
           <span class="px-1.5 py-0.5 rounded font-extrabold text-[9px] uppercase shrink-0 ${badgeMap[status] || badgeMap.PENDING}">${escapeHtml(status)}</span>
         </div>
         <div class="flex items-center justify-between gap-2 mt-1 text-[10px] text-slate-500">
-          <span class="truncate">${c.chest_number ? `<span class="font-mono font-bold text-slate-700 mr-1">${escapeHtml(c.chest_number)}</span>` : ''}${escapeHtml(instDisp)}</span>
+          <span class="truncate">${!disp.isCoded && c.chest_number ? `<span class="font-mono font-bold text-slate-700 mr-1">${escapeHtml(c.chest_number)}</span>` : ''}${escapeHtml(disp.subtitle)}</span>
           ${ev && ev.workflow_status !== 'PENDING' ? `<span class="font-mono font-bold text-indigo-800 shrink-0">${escapeHtml(String(ev.final_total_marks))}/${escapeHtml(String(ev.max_possible_marks || 100))}</span>` : ''}
         </div>
       </button>
@@ -1460,12 +1524,13 @@ function printJudgeScoringGrid(mode = 'filled') {
         const totalVal = isBlank ? '' : (ev && ev.workflow_status !== 'PENDING' ? `${ev.final_total_marks ?? '—'}` : '—');
         const remarksVal = isBlank ? '' : (ev?.remarks || comp._legacyRow?.remark || '');
 
+        const disp = getJudgeDisplayIdentity(comp);
         return `
           <tr style="height: 36px;">
             <td style="text-align: center; font-weight: 700; vertical-align: middle;">${idx + 1}</td>
-            <td style="font-family: monospace; font-weight: 700; text-align: center; white-space: nowrap; vertical-align: middle;">${escapeHtml(comp.chest_number || '—')}</td>
-            <td style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;">${escapeHtml(toNormalCase(comp.participant_name || 'Contender'))}</td>
-            <td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;">${escapeHtml(toNormalCase(comp.team_or_institution || '—'))}</td>
+            <td style="font-family: monospace; font-weight: 700; text-align: center; white-space: nowrap; vertical-align: middle;">${escapeHtml(disp.isCoded ? `Code ${disp.code}` : (comp.chest_number || '—'))}</td>
+            <td style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;">${escapeHtml(disp.isCoded ? `Code ${disp.code}` : toNormalCase(comp.participant_name || 'Contender'))}</td>
+            <td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;">${escapeHtml(disp.isCoded ? 'Anonymous' : toNormalCase(comp.team_or_institution || '—'))}</td>
             ${criterionCells}
             <td style="height: 36px; text-align: center; font-family: monospace; vertical-align: middle;">${escapeHtml(String(penaltyVal))}</td>
             <td style="height: 36px; text-align: center; font-family: monospace; font-weight: 800; vertical-align: middle;">${escapeHtml(String(totalVal))}</td>
@@ -1618,14 +1683,13 @@ function renderScorecardForm() {
     } catch (_) {}
   }
 
-  document.getElementById('judge-sc-chest-pill').textContent = subject.chest_number || 'CONTENDER';
+  const disp = getJudgeDisplayIdentity(subject);
+  document.getElementById('judge-sc-chest-pill').textContent = disp.isCoded ? disp.title : (subject.chest_number || 'CONTENDER');
   document.getElementById('judge-sc-type-pill').textContent = subject.subject_type === 'team' ? 'Team' : 'Individual';
   document.getElementById('judge-sc-workflow-pill').textContent = workflowStatus;
   document.getElementById('judge-sc-version-pill').textContent = `v${existingEval?.version || 1}`;
-  document.getElementById('judge-sc-active-name').textContent = subject.participant_name;
-  document.getElementById('judge-sc-active-inst').textContent = judgeBlindMode
-    ? 'Institution Masked (Blind Mode)'
-    : (subject.team_or_institution || 'Festival Contender');
+  document.getElementById('judge-sc-active-name').textContent = disp.title;
+  document.getElementById('judge-sc-active-inst').textContent = disp.subtitle;
 
   const reopenBanner = document.getElementById('judge-sc-reopen-banner');
   const reopenText = document.getElementById('judge-sc-reopen-reason');
@@ -1879,10 +1943,11 @@ async function persistScorecardEvaluation(action, clientSubId = '') {
       'saved',
       false
     );
+    const disp = getJudgeDisplayIdentity(subject);
     showToast(
       action === 'submit'
-        ? `Evaluation submitted for "${subject.participant_name}"!`
-        : `Draft saved for "${subject.participant_name}".`,
+        ? `Evaluation submitted for "${disp.title}"!`
+        : `Draft saved for "${disp.title}".`,
       'success'
     );
   } catch (err) {
@@ -2058,10 +2123,11 @@ function bindScorecardEvents() {
       return;
     }
     pendingSubmitClientSubId = generateUuid();
+    const disp = getJudgeDisplayIdentity(subject);
     const summaryEl = document.getElementById('confirm-submit-summary');
     if (summaryEl) {
       summaryEl.innerHTML = `
-        <div class="font-bold text-slate-900">${escapeHtml(subject.participant_name)} <span class="text-slate-500 font-normal">(${escapeHtml(subject.team_or_institution || 'Contender')})</span></div>
+        <div class="font-bold text-slate-900">${escapeHtml(disp.title)} <span class="text-slate-500 font-normal">(${escapeHtml(disp.subtitle)})</span></div>
         <div class="divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white px-2.5">
           ${val.marks.map((m) => `
             <div class="py-1.5 flex items-center justify-between">

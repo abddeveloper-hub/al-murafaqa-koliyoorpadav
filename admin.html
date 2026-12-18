@@ -2018,6 +2018,59 @@
             </div>
           </div>
 
+          <!-- RANDOM CODE LETTER PROVIDER (Anonymous Blind Judging Codes) -->
+          <div id="code-letter-provider-card" class="bg-white p-5 rounded-2xl border border-violet-200 shadow-xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-violet-100 text-[#5B47B0] flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">shuffle</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Random Code Letter Provider</h3>
+                    <span id="code-letter-status-pill" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">Not Generated</span>
+                  </div>
+                  <p class="text-xs text-slate-500">Assigns shuffled A–Z / AA–AZ codes for both Individual &amp; Team programmes. Judges only see the Code Letter.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="code-letter-event-select" class="h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#5B47B0] max-w-[240px]">
+                  <option value="">Select Programme...</option>
+                </select>
+                <button type="button" id="btn-generate-code-letters" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#5B47B0] hover:bg-[#4C2F9E] text-white text-xs font-bold transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">casino</span>
+                  <span>Generate Random Codes</span>
+                </button>
+                <button type="button" id="btn-toggle-code-letter-lock" class="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]">lock_open</span>
+                  <span>Lock</span>
+                </button>
+                <button type="button" id="btn-print-code-letters" class="inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]">print</span>
+                  <span>Decode Sheet</span>
+                </button>
+                <button type="button" id="btn-clear-code-letters" class="inline-flex items-center gap-1 h-9 px-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition-colors cursor-pointer" title="Clear Code Letters">
+                  <span class="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="code-letter-table-wrap" class="hidden overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-violet-50/70 border-b border-slate-200 text-[10px] uppercase tracking-wider text-[#5B47B0]">
+                  <tr>
+                    <th class="py-2.5 px-3 font-extrabold">Code Letter</th>
+                    <th class="py-2.5 px-3 font-bold">Chest / Ref</th>
+                    <th class="py-2.5 px-3 font-bold">Contender / Team</th>
+                    <th class="py-2.5 px-3 font-bold">Institution</th>
+                  </tr>
+                </thead>
+                <tbody id="code-letter-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- SUB-VIEW 1: SCORING & TABULATION WORKSPACE (Optional Detailed View) -->
           <div id="scoring-view-adjudication" class="hidden space-y-5">
 

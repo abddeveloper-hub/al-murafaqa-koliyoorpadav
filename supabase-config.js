@@ -2633,6 +2633,111 @@ export const db = {
     return merged;
   },
 
+  // ============================================================================
+  // RANDOM CODE LETTER PROVIDER (Anonymous Blind Judging Codes per Programme)
+  // Stored in fest_settings.site_restrictions._code_letters
+  // ============================================================================
+  async getCodeLetters() {
+    let cloudMap = null;
+    if (this.isLive()) {
+      try {
+        let data = null;
+        let error = null;
+        if (supabase) {
+          ({ data, error } = await supabase
+            .from('fest_settings')
+            .select('site_restrictions')
+            .eq('id', 1)
+            .maybeSingle());
+        } else {
+          ({ data, error } = await restSelect('fest_settings', 'select=site_restrictions&id=eq.1&limit=1', { single: true }));
+        }
+        if (!error && data?.site_restrictions?._code_letters && typeof data.site_restrictions._code_letters === 'object') {
+          cloudMap = data.site_restrictions._code_letters;
+          try {
+            localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(cloudMap));
+          } catch (_) {}
+          return cloudMap;
+        }
+      } catch (e) {
+        console.warn('[Supabase getCodeLetters]', e);
+      }
+    }
+    try {
+      const raw = localStorage.getItem('almurafaqa_koliyoor_code_letters');
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  },
+
+  async saveEventCodeLetters(eventId, entriesMap, locked = false) {
+    if (!eventId) throw new Error('eventId is required');
+    const all = await this.getCodeLetters();
+    const next = {
+      ...all,
+      [eventId]: {
+        locked: Boolean(locked),
+        updated_at: new Date().toISOString(),
+        entries: entriesMap || {},
+      },
+    };
+    try {
+      localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(next));
+    } catch (_) {}
+
+    const client = this.isLive() ? await getSupabaseClient() : null;
+    if (client) {
+      try {
+        const { data: curRow } = await client
+          .from('fest_settings')
+          .select('site_restrictions')
+          .eq('id', 1)
+          .maybeSingle();
+        const currentSiteRes = (curRow?.site_restrictions && typeof curRow.site_restrictions === 'object')
+          ? curRow.site_restrictions
+          : {};
+        await client
+          .from('fest_settings')
+          .update({ site_restrictions: { ...currentSiteRes, _code_letters: next } })
+          .eq('id', 1);
+      } catch (err) {
+        console.warn('[Supabase saveEventCodeLetters]', err);
+      }
+    }
+    return next[eventId];
+  },
+
+  async clearEventCodeLetters(eventId) {
+    if (!eventId) return;
+    const all = await this.getCodeLetters();
+    const next = { ...all };
+    delete next[eventId];
+    try {
+      localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(next));
+    } catch (_) {}
+
+    const client = this.isLive() ? await getSupabaseClient() : null;
+    if (client) {
+      try {
+        const { data: curRow } = await client
+          .from('fest_settings')
+          .select('site_restrictions')
+          .eq('id', 1)
+          .maybeSingle();
+        const currentSiteRes = (curRow?.site_restrictions && typeof curRow.site_restrictions === 'object')
+          ? curRow.site_restrictions
+          : {};
+        await client
+          .from('fest_settings')
+          .update({ site_restrictions: { ...currentSiteRes, _code_letters: next } })
+          .eq('id', 1);
+      } catch (err) {
+        console.warn('[Supabase clearEventCodeLetters]', err);
+      }
+    }
+  },
+
   async setStageDelay(stageId, minutes) {
     const current = await this.getStageOps();
     if (current.stages && current.stages[stageId]) {
@@ -2811,7 +2916,7 @@ export const db = {
           ({ data, error } = await restSelect('fest_settings', 'select=site_restrictions&id=eq.1&limit=1', { single: true }));
         }
         if (!error && data?.site_restrictions && typeof data.site_restrictions === 'object' && Object.keys(data.site_restrictions).length > 0) {
-          const { _fest_dates, _rank_points, _judge_fest_assignments, ...cleanRes } = data.site_restrictions;
+          const { _fest_dates, _rank_points, _judge_fest_assignments, _code_letters, ...cleanRes } = data.site_restrictions;
           const cloudRes = { ...defaultRestrictions, ...cleanRes };
           localStorage.setItem('almurafaqa_koliyoor_restrictions', JSON.stringify(cloudRes));
           return cloudRes;
@@ -2853,6 +2958,9 @@ export const db = {
           if (curRow?.site_restrictions?._judge_fest_assignments) {
             cloudPayload._judge_fest_assignments = curRow.site_restrictions._judge_fest_assignments;
           }
+          if (curRow?.site_restrictions?._code_letters) {
+            cloudPayload._code_letters = curRow.site_restrictions._code_letters;
+          }
         } catch (_) {}
         await client
           .from('fest_settings')
@@ -2863,6 +2971,111 @@ export const db = {
       }
     }
     return merged;
+  },
+
+  // ============================================================================
+  // RANDOM CODE LETTER PROVIDER (Anonymous Blind Judging Codes per Programme)
+  // Stored in fest_settings.site_restrictions._code_letters
+  // ============================================================================
+  async getCodeLetters() {
+    let cloudMap = null;
+    if (this.isLive()) {
+      try {
+        let data = null;
+        let error = null;
+        if (supabase) {
+          ({ data, error } = await supabase
+            .from('fest_settings')
+            .select('site_restrictions')
+            .eq('id', 1)
+            .maybeSingle());
+        } else {
+          ({ data, error } = await restSelect('fest_settings', 'select=site_restrictions&id=eq.1&limit=1', { single: true }));
+        }
+        if (!error && data?.site_restrictions?._code_letters && typeof data.site_restrictions._code_letters === 'object') {
+          cloudMap = data.site_restrictions._code_letters;
+          try {
+            localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(cloudMap));
+          } catch (_) {}
+          return cloudMap;
+        }
+      } catch (e) {
+        console.warn('[Supabase getCodeLetters]', e);
+      }
+    }
+    try {
+      const raw = localStorage.getItem('almurafaqa_koliyoor_code_letters');
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  },
+
+  async saveEventCodeLetters(eventId, entriesMap, locked = false) {
+    if (!eventId) throw new Error('eventId is required');
+    const all = await this.getCodeLetters();
+    const next = {
+      ...all,
+      [eventId]: {
+        locked: Boolean(locked),
+        updated_at: new Date().toISOString(),
+        entries: entriesMap || {},
+      },
+    };
+    try {
+      localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(next));
+    } catch (_) {}
+
+    const client = this.isLive() ? await getSupabaseClient() : null;
+    if (client) {
+      try {
+        const { data: curRow } = await client
+          .from('fest_settings')
+          .select('site_restrictions')
+          .eq('id', 1)
+          .maybeSingle();
+        const currentSiteRes = (curRow?.site_restrictions && typeof curRow.site_restrictions === 'object')
+          ? curRow.site_restrictions
+          : {};
+        await client
+          .from('fest_settings')
+          .update({ site_restrictions: { ...currentSiteRes, _code_letters: next } })
+          .eq('id', 1);
+      } catch (err) {
+        console.warn('[Supabase saveEventCodeLetters]', err);
+      }
+    }
+    return next[eventId];
+  },
+
+  async clearEventCodeLetters(eventId) {
+    if (!eventId) return;
+    const all = await this.getCodeLetters();
+    const next = { ...all };
+    delete next[eventId];
+    try {
+      localStorage.setItem('almurafaqa_koliyoor_code_letters', JSON.stringify(next));
+    } catch (_) {}
+
+    const client = this.isLive() ? await getSupabaseClient() : null;
+    if (client) {
+      try {
+        const { data: curRow } = await client
+          .from('fest_settings')
+          .select('site_restrictions')
+          .eq('id', 1)
+          .maybeSingle();
+        const currentSiteRes = (curRow?.site_restrictions && typeof curRow.site_restrictions === 'object')
+          ? curRow.site_restrictions
+          : {};
+        await client
+          .from('fest_settings')
+          .update({ site_restrictions: { ...currentSiteRes, _code_letters: next } })
+          .eq('id', 1);
+      } catch (err) {
+        console.warn('[Supabase clearEventCodeLetters]', err);
+      }
+    }
   },
 
   // ============================================================================
@@ -7515,4 +7728,24 @@ export function resolveMediaEmbed(rawUrl, mediaType = 'photo') {
   }
 
   return { kind: 'image', embedUrl: url, thumbUrl: url };
+}
+
+export function indexToCodeLetter(index) {
+  let n = Math.max(0, Math.floor(Number(index) || 0));
+  let out = '';
+  while (n >= 0) {
+    out = String.fromCharCode(65 + (n % 26)) + out;
+    n = Math.floor(n / 26) - 1;
+  }
+  return out;
+}
+
+export function generateCodeLetterSequence(count) {
+  const total = Math.max(0, Math.floor(Number(count) || 0));
+  const pool = Array.from({ length: total }, (_, i) => indexToCodeLetter(i));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
 }
