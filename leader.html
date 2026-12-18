@@ -614,6 +614,15 @@
             >
               <option value="">All Categories</option>
             </select>
+
+            <select 
+              id="filter-programme-type" 
+              class="col-span-2 sm:col-span-1 h-10 w-full sm:w-auto px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold focus:outline-none focus:border-brand-600"
+            >
+              <option value="">All Types</option>
+              <option value="individual">Individual</option>
+              <option value="team">Team / Group</option>
+            </select>
           </div>
         </div>
 
@@ -1059,6 +1068,9 @@
         </div>
         <button type="button" id="btn-alloc-toggle-eligible" data-eligible-only="true" class="h-9 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer shrink-0">
           Eligible Only: ON
+        </button>
+        <button type="button" id="btn-alloc-autofill" class="h-9 px-3 rounded-xl bg-[#5B47B0] hover:bg-[#4C2F9E] text-white text-[11px] font-bold cursor-pointer shrink-0">
+          Auto-Pick
         </button>
         <button type="button" id="btn-alloc-clear-selection" class="h-9 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer shrink-0">
           Clear
