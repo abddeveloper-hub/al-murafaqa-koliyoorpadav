@@ -310,7 +310,7 @@ function updateTelemetry() {
   document.getElementById('tab-badge-programmes').textContent = assignedEventsCount;
 
   const tabBadgeTeams = document.getElementById('tab-badge-teams');
-  if (tabBadgeTeams) tabBadgeTeams.textContent = cachedTeams.length;
+  if (tabBadgeTeams) tabBadgeTeams.textContent = cachedEvents.filter(isGroupedEvent).length;
 }
 
 // ==============================================================================
@@ -597,8 +597,125 @@ async function deleteStudentPrompt(studentId, name) {
 }
 
 // ==============================================================================
-// 4. TAB 2: TEAMS & SQUADS DESK
+// 4. TAB 2: TEAM / GROUPED PROGRAMMES DESK
 // ==============================================================================
+
+function isGroupedEvent(ev) {
+  return Number(ev?.team_size_max || 1) > 1 || ev?.participation_type === 'team';
+}
+
+function createProgrammeCard(ev) {
+  const minSize = Number(ev.team_size_min || 1);
+  const maxSize = Number(ev.team_size_max || 1);
+  const maxInst = Number(ev.max_teams_per_institution || 1);
+  const isTeam = isGroupedEvent(ev);
+  const progCode = ev.code || ('PRG-' + String(ev.id || '').slice(0, 4).toUpperCase());
+
+  const assignment = cachedAssignments.find((a) => a.event_id === ev.id);
+  const assignedStudentIds = assignment ? (assignment.student_ids || []) : [];
+  const assignedStudentsList = cachedStudents.filter((s) => assignedStudentIds.includes(s.id));
+  const isAssigned = assignedStudentsList.length > 0;
+
+  const card = document.createElement('div');
+  card.className = `leader-card-plate p-4 sm:p-5 border flex flex-col justify-between overflow-hidden min-w-0 ${
+    isAssigned
+      ? 'bg-amber-50/50 border-amber-300 shadow-sm'
+      : 'bg-white border-slate-200 shadow-sm hover:border-slate-300'
+  }`;
+
+  card.innerHTML = `
+    <div class="min-w-0 flex-1 flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
+            ${escapeHtml(progCode)}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold truncate ${
+            isTeam ? 'bg-purple-100 text-purple-900' : 'bg-blue-100 text-blue-900'
+          }">
+            ${isTeam ? `Group Squad (${minSize}-${maxSize} Members)` : (maxInst > 1 ? `Individual (${maxInst} Entries/Inst)` : 'Individual Solo (1 Slot)')}
+          </span>
+        </div>
+        <span class="text-[11px] font-bold text-slate-500 shrink-0">Day ${ev.day_number || 1}</span>
+      </div>
+
+      <h3 class="font-bold text-sm text-slate-900 line-clamp-2 min-h-[2.5rem] leading-snug" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</h3>
+      <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 min-w-0 truncate">
+        <span class="material-symbols-outlined text-[14px] shrink-0">schedule</span>
+        <span class="truncate">${escapeHtml(ev.time_slot || 'Time TBA')}${ev.reporting_time ? ` (${escapeHtml(ev.reporting_time)})` : ''}</span>
+        <span class="shrink-0">•</span>
+        <span class="material-symbols-outlined text-[14px] shrink-0">location_on</span>
+        <span class="truncate">${escapeHtml(ev.venue || 'Dome')}</span>
+      </p>
+
+      <!-- Quota & Points Metadata -->
+      <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
+          <span class="material-symbols-outlined text-[13px]">verified_user</span>
+          <span>${escapeHtml(getProgrammeEligibilityBadgeText(ev.category))}</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-lg">
+          <span class="material-symbols-outlined text-[13px]">domain</span>
+          <span>Max ${ev.max_teams_per_institution || 1} entry/college</span>
+        </span>
+        ${
+          ev.points_first
+            ? `
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
+                <span class="material-symbols-outlined text-[13px]">military_tech</span>
+                <span>1st: ${ev.points_first} pts</span>
+              </span>
+            `
+            : ''
+        }
+      </div>
+
+      <!-- Current Delegation Representation -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Delegation Allocation:</span>
+        <div class="h-[68px] overflow-y-auto custom-scroll pr-1">
+          ${
+            isAssigned
+              ? `
+                <div class="flex flex-wrap content-start gap-1.5">
+                  ${assignedStudentsList.map((s) => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold max-w-full">
+                      <span class="material-symbols-outlined text-[13px] text-emerald-700 shrink-0">check_circle</span>
+                      <span class="truncate">${escapeHtml(s.student_name)}</span>
+                      <span class="font-mono text-[10px] text-emerald-700 shrink-0">(${s.student_code})</span>
+                    </span>
+                  `).join('')}
+                </div>
+              `
+              : `
+                <div class="text-xs text-slate-400 italic pt-1">
+                  Not assigned yet
+                </div>
+              `
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Allocation Action Button -->
+    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2">
+      <button 
+        type="button" 
+        class="flex-1 py-2 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 ${
+          isAssigned 
+            ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm' 
+            : 'bg-brand-700 hover:bg-brand-800 text-white shadow-sm'
+        }"
+        onclick="window.openAllocationModal('${ev.id}')"
+      >
+        <span class="material-symbols-outlined text-[16px]">${isAssigned ? 'edit' : 'person_add'}</span>
+        <span>${isAssigned ? 'Manage Allocated Students' : 'Assign Students'}</span>
+      </button>
+    </div>
+  `;
+
+  return card;
+}
 
 function renderTeamsGrid() {
   const container = document.getElementById('teams-grid-container');
@@ -609,11 +726,42 @@ function renderTeamsGrid() {
   const searchVal = (document.getElementById('search-teams')?.value || '').toLowerCase().trim();
   const catVal = document.getElementById('filter-team-category')?.value || '';
 
-  const filtered = cachedTeams.filter((t) => {
-    const matchesSearch = !searchVal || 
-      t.team_name.toLowerCase().includes(searchVal) || 
-      (t.notes && t.notes.toLowerCase().includes(searchVal));
-    const matchesCat = !catVal || t.category === catVal;
+  const groupedEvents = cachedEvents.filter(isGroupedEvent);
+
+  const catSelect = document.getElementById('filter-team-category');
+  if (catSelect && catSelect.options.length <= 1) {
+    const categories = Array.from(new Set(groupedEvents.map((e) => e.category).filter(Boolean)));
+    categories.forEach((cat) => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      catSelect.appendChild(opt);
+    });
+  }
+
+  const quickSelect = document.getElementById('quick-select-team-programme');
+  if (quickSelect) {
+    const currentQuick = quickSelect.value;
+    quickSelect.innerHTML = '<option value="">⚡ Select Team Programme to Assign...</option>';
+    groupedEvents.forEach((ev) => {
+      const opt = document.createElement('option');
+      opt.value = ev.id;
+      const code = ev.code || ('PRG-' + String(ev.id || '').slice(0, 4).toUpperCase());
+      const assignment = cachedAssignments.find((a) => a.event_id === ev.id);
+      const count = assignment?.student_ids?.length || 0;
+      opt.textContent = `${code} — ${ev.title}${count > 0 ? ` (${count} assigned)` : ''}`;
+      quickSelect.appendChild(opt);
+    });
+    quickSelect.value = currentQuick;
+  }
+
+  const filtered = groupedEvents.filter((ev) => {
+    const code = (ev.code || '').toLowerCase();
+    const title = (ev.title || '').toLowerCase();
+    const cat = (ev.category || '').toLowerCase();
+    const venue = (ev.venue || '').toLowerCase();
+    const matchesSearch = !searchVal || title.includes(searchVal) || code.includes(searchVal) || cat.includes(searchVal) || venue.includes(searchVal);
+    const matchesCat = !catVal || ev.category === catVal;
     return matchesSearch && matchesCat;
   });
 
@@ -626,95 +774,8 @@ function renderTeamsGrid() {
   container.classList.remove('hidden');
   if (emptyState) emptyState.classList.add('hidden');
 
-  filtered.forEach((team) => {
-    const memberIds = team.student_ids || [];
-    const members = cachedStudents.filter((s) => memberIds.includes(s.id));
-    const targetEvent = cachedEvents.find((e) => e.id === team.event_id);
-
-    const card = document.createElement('div');
-    card.className = 'leader-card-plate bg-white p-5 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-brand-300 overflow-hidden min-w-0';
-    card.innerHTML = `
-      <div class="min-w-0 flex-1 flex flex-col">
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200 max-w-full truncate">
-              ${escapeHtml(team.category || 'General')}
-            </span>
-            <h3 class="text-base font-bold text-slate-900 mt-1.5 truncate" title="${escapeHtml(team.team_name)}">${escapeHtml(team.team_name)}</h3>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button 
-              type="button" 
-              class="btn-team-edit p-1.5 text-slate-400 hover:text-brand-700 rounded-lg transition-colors" 
-              title="Edit Team" 
-              data-id="${escapeHtml(team.id)}"
-            >
-              <span class="material-symbols-outlined text-[18px]">edit</span>
-            </button>
-            <button 
-              type="button" 
-              class="btn-team-delete p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors" 
-              title="Delete Team" 
-              data-id="${escapeHtml(team.id)}"
-              data-name="${escapeHtml(team.team_name)}"
-            >
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Target Event Pill -->
-        <div class="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600 min-w-0">
-          <span class="material-symbols-outlined text-[16px] text-amber-600 shrink-0">theater_comedy</span>
-          <span class="font-medium truncate">${targetEvent ? escapeHtml(targetEvent.title) : 'General Squad (Flexible)'}</span>
-        </div>
-
-        <!-- Members List -->
-        <div class="mt-3 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
-            <span>Roster Members</span>
-            <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full shrink-0">${members.length} Students</span>
-          </div>
-          <div class="flex flex-wrap content-start gap-1.5 h-20 overflow-y-auto custom-scroll pr-1">
-            ${members.length > 0 ? members.map((m) => `
-              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-medium border border-slate-200 max-w-full">
-                <strong class="font-mono text-[10px] text-brand-800 shrink-0">${escapeHtml(m.student_code)}</strong>
-                <span class="truncate">${escapeHtml(m.student_name)}</span>
-              </span>
-            `).join('') : '<span class="text-xs text-slate-400 italic">No members assigned</span>'}
-          </div>
-        </div>
-
-        ${team.notes ? `
-          <div class="mt-2.5 text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-lg border border-slate-100 line-clamp-2">
-            ${escapeHtml(team.notes)}
-          </div>
-        ` : ''}
-      </div>
-
-      <!-- Bottom Action -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-        <button 
-          type="button" 
-          class="btn-team-allocate flex-1 py-2 px-3 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-          data-id="${escapeHtml(team.id)}"
-        >
-          <span class="material-symbols-outlined text-[16px]">how_to_reg</span>
-          <span>Allocate to Programme</span>
-        </button>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-
-  container.querySelectorAll('.btn-team-edit').forEach((btn) => {
-    btn.addEventListener('click', () => window.openEditTeamModal(btn.getAttribute('data-id')));
-  });
-  container.querySelectorAll('.btn-team-delete').forEach((btn) => {
-    btn.addEventListener('click', () => window.deleteTeamPrompt(btn.getAttribute('data-id'), btn.getAttribute('data-name') || 'Team'));
-  });
-  container.querySelectorAll('.btn-team-allocate').forEach((btn) => {
-    btn.addEventListener('click', () => window.allocateTeamPrompt(btn.getAttribute('data-id')));
+  filtered.forEach((ev) => {
+    container.appendChild(createProgrammeCard(ev));
   });
 }
 
@@ -969,117 +1030,7 @@ function renderProgrammesGrid() {
   }
 
   filteredEvents.forEach((ev) => {
-    const minSize = Number(ev.team_size_min || 1);
-    const maxSize = Number(ev.team_size_max || 1);
-    const maxInst = Number(ev.max_teams_per_institution || 1);
-    const isTeam = maxSize > 1 || ev.participation_type === 'team';
-    const progCode = ev.code || ('PRG-' + String(ev.id || '').slice(0, 4).toUpperCase());
-
-    // Check if delegation has assigned students for this event
-    const assignment = cachedAssignments.find((a) => a.event_id === ev.id);
-    const assignedStudentIds = assignment ? (assignment.student_ids || []) : [];
-    const assignedStudentsList = cachedStudents.filter((s) => assignedStudentIds.includes(s.id));
-    const isAssigned = assignedStudentsList.length > 0;
-
-    const card = document.createElement('div');
-    card.className = `leader-card-plate p-4 sm:p-5 border flex flex-col justify-between overflow-hidden min-w-0 ${
-      isAssigned 
-        ? 'bg-amber-50/50 border-amber-300 shadow-sm' 
-        : 'bg-white border-slate-200 shadow-sm hover:border-slate-300'
-    }`;
-
-    card.innerHTML = `
-      <div class="min-w-0 flex-1 flex flex-col">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-            <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
-              ${escapeHtml(progCode)}
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold truncate ${
-              isTeam ? 'bg-purple-100 text-purple-900' : 'bg-blue-100 text-blue-900'
-            }">
-              ${isTeam ? `Group Squad (${minSize}-${maxSize} Members)` : (maxInst > 1 ? `Individual (${maxInst} Entries/Inst)` : 'Individual Solo (1 Slot)')}
-            </span>
-          </div>
-          <span class="text-[11px] font-bold text-slate-500 shrink-0">Day ${ev.day_number || 1}</span>
-        </div>
-
-        <h3 class="font-bold text-sm text-slate-900 line-clamp-2 min-h-[2.5rem] leading-snug" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</h3>
-        <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 min-w-0 truncate">
-          <span class="material-symbols-outlined text-[14px] shrink-0">schedule</span>
-          <span class="truncate">${escapeHtml(ev.time_slot || 'Time TBA')}${ev.reporting_time ? ` (${escapeHtml(ev.reporting_time)})` : ''}</span>
-          <span class="shrink-0">•</span>
-          <span class="material-symbols-outlined text-[14px] shrink-0">location_on</span>
-          <span class="truncate">${escapeHtml(ev.venue || 'Dome')}</span>
-        </p>
-
-        <!-- Quota & Points Metadata -->
-        <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
-          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
-            <span class="material-symbols-outlined text-[13px]">verified_user</span>
-            <span>${escapeHtml(getProgrammeEligibilityBadgeText(ev.category))}</span>
-          </span>
-          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-lg">
-            <span class="material-symbols-outlined text-[13px]">domain</span>
-            <span>Max ${ev.max_teams_per_institution || 1} entry/college</span>
-          </span>
-          ${
-            ev.points_first
-              ? `
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
-                  <span class="material-symbols-outlined text-[13px]">military_tech</span>
-                  <span>1st: ${ev.points_first} pts</span>
-                </span>
-              `
-              : ''
-          }
-        </div>
-
-        <!-- Current Delegation Representation -->
-        <div class="mt-3.5 pt-3 border-t border-slate-100">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">Delegation Allocation:</span>
-          <div class="h-[68px] overflow-y-auto custom-scroll pr-1">
-            ${
-              isAssigned
-                ? `
-                  <div class="flex flex-wrap content-start gap-1.5">
-                    ${assignedStudentsList.map((s) => `
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold max-w-full">
-                        <span class="material-symbols-outlined text-[13px] text-emerald-700 shrink-0">check_circle</span>
-                        <span class="truncate">${escapeHtml(s.student_name)}</span>
-                        <span class="font-mono text-[10px] text-emerald-700 shrink-0">(${s.student_code})</span>
-                      </span>
-                    `).join('')}
-                  </div>
-                `
-                : `
-                  <div class="text-xs text-slate-400 italic pt-1">
-                    Not assigned yet
-                  </div>
-                `
-            }
-          </div>
-        </div>
-      </div>
-
-      <!-- Allocation Action Button -->
-      <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2">
-        <button 
-          type="button" 
-          class="flex-1 py-2 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 ${
-            isAssigned 
-              ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm' 
-              : 'bg-brand-700 hover:bg-brand-800 text-white shadow-sm'
-          }"
-          onclick="window.openAllocationModal('${ev.id}')"
-        >
-          <span class="material-symbols-outlined text-[16px]">${isAssigned ? 'edit' : 'person_add'}</span>
-          <span>${isAssigned ? 'Manage Allocated Students' : 'Assign Students'}</span>
-        </button>
-      </div>
-    `;
-
-    container.appendChild(card);
+    container.appendChild(createProgrammeCard(ev));
   });
 }
 
@@ -1629,6 +1580,12 @@ function setupEventListeners() {
     teamSearchTimer = setTimeout(renderTeamsGrid, 100);
   });
   document.getElementById('filter-team-category')?.addEventListener('change', renderTeamsGrid);
+  document.getElementById('quick-select-team-programme')?.addEventListener('change', (e) => {
+    const evId = e.target.value;
+    if (!evId) return;
+    e.target.value = '';
+    window.openAllocationModal(evId);
+  });
   document.getElementById('filter-programme-day')?.addEventListener('change', renderProgrammesGrid);
   document.getElementById('filter-programme-category')?.addEventListener('change', renderProgrammesGrid);
   document.getElementById('filter-programme-type')?.addEventListener('change', renderProgrammesGrid);

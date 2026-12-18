@@ -380,7 +380,7 @@
           data-tab="teams"
         >
           <span class="material-symbols-outlined text-[18px]">groups_3</span>
-          <span>Teams &amp; Squads</span>
+          <span>Team Programmes</span>
           <span id="tab-badge-teams" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">0</span>
         </button>
 
@@ -513,7 +513,7 @@
       </section>
 
       <!-- ================================================================== -->
-      <!-- TAB 2: TEAMS & SQUADS DESK -->
+      <!-- TAB 2: TEAM / GROUPED PROGRAMMES DESK -->
       <!-- ================================================================== -->
       <section id="pane-teams" class="leader-tab-pane hidden space-y-4">
         
@@ -525,7 +525,7 @@
               <input 
                 type="text" 
                 id="search-teams" 
-                placeholder="Search team or member..." 
+                placeholder="Search grouped programme or code..." 
                 class="w-full h-10 sm:h-9 pl-9 pr-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -534,53 +534,39 @@
               class="h-10 sm:h-9 w-full sm:w-44 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-brand-600"
             >
               <option value="">All Categories</option>
-              <option value="Senior">Senior</option>
-              <option value="Junior">Junior</option>
-              <option value="Sub-Junior">Sub-Junior</option>
-              <option value="General">General</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <select 
+              id="quick-select-team-programme" 
+              class="h-10 sm:h-9 w-full sm:w-60 px-3 bg-purple-50 border border-purple-200 rounded-xl text-xs font-bold text-purple-900 focus:outline-none focus:border-purple-600"
+            >
+              <option value="">⚡ Select Team Programme to Assign...</option>
+            </select>
             <button 
               type="button" 
               onclick="window.print()" 
               class="h-10 sm:h-9 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all whitespace-nowrap"
             >
               <span class="material-symbols-outlined text-[16px]">print</span>
-              <span>Print Squads</span>
-            </button>
-            <button 
-              type="button" 
-              id="btn-open-add-team-modal" 
-              class="h-10 sm:h-9 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.98] whitespace-nowrap"
-            >
-              <span class="material-symbols-outlined text-[18px]">group_add</span>
-              <span>+ Add New Team / Squad</span>
+              <span>Print</span>
             </button>
           </div>
         </div>
 
-        <!-- Teams Cards Grid -->
+        <!-- Grouped Programmes Cards Grid -->
         <div id="teams-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
           <!-- Dynamically populated via leader.js -->
         </div>
 
         <!-- Empty State -->
         <div id="teams-empty-state" class="hidden py-14 px-4 text-center bg-white rounded-3xl border border-dashed border-slate-300">
-          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center">
             <span class="material-symbols-outlined text-[28px]">groups_3</span>
           </div>
-          <h4 class="font-bold text-slate-900 text-sm">No Delegation Teams Formed Yet</h4>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">Create teams (such as Debate Teams, Quiz Squads, or Qawwali Ensembles) from your enrolled students and allocate them to group programmes.</p>
-          <button 
-            type="button" 
-            id="btn-empty-add-team" 
-            class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm"
-          >
-            <span class="material-symbols-outlined text-[16px]">add</span>
-            <span>Create First Team Squad</span>
-          </button>
+          <h4 class="font-bold text-slate-900 text-sm">No Grouped / Team Programmes Found</h4>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">There are no group programmes matching your current search or category filter.</p>
         </div>
 
       </section>
@@ -1172,6 +1158,6 @@
   </div>
 
   <!-- JAVASCRIPT CONTROLLER -->
-  <script type="module" src="./leader.js"></script>
+  <script type="module" src="./leader.js?v=20261222"></script>
 </body>
 </html>
