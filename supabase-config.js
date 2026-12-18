@@ -1793,27 +1793,34 @@ export const db = {
       if (!payload.title) throw new Error('Event title is required');
 
       try {
-        if (eventData.id && isUuid(eventData.id)) {
-          const { data, error } = await client.from('events').update(payload).eq('id', eventData.id).select().single();
-          if (error) throw error;
-          if (data) {
-            const list = await this.getEvents();
-            const idx = list.findIndex((e) => e.id === data.id);
-            if (idx !== -1) list[idx] = data;
-            else list.push(data);
-            localStorage.setItem('almurafaqa_koliyoor_events', JSON.stringify(sortEventsList(list)));
-            return data;
+        const executeWrite = async (writePayload) => {
+          if (eventData.id && isUuid(eventData.id)) {
+            return await client.from('events').update(writePayload).eq('id', eventData.id).select().single();
           }
-        } else {
-          delete payload.id;
-          const { data, error } = await client.from('events').insert([payload]).select().single();
-          if (error) throw error;
-          if (data) {
-            const list = await this.getEvents();
-            if (!list.some((e) => e.id === data.id)) list.push(data);
-            localStorage.setItem('almurafaqa_koliyoor_events', JSON.stringify(sortEventsList(list)));
-            return data;
-          }
+          const insertObj = { ...writePayload };
+          delete insertObj.id;
+          return await client.from('events').insert([insertObj]).select().single();
+        };
+
+        let attemptPayload = { ...payload };
+        let res = await executeWrite(attemptPayload);
+        for (let tries = 0; tries < 20 && res?.error; tries++) {
+          const msg = String(res.error.message || '');
+          const m = msg.match(/Could not find the '([^']+)' column of 'events'/i);
+          if (!m || !(m[1] in attemptPayload)) break;
+          delete attemptPayload[m[1]];
+          res = await executeWrite(attemptPayload);
+        }
+
+        const { data, error } = res;
+        if (error) throw error;
+        if (data) {
+          const list = await this.getEvents();
+          const idx = list.findIndex((e) => e.id === data.id);
+          if (idx !== -1) list[idx] = data;
+          else list.push(data);
+          localStorage.setItem('almurafaqa_koliyoor_events', JSON.stringify(sortEventsList(list)));
+          return data;
         }
       } catch (err) {
         // If Supabase table is missing newer columns (before user runs complete migration SQL)

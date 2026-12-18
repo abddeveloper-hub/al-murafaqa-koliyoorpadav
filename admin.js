@@ -48,7 +48,7 @@ import {
   normalizeZoneBucket,
   isGeneralTrackCategory,
   generateCodeLetterSequence,
-} from './supabase-config.js?v=20261218';
+} from './supabase-config.js?v=20261220';
 
 // Global State
 let currentTab = 'overview';
