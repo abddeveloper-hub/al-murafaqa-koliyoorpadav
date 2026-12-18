@@ -17,7 +17,7 @@ import {
   getProgrammeEligibilityBadgeText,
   isGeneralTrackCategory,
   normalizeZoneBucket
-} from './supabase-config.js';
+} from './supabase-config.js?v=20261218';
 
 // Global Controller State
 let activeLeader = null;

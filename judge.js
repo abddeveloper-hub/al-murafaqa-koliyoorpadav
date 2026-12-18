@@ -12,7 +12,7 @@ import {
   evaluateScoreGrade,
   validateCriteriaMarks,
   generateUuid,
-} from './supabase-config.js?v=20261216';
+} from './supabase-config.js?v=20261218';
 
 const SESSION_KEY = 'almurafaqa_koliyoor_judge_session_token';
 const DRAFT_KEY_PREFIX = 'almurafaqa_koliyoor_judge_draft_';

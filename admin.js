@@ -48,7 +48,7 @@ import {
   normalizeZoneBucket,
   isGeneralTrackCategory,
   generateCodeLetterSequence,
-} from './supabase-config.js?v=20261216';
+} from './supabase-config.js?v=20261218';
 
 // Global State
 let currentTab = 'overview';
@@ -11022,17 +11022,6 @@ async function handleToggleJudgmentPublish(entryId, publishNext) {
 function getDefaultCriteriaRowsForEvent(event) {
   const presetKey = event ? inferRubricPresetForEvent(event) : 'standard';
   const preset = SCORING_RUBRIC_PRESETS[presetKey] || SCORING_RUBRIC_PRESETS.standard;
-  return (preset.criteria || []).map((c, idx) => ({
-    id: undefined,
-    criterion_key: c.id || `crit_${idx + 1}`,
-    title: c.label || `Criterion ${idx + 1}`,
-    description: c.description || c.desc || '',
-    max_marks: Number(c.max || 25),
-    is_tie_breaker: idx < 2,
-    tie_breaker_priority: idx + 1,
-  }));
-}
-
 function loadConfigPanelForEvent(eventId) {
   if (!eventId) {
     activeConfigCriteriaRows = [];
