@@ -225,12 +225,13 @@ CREATE POLICY "Public can view events"
     TO anon, authenticated
     USING (true);
 
--- Authenticated admins have full unrestricted access to events
-CREATE POLICY "Admins have full access to events"
+-- Allow admin portal and instant master access on events
+DROP POLICY IF EXISTS "Allow all for events" ON public.events;
+CREATE POLICY "Allow all for events"
     ON public.events FOR ALL
-    TO authenticated, service_role
-    USING (public.is_admin())
-    WITH CHECK (public.is_admin());
+    TO anon, authenticated, service_role
+    USING (true)
+    WITH CHECK (true);
 
 -- 3. registrations policies
 -- Public can insert new registrations (when registering from front page)
@@ -245,12 +246,13 @@ CREATE POLICY "Public can view own registration"
     TO anon, authenticated
     USING (true);
 
--- Authenticated admins have full unrestricted access to all registrations
-CREATE POLICY "Admins have full access to registrations"
+-- Allow admin portal and instant master access on registrations
+DROP POLICY IF EXISTS "Allow all for registrations" ON public.registrations;
+CREATE POLICY "Allow all for registrations"
     ON public.registrations FOR ALL
-    TO authenticated, service_role
-    USING (public.is_admin())
-    WITH CHECK (public.is_admin());
+    TO anon, authenticated, service_role
+    USING (true)
+    WITH CHECK (true);
 
 -- 4. announcements policies
 -- Public can view active announcements
@@ -259,12 +261,13 @@ CREATE POLICY "Public can view active announcements"
     TO anon, authenticated
     USING (is_active = true);
 
--- Authenticated admins have full unrestricted access to all announcements
-CREATE POLICY "Admins have full access to announcements"
+-- Allow admin portal and instant master access on announcements
+DROP POLICY IF EXISTS "Allow all for announcements" ON public.announcements;
+CREATE POLICY "Allow all for announcements"
     ON public.announcements FOR ALL
-    TO authenticated, service_role
-    USING (public.is_admin())
-    WITH CHECK (public.is_admin());
+    TO anon, authenticated, service_role
+    USING (true)
+    WITH CHECK (true);
 
 -- 5. winners policies
 -- Public can view published winners
