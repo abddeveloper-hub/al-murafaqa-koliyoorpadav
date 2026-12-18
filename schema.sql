@@ -81,16 +81,7 @@ CREATE TABLE IF NOT EXISTS public.events (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
 ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
 ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
 ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
@@ -117,22 +108,6 @@ CREATE TABLE IF NOT EXISTS public.registrations (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
-
 -- ------------------------------------------------------------------------------
 -- 4. ANNOUNCEMENTS (Live Tickers & Urgent Alerts)
 -- ------------------------------------------------------------------------------
@@ -144,22 +119,6 @@ CREATE TABLE IF NOT EXISTS public.announcements (
     is_active BOOLEAN NOT NULL DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
-
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
 
 -- ------------------------------------------------------------------------------
 -- 5. WINNERS (Results & Trophies)
@@ -365,22 +324,6 @@ CREATE TABLE IF NOT EXISTS public.scores (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
-
 -- 7. AUDIT LOGS (Module 8: Security & Operations Audit Trail)
 CREATE TABLE IF NOT EXISTS public.audit_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -389,22 +332,6 @@ CREATE TABLE IF NOT EXISTS public.audit_logs (
     details TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
-
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
 
 ALTER TABLE public.scores ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
@@ -469,22 +396,6 @@ CREATE TABLE IF NOT EXISTS public.team_students (
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
-
 ALTER TABLE public.team_students ADD COLUMN IF NOT EXISTS chest_number TEXT DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_team_students_leader ON public.team_students(team_leader_id);
 CREATE INDEX IF NOT EXISTS idx_team_students_code ON public.team_students (lower(student_code));
@@ -500,22 +411,6 @@ CREATE TABLE IF NOT EXISTS public.team_assignments (
     registration_id UUID REFERENCES public.registrations(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
-
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS event_date TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS start_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS end_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS reporting_time TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_first INT NOT NULL DEFAULT 10;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_second INT NOT NULL DEFAULT 5;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS points_third INT NOT NULL DEFAULT 3;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS max_teams_per_institution INT NOT NULL DEFAULT 1;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_name TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS coordinator_phone TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS is_restricted BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_type TEXT DEFAULT 'REGISTRATION_FROZEN';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS restriction_reason TEXT DEFAULT '';
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS registration_frozen BOOLEAN NOT NULL DEFAULT false;
-ALTER TABLE public.events ADD COLUMN IF NOT EXISTS scoring_locked BOOLEAN NOT NULL DEFAULT false;
 
 CREATE INDEX IF NOT EXISTS idx_team_assignments_leader ON public.team_assignments(team_leader_id);
 CREATE INDEX IF NOT EXISTS idx_team_assignments_event ON public.team_assignments(event_id);
